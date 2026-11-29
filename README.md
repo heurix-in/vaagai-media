@@ -91,3 +91,13 @@ Latin and Tamil faces share identical weight ranges. Chrome only combines faces 
 ## Vaagai Awards
 
 `/awards/` currently shows a "coming soon" page (`public/awards/index.html`). The full poll (categories, voting, ballot card) is kept in `drafts/awards-poll/` and is not deployed; copy it to `public/awards/` once the categories are final and a voting backend is ready.
+
+## Search engines (SEO)
+
+All search settings live in **`lib/seo.js`**: page titles and descriptions, the site's names ("Vaagai Media", "Vaagai News", Tamil spellings), the topic hubs and the structured data Google reads.
+
+- **Topic hubs:** `/topic/cm-vijay/` and `/topic/chennai/` collect every story whose text matches the topic's patterns (`TOPICS` in `lib/seo.js`). Add a topic there and it gets its own pages, footer link, story tags and sitemap entry.
+- **Structured data:** the home page describes Vaagai Media as a news organisation with its logo and X profile; each story is a `NewsArticle` with its photos, dates, publisher and breadcrumbs; list pages are `CollectionPage`s.
+- **Sitemaps:** `sitemap.xml` lists every page with up to 3 photos per story (for Google Images); `news-sitemap.xml` lists the last 48 hours of stories (for Google News). Both are in `robots.txt`.
+- **Images:** every story photo's alt text is its headline. Pages allow large image previews (`max-image-preview:large`).
+- Search and 404 pages are `noindex`.

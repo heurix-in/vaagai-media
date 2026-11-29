@@ -44,6 +44,7 @@ const server = http.createServer(async (req, res) => {
 
     if (p === '/') return send(res, 200, pages.home());
     if ((mm = p.match(/^\/category\/([a-z-]+)\/?$/))) return (html = pages.category(mm[1], page)) ? send(res, 200, html) : notFound(res);
+    if ((mm = p.match(/^\/topic\/([a-z-]+)\/?$/))) return (html = pages.topic(mm[1], page)) ? send(res, 200, html) : notFound(res);
     if (p === '/awards') { res.writeHead(301, { location: '/awards/' }); return res.end(); }
     if (p === '/awards/') return send(res, 200, fs.readFileSync(path.join(PUBLIC, 'awards', 'index.html')));
     if (p === '/latest') return send(res, 200, pages.latest(page));

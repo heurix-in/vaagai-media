@@ -80,6 +80,11 @@ function copyDir(src, dst) {
     const total = pages.categoryPages(c.slug);
     for (let i = 1; i <= total; i++) { write(i === 1 ? `category/${c.slug}/index.html` : `category/${c.slug}/page/${i}/index.html`, pages.category(c.slug, i, extra)); n++; }
   }
+  const seo = require('../lib/seo');
+  for (const t of seo.TOPICS) {
+    const total = pages.topicPages(t.slug);
+    for (let i = 1; i <= total; i++) { write(i === 1 ? `topic/${t.slug}/index.html` : `topic/${t.slug}/page/${i}/index.html`, pages.topic(t.slug, i, extra)); n++; }
+  }
   for (let i = 1; i <= pages.latestPages(); i++) { write(i === 1 ? 'latest/index.html' : `latest/page/${i}/index.html`, pages.latest(i, extra)); n++; }
   for (const p of store.all()) { write(`post/${p.id}/index.html`, pages.article(p.id, extra)); n++; }
   // Client-side search (no server on static hosting)
@@ -102,14 +107,25 @@ function copyDir(src, dst) {
     i: (p.media?.[0]?.thumb || '').replace('name=orig', 'name=small'), v: p.stats?.views || 0,
   }))));
   fs.writeFileSync(path.join(OUT, '.nojekyll'), '');
-  // sitemap.xml + robots.txt so search engines find every story (needs SITE_URL, set in CI)
+  // sitemap.xml (every page, with its photos for Google Images), news-sitemap.xml (last 48 hours, for Google News)
+  // and robots.txt. Needs SITE_URL, which CI sets.
   if (process.env.SITE_URL) {
     const site = process.env.SITE_URL.replace(/\/?$/, '/');
-    const urls = [['', new Date().toISOString()], ['latest/', new Date().toISOString()], ['awards/', new Date().toISOString()],
-      ...categories.get().list.map((c) => [`category/${c.slug}/`, new Date().toISOString()]),
-      ...store.all().map((p) => [`post/${p.id}/`, p.createdAt])];
-    fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(([u, d]) => `<url><loc>${site}${u}</loc><lastmod>${new Date(d).toISOString()}</lastmod></url>`).join('\n')}\n</urlset>\n`);
-    fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${site}sitemap.xml\n`);
+    const xml = (v) => String(v).replace(/[<>&'"]/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', "'": '&apos;', '"': '&quot;' }[c]));
+    const all = store.all();
+    const now = new Date().toISOString();
+    const newest = (list) => (list[0] ? list[0].createdAt : now);
+    const large = (u) => { try { const x = new URL(u); if (x.hostname === 'pbs.twimg.com') x.searchParams.set('name', 'large'); return x.toString(); } catch { return u; } };
+    const photos = (p) => (p.media || []).filter((m) => m.type === 'photo' && m.url).slice(0, 3).map((m) => large(m.url));
+    const urls = [['', newest(all)], ['latest/', newest(all)], ['awards/', now],
+      ...categories.get().list.map((c) => [`category/${c.slug}/`, newest(all.filter((p) => (p.categories || [p.category]).includes(c.slug)))]),
+      ...seo.TOPICS.map((t) => [`topic/${t.slug}/`, newest(pages.topicList(t.slug))]),
+      ...all.map((p) => [`post/${p.id}/`, p.createdAt, photos(p)])];
+    fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${urls.map(([u, d, imgs = []]) => `<url><loc>${xml(site + u)}</loc><lastmod>${new Date(d).toISOString()}</lastmod>${imgs.map((i) => `<image:image><image:loc>${xml(i)}</image:loc></image:image>`).join('')}</url>`).join('\n')}\n</urlset>\n`);
+    // Google News only reads stories from the last two days; at most 1000 per file.
+    const fresh = all.filter((p) => Date.now() - new Date(p.createdAt) < 2 * 86400000).slice(0, 1000);
+    fs.writeFileSync(path.join(OUT, 'news-sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">\n${fresh.map((p) => `<url><loc>${xml(`${site}post/${p.id}/`)}</loc><news:news><news:publication><news:name>${seo.NAME}</news:name><news:language>${/[஀-௿]/.test(p.text) ? 'ta' : 'en'}</news:language></news:publication><news:publication_date>${new Date(p.createdAt).toISOString()}</news:publication_date><news:title>${xml(excerpt(p.headline, 110))}</news:title></news:news></url>`).join('\n')}\n</urlset>\n`);
+    fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${site}sitemap.xml\nSitemap: ${site}news-sitemap.xml\n`);
   }
   console.log(`[build] wrote ${n + 2} pages, ${store.all().length} posts -> ${OUT} (source: ${store.meta().source})`);
   process.exit(0);
