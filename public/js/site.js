@@ -45,3 +45,26 @@ tick();
   box.innerHTML = '<div class="grid">' + hits.map((p) => `<article class="card"><a href="${base}post/${p.id}/" tabindex="-1">${p.i ? `<div class="thumb wide"><img src="${esc(p.i)}" alt="" loading="lazy" referrerpolicy="no-referrer"></div>` : `<div class="thumb wide ph" style="--c:${p.cc}"><span>${esc((p.cn || 'V')[0])}</span></div>`}</a><a class="kicker" style="--c:${p.cc}" href="${base}category/${p.c}/">${esc(p.cn)}</a><h3 class="hl"><a href="${base}post/${p.id}/">${esc(p.h)}</a></h3><div class="meta"><time datetime="${p.d}" data-ago></time></div></article>`).join('') + '</div>';
   tick();
 })();
+
+// Flashcard dots: follow the swipe position, and jump to a card when tapped.
+document.querySelectorAll('[data-dots]').forEach((track) => {
+  const dots = document.getElementById(track.dataset.dots);
+  if (!dots) return;
+  const btns = [...dots.querySelectorAll('button')];
+  const cards = [...track.children];
+  const set = (i) => btns.forEach((b, j) => { b.classList.toggle('on', j === i); if (j === i) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+  let raf;
+  track.addEventListener('scroll', () => {
+    cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(() => {
+      const left = track.scrollLeft, max = track.scrollWidth - track.clientWidth;
+      let i = cards.reduce((best, c, j) => (Math.abs(c.offsetLeft - track.offsetLeft - left) < Math.abs(cards[best].offsetLeft - track.offsetLeft - left) ? j : best), 0);
+      if (max > 0 && left >= max - 4) i = cards.length - 1;
+      set(i);
+    });
+  }, { passive: true });
+  dots.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-to]');
+    if (b) track.scrollTo({ left: cards[+b.dataset.to].offsetLeft - track.offsetLeft, behavior: 'smooth' });
+  });
+});
