@@ -350,6 +350,7 @@ a:hover>.thumb img,.cc a:hover .thumb img{transform:scale(1.04)}
 .foot-cats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 18px;font-size:13.5px;align-content:start}
 .foot-cats a{display:flex;align-items:center;gap:8px}
 .foot-cats span{color:#8a8a96;font-size:12.5px}
+.foot-in .foot-topics{grid-column:1/-1;grid-template-columns:repeat(auto-fit,minmax(190px,max-content))}
 .foot-in .small-print{grid-column:1/-1;border-top:1px solid #2a2a32;padding-top:16px}
 
 /* ---------- responsive ---------- */
