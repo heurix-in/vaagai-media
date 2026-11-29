@@ -87,3 +87,7 @@ Latin and Tamil faces share identical weight ranges. Chrome only combines faces 
   No data or fonts are committed: fonts come from Fontsource at build time.
 - To publish once with a gh login, run `bash scripts/publish-pages.sh`. It creates the public repo, pushes, enables Pages with the GitHub Actions source and starts the workflow.
 - To switch to the official X API in CI, add an `X_BEARER_TOKEN` **repository secret**. Never commit it.
+
+## Vaagai Awards
+
+`/awards/` currently shows a "coming soon" page (`public/awards/index.html`). The full poll (categories, voting, ballot card) is kept in `drafts/awards-poll/` and is not deployed; copy it to `public/awards/` once the categories are final and a voting backend is ready.

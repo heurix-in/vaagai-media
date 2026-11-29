@@ -313,7 +313,7 @@ a:hover>.thumb img,.cc a:hover .thumb img{transform:scale(1.04)}
 .footer .brand:hover .brand-name{color:#fff}
 .footer .brand-name em{color:#ff6fb3}
 .brand.small .brand-name{font-size:30px}.brand.small .logo{height:44px}
-.xfollow{display:inline-flex;align-items:center;gap:8px;margin-top:6px;background:#fff;color:var(--ink) !important;font:700 13px/1 var(--display);padding:10px 15px;border-radius:99px}
+.xfollow{display:inline-flex;align-items:center;gap:8px;margin-top:18px;background:#fff;color:var(--ink) !important;font:700 13px/1 var(--display);padding:10px 15px;border-radius:99px}
 .xfollow:hover{background:var(--brand);color:#fff !important}
 .foot-cats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 18px;font-size:13.5px;align-content:start}
 .foot-cats a{display:flex;align-items:center;gap:8px}

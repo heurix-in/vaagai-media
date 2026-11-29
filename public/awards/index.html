@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vaagai Awards 2026</title>
-<link rel="artifact-thumbnail" href="thumb.png">
-<meta name="description" content="Vote in the Vaagai Awards 2026 across Tamil cinema, music, politics and Tamil X. One vote per device, live results.">
-<meta property="og:title" content="Vaagai Awards 2026 | Vote now">
-<meta property="og:description" content="Tamil cinema, music, politics and Tamil X. Hear People's Voice. Live results.">
+<title>Vaagai Awards 2026 — Coming soon</title>
+<meta name="description" content="The Vaagai Awards 2026 are coming soon. Tamil X's favourites, picked by you. Follow @vaagaimedia for the launch.">
+<meta property="og:title" content="Vaagai Awards 2026 | Coming soon">
+<meta property="og:description" content="Tamil X's favourites, picked by you. Voting opens soon. Hear People's Voice.">
 <meta property="og:image" content="thumb.png">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../img/vaagai-logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -40,11 +40,6 @@ nav{position:sticky;top:12px;z-index:10;max-width:1120px;margin:12px auto 0;widt
 .logo{height:46px;width:auto;flex:none;display:block}
 .navt{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:18px;white-space:nowrap}
 .navt span{color:var(--muted);font-weight:600}
-.backnews{margin-left:auto;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;font-size:13px;font-weight:600;border:1.5px solid var(--line);background:#fff;color:var(--ink);text-decoration:none;white-space:nowrap}
-.backnews:hover{border-color:var(--ink)}
-.backnews[hidden]{display:none}
-.backnews:not([hidden])+.pill{margin-left:10px}
-@media(max-width:600px){.backnews span{display:none}}
 .pill{margin-left:auto;display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;font-size:13px;font-weight:600;background:var(--ink);color:#fff;white-space:nowrap}
 .pill::before{content:"";width:8px;height:8px;border-radius:50%;background:#9a9aa6}
 .pill.live::before{background:#2fe0c2;animation:pulse 1.8s infinite}
@@ -98,13 +93,13 @@ h1{font-size:clamp(46px,9vw,104px);font-weight:800;letter-spacing:-.035em}
 .wave.w2{animation-delay:.5s}
 @keyframes wave{0%{opacity:0;transform:scale(.6)}40%{opacity:1}100%{opacity:0;transform:scale(1.3)}}
 .s-mic{left:4%;top:300px;--r:-8deg}
-.s-cam{left:8%;top:920px;--r:6deg;--z:80px}
-.s-news{left:4%;top:1230px;--r:-4deg}
+.s-cam{left:9%;top:640px;--r:6deg;--z:80px}
+.s-news{left:3%;top:820px;--r:-4deg}
 .s-tv{right:4%;top:290px;--r:7deg;--z:96px}
-.s-mega{right:9%;top:1180px;--r:-6deg;--z:80px}
-.s-lol{right:4%;top:930px;--r:5deg}
+.s-mega{right:13%;top:470px;--r:-6deg;--z:80px}
+.s-lol{right:4%;top:700px;--r:5deg}
 .s-cup{right:16%;top:40px;--r:8deg;--z:72px}
-.note{position:absolute;left:calc(50% - 500px);top:1050px;width:150px;color:var(--mag);font-size:26px;line-height:1;transform:rotate(-8deg);text-align:center}
+.note{position:absolute;left:calc(50% - 490px);top:470px;width:150px;color:var(--mag);font-size:26px;line-height:1;transform:rotate(-8deg);text-align:center}
 .note svg{display:block;width:110px;height:70px;margin:6px 0 0 50px;overflow:visible}
 .plane{position:absolute;left:0;right:0;top:0;height:300px;width:100%;z-index:1;pointer-events:none}
 
@@ -210,135 +205,29 @@ footer .hand{font-size:22px;color:var(--ink)}
 }
 @media(prefers-reduced-motion:reduce){.bob,.tilt,.jump,.swing,.pop,.blink,.flash,.wave,.track,.pill.live::before{animation:none}.hl.m path{animation:none;transform:none}.hl.b path{animation:none;stroke-dashoffset:0}.fill,.opt,.radio svg{transition:none}}
 
-/* ---- v3: categories ---- */
-.c-mag{--ac:#d10069;--ac50:#ffe4f1}.c-teal{--ac:#0e9f8a;--ac50:#dcf5ef}.c-blue{--ac:#2f6bff;--ac50:#e4ecff}.c-ink{--ac:#0d0d12;--ac50:#ececf1}
-.cats{position:relative;z-index:2;max-width:1040px;margin:40px auto 0}
-.cathead{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:0 4px 12px}
-.cathead h2{font-size:clamp(22px,3vw,28px);letter-spacing:-.02em}
-.cathead h2 .hand{font-size:24px;color:var(--mag);margin-left:6px;font-weight:700}
-.prog{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--muted);white-space:nowrap}
-.prog b{color:var(--ink)}
-.segs{display:flex;gap:4px}
-.segs i{width:14px;height:8px;border-radius:4px;background:var(--line);transition:background .4s}
-.segs i.on{background:var(--teal)}
-.railwrap{position:relative}
-.rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 4px 16px;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent)}
-.rail::-webkit-scrollbar{display:none}
-.tile{flex:0 0 172px;scroll-snap-align:center;position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:14px;min-height:132px;border-radius:22px;text-align:left;background:rgba(255,255,255,.7);border:1.5px solid var(--line);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);transition:transform .25s cubic-bezier(.3,1.5,.6,1),border-color .2s,box-shadow .25s}
-.tile:hover{transform:translateY(-3px)}
-.tile[aria-current=true]{border-color:var(--ink);box-shadow:0 16px 30px -18px rgba(13,13,18,.45);transform:translateY(-3px)}
-.tic{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:var(--ac);color:#fff;transform:rotate(-6deg);box-shadow:0 8px 16px -8px var(--ac);position:relative}
-.tic svg{width:22px;height:22px}
-.tic .ok{position:absolute;right:-7px;top:-7px;width:20px;height:20px;border-radius:50%;background:var(--teal);border:2px solid #fff;display:grid;place-items:center;transform:rotate(6deg)}
-.tic .ok svg{width:11px;height:11px}
-.tile b{font-weight:600;font-size:15px;line-height:1.25}
-.tile small{margin-top:auto;font-size:12px;color:var(--muted);font-weight:500}
-.tile.done small{color:var(--teal)}
-.arrows{display:flex;gap:8px}
-.arr{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#fff;border:1.5px solid var(--line);transition:border-color .2s}
-.arr:hover{border-color:var(--ink)}
-.arr svg{width:18px;height:18px}
-
-.card{margin-top:22px}
-.card .chip svg{color:var(--ac)}
-.card .chip{background:var(--ink)}
-.c-ink .chip svg{color:#ff7cbd}
-.cat .hand{color:var(--ac)}
-.c-ink .cat .hand{color:var(--mag)}
-.big{position:absolute;top:-30px;right:26px;width:78px;height:78px;border-radius:24px;display:grid;place-items:center;transform:rotate(9deg);z-index:3}
-.big>span{display:grid;place-items:center;width:58px;height:58px;border-radius:18px;background:var(--ac);color:#fff;box-shadow:0 12px 22px -10px var(--ac);animation:bob 4s ease-in-out infinite}
-.big svg{width:30px;height:30px}
-.card .cat{padding-right:96px}
-mark{background:linear-gradient(transparent 52%,color-mix(in srgb,var(--ac) 30%,transparent) 52%,color-mix(in srgb,var(--ac) 30%,transparent) 92%,transparent 92%);color:inherit;padding:0 .1em;border-radius:3px}
-.c-ink mark{background:linear-gradient(transparent 52%,rgba(209,0,105,.28) 52%,rgba(209,0,105,.28) 92%,transparent 92%)}
-.body{animation:swapIn .45s cubic-bezier(.2,.8,.2,1)}
-@keyframes swapIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-.sub2{display:block;font-size:13px;color:var(--muted);font-weight:500}
-.av.mk{font-size:15px;letter-spacing:-.02em}
-.opt:nth-child(n) .av{background:var(--ac50);color:var(--ac)}
-.opt:nth-child(2) .av{background:#f1f1f5;color:var(--ink)}
-.opt:nth-child(3) .av{background:var(--ac50);color:var(--ac)}
-.opt:nth-child(4) .av{background:#f1f1f5;color:var(--ink)}
-
-.stat{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:4px 0 18px;padding:16px 18px;border-radius:20px;background:var(--ink);color:#fff;position:relative;overflow:hidden}
-.stat::after{content:"";position:absolute;right:-30px;top:-40px;width:160px;height:160px;border-radius:50%;background:var(--ac);opacity:.35;filter:blur(30px)}
-.c-ink .stat::after{background:var(--mag)}
-.stat .n{display:flex;align-items:baseline;gap:10px;position:relative;z-index:1}
-.stat .n b{font-family:"Bricolage Grotesque",sans-serif;font-size:clamp(34px,6vw,46px);font-weight:800;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
-.stat .n span{font-size:14px;color:#c9c9d3}
-.stat .hand{position:relative;z-index:1;font-size:24px;color:#2fe0c2;transform:rotate(-4deg)}
-.next{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
-.next .cta{margin:0;flex:1 1 220px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
-.next .cta svg{width:18px;height:18px}
-.alldone{flex:1 1 100%;text-align:center;padding:14px;border-radius:18px;background:var(--teal-50);color:#08604f;font-weight:600}
-.alldone .hand{display:block;font-size:26px;color:var(--teal)}
-.pager{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px}
-.pager .ghost{min-height:42px;padding:8px 14px;font-size:14px}
-.pager .ghost svg{color:var(--ink)}
-.pager span{font-size:13px;color:var(--muted);white-space:nowrap}
-.lockmsg{display:flex;gap:8px;align-items:center;justify-content:center;margin-top:12px;font-size:13px;color:var(--muted)}
-.lockmsg svg{width:15px;height:15px;color:var(--teal)}
-@media(max-width:600px){
- .tile{flex-basis:148px;min-height:124px}
- .big{width:62px;height:62px;top:-24px;right:16px}.big>span{width:46px;height:46px}.big svg{width:24px;height:24px}
- .card .cat{padding-right:64px}
- .cathead{align-items:flex-start}.arrows{display:none}
- .pager .ghost span{display:none}
-}
-@media(prefers-reduced-motion:reduce){.big>span,.body{animation:none}.tile,.segs i{transition:none}}
-/* ---- v4: countdown, sharing, ballot ---- */
-.cd{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:10px;margin:28px auto 0}
-.cdrow{display:flex;align-items:center;gap:8px;padding:10px 10px 10px 18px;border-radius:26px;flex-wrap:wrap;justify-content:center}
-.cdlab{font-family:Caveat,cursive;font-weight:700;font-size:26px;color:var(--mag);transform:rotate(-3deg);margin-right:6px;white-space:nowrap;line-height:1}
-.cdu{display:flex;flex-direction:column;align-items:center;min-width:66px;padding:9px 6px 7px;border-radius:16px;background:var(--ink);color:#fff;overflow:hidden}
-.cdu b{font-family:"Bricolage Grotesque",sans-serif;font-size:30px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums;display:block}
-.cdu small{font-size:11px;color:#b9b9c4;margin-top:4px;font-weight:500}
-.cdu.s{background:var(--mag)}.cdu.s small{color:#ffd3e8}
-.cdu b.tk{animation:tk .35s cubic-bezier(.2,.8,.2,1)}
-@keyframes tk{from{transform:translateY(-40%);opacity:.15}to{transform:none;opacity:1}}
-.cdsub{font-size:13px;color:var(--muted);display:flex;gap:8px 14px;align-items:center;flex-wrap:wrap;justify-content:center}
-.cdsub svg{width:15px;height:15px;vertical-align:-3px;margin-right:4px}
-.xlink{display:inline-flex;align-items:center;gap:6px;color:var(--ink);font-weight:600;text-decoration:none;border-bottom:1.5px solid var(--mag)}
-.xlink:hover{color:var(--mag)}
-.cd.urgent .cdlab{color:#c0003a}
-.cdclosed{display:none;align-items:center;gap:10px;font-weight:600;font-size:16px;padding:12px 20px;border-radius:999px}
-.cdclosed svg{width:20px;height:20px;color:var(--mag)}
-.cd.closed .cdrow{display:none}.cd.closed .cdclosed{display:inline-flex}
-.headr{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.ballotbtn{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:8px 14px;border-radius:999px;background:var(--ink);color:#fff;border:0;font-weight:600;font-size:14px;transition:opacity .2s,transform .2s}
-.ballotbtn:hover:not(:disabled){transform:translateY(-1px)}
-.ballotbtn:disabled{opacity:.35;cursor:not-allowed}
-.ballotbtn svg{width:16px;height:16px;color:#ff7cbd}
-.next{justify-content:center;align-items:center}
-.next .btn-x{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:0 20px;border-radius:999px;background:var(--ink);color:#fff;font-weight:600;font-size:14px;text-decoration:none;flex:0 0 auto;transition:transform .2s}
-.next .btn-x:hover{transform:translateY(-2px)}
-.btn-x svg{width:14px;height:14px}
-.iconbtn{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#fff;border:1.5px solid var(--line);flex:none;transition:border-color .2s}
-.iconbtn:hover{border-color:var(--ink)}
-.iconbtn svg{width:17px;height:17px}
-.alldone .ballotbtn{margin-top:12px;min-height:48px;padding:10px 20px;font-size:15px}
-.closednote{display:flex;gap:8px;align-items:center;justify-content:center;margin-top:12px;font-size:13px;color:var(--muted)}
-.bsheet{width:min(880px,100%)}
-.bprev{position:relative;margin:4px 0 16px;border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 50px -30px rgba(13,13,18,.45);aspect-ratio:16/9;background:#f6f6f9;display:grid;place-items:center}
-.bprev img{width:100%;height:100%;display:block;object-fit:cover}
-.bprev .ld{font-family:Caveat,cursive;font-size:26px;color:var(--muted)}
-.bacts{display:flex;gap:10px;flex-wrap:wrap}
-.bacts .cta{margin:0;flex:1 1 180px;width:auto;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px}
-.bacts .cta svg{width:18px;height:18px}
-.bacts .btn-x{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 20px;border-radius:999px;background:var(--ink);color:#fff;font-weight:600;text-decoration:none;flex:1 1 160px}
-.bacts .ghost{min-height:52px}
-.tip{font-size:13px;color:var(--muted);margin:12px 0 0}
-.tip .hand{font-size:20px;color:var(--teal);margin-right:4px}
-.dl label{display:grid;gap:6px;font-size:13px;font-weight:600;color:var(--muted);margin:6px 0 4px}
-.adminbar{gap:10px;flex-wrap:wrap}
-@media(max-width:600px){
- .cdlab{flex:1 1 100%;text-align:center;margin:0 0 4px}
- .cdrow{padding:12px}
- .cdu{min-width:58px}.cdu b{font-size:25px}
- .next .cta{flex-basis:100%}
- .headr{width:100%;justify-content:space-between}
-}
-@media(prefers-reduced-motion:reduce){.cdu b.tk{animation:none}}
+/* ---- coming soon ---- */
+.back{margin-left:auto;display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border-radius:999px;font-size:13.5px;font-weight:600;background:var(--ink);color:#fff;text-decoration:none;white-space:nowrap}
+.back:hover{background:var(--mag)}
+.soon{position:relative;z-index:2;max-width:680px;margin:44px auto 0;border-radius:30px;padding:clamp(24px,5vw,44px);text-align:center}
+.soon .hand.big{font-size:clamp(46px,9vw,72px);line-height:1;color:var(--mag);display:inline-block;transform:rotate(-4deg);position:relative}
+.soon .hand.big svg{position:absolute;left:4%;right:0;bottom:-14px;width:92%;height:16px;overflow:visible}
+.soon .hand.big path{fill:none;stroke:var(--teal);stroke-width:5;stroke-linecap:round;stroke-dasharray:420;stroke-dashoffset:420;animation:draw 1.1s .6s ease-out forwards}
+.soon h2{font-size:clamp(24px,4vw,32px);letter-spacing:-.02em;margin:30px 0 8px}
+.soon p{color:var(--muted);margin:0 auto;max-width:34em;font-size:16px}
+.perks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:26px 0 4px}
+.perk{display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 10px;border-radius:20px;background:rgba(255,255,255,.75);border:1.5px solid var(--line);font-weight:600;font-size:14.5px}
+.perk i{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;color:#fff;transform:rotate(-6deg)}
+.perk i svg{width:22px;height:22px}
+.perk:nth-child(1) i{background:var(--mag)}.perk:nth-child(2) i{background:var(--teal)}.perk:nth-child(3) i{background:var(--blue)}
+.ctas{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+.ctas a{display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:0 24px;border-radius:999px;font-weight:600;text-decoration:none;font-size:15.5px;transition:transform .2s}
+.ctas a:hover{transform:translateY(-2px)}
+.ctas .x{background:var(--ink);color:#fff}
+.ctas .news{background:var(--mag);color:#fff;box-shadow:0 16px 28px -16px var(--mag)}
+.ctas svg{width:16px;height:16px}
+.s-news{top:560px}
+.back{gap:6px}
+@media(max-width:600px){.perks{grid-template-columns:1fr}.perk{flex-direction:row;justify-content:flex-start;padding:12px 14px}.back span{display:none}}
 </style>
 </head>
 <body>
@@ -356,34 +245,18 @@ mark{background:linear-gradient(transparent 52%,color-mix(in srgb,var(--ac) 30%,
   <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></symbol>
   <symbol id="i-edit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></symbol>
   <symbol id="i-cam" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 8a2 2 0 0 1 2-2h2.5l1.5-2h6l1.5 2H19a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.6"/></symbol>
-  <symbol id="i-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></symbol>
-  <symbol id="i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></symbol>
+ </defs>
+  <symbol id="i-x" viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 3h3.1l-6.8 7.8L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></symbol>
+  <symbol id="i-news" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h13v13a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v9a2 2 0 0 1-2 2"/><path d="M7 9h7M7 12.5h7M7 16h4"/></symbol>
   <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
-  <symbol id="c-smile" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M7.5 10q1.2-1.6 2.4 0M14.1 10q1.2-1.6 2.4 0"/><path d="M7.5 13.5h9a4.5 4.5 0 0 1-9 0z" fill="currentColor"/></symbol>
-  <symbol id="c-film" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/></symbol>
-  <symbol id="c-music" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5" fill="currentColor"/><circle cx="17.5" cy="16" r="2.5" fill="currentColor"/></symbol>
-  <symbol id="c-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20.5s-8-4.6-8-10.4A4.4 4.4 0 0 1 12 7.6a4.4 4.4 0 0 1 8 2.5c0 5.8-8 10.4-8 10.4z"/><path d="M12 7.6l-1.6 4 2.6 2-1.4 4.4" stroke-linecap="round"/></symbol>
-  <symbol id="c-landmark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-5 9 5z"/><path d="M5 9v9M9.5 9v9M14.5 9v9M19 9v9M3 20h18"/></symbol>
-  <symbol id="c-star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.8l2.7 5.6 6.1.8-4.5 4.3 1.1 6.1L12 16.7l-5.4 2.9 1.1-6.1-4.5-4.3 6.1-.8z"/></symbol>
-  <symbol id="c-clap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="10" width="18" height="11" rx="2"/><path d="M3 10l2-5.5 15.5 3L21 10"/><path d="M8 5.3l2.5 3.5M13 6.2l2.5 3.5" stroke-linecap="round"/></symbol>
-  <symbol id="c-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></symbol>
-  <symbol id="c-mask" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5c5 2 11 2 16 0v6a8 8 0 0 1-16 0z"/><path d="M8 10.5h2M14 10.5h2M9 14.5q3 2.5 6 0"/></symbol>
-  <symbol id="c-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9v6l5-3z" fill="currentColor"/></symbol>
-  <symbol id="c-ballot" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16v8H4z"/><path d="M8 12V4h8v8"/><path d="M10 8l1.5 1.5L14 7"/><path d="M8 16h8"/></symbol>
- <symbol id="i-x" viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 3h3.1l-6.8 7.8L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></symbol>
-  <symbol id="i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></symbol>
-  <symbol id="i-card" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 10h6M7 14h10" stroke-linecap="round"/><circle cx="17" cy="9.5" r="1.5" fill="currentColor"/></symbol>
-  <symbol id="i-dl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
-  <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
-  <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 20V11M12 20V5M19 20v-6"/></symbol>
  </defs>
 </svg>
 
 <nav class="glass">
- <img class="logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MjAgNDcwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IlZhYWdhaSI+CjxkZWZzPgo8cmFkaWFsR3JhZGllbnQgaWQ9InZyIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgY3g9IjMxMCIgY3k9IjMwMCIgcj0iMzAwIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM5ZTAwNTUiLz48c3RvcCBvZmZzZXQ9Ii4zOCIgc3RvcC1jb2xvcj0iI2QxMDA2OSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZmNmZiMyIvPjwvcmFkaWFsR3JhZGllbnQ+CjxsaW5lYXJHcmFkaWVudCBpZD0idnQiIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIwIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNiMzAwNWQiLz48c3RvcCBvZmZzZXQ9Ii41IiBzdG9wLWNvbG9yPSIjZDEwMDY5Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZTgzMThmIi8+PC9saW5lYXJHcmFkaWVudD4KPHJhZGlhbEdyYWRpZW50IGlkPSJ2cyIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiIGN4PSIzMTAiIGN5PSIzMDAiIHI9IjcwIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZjNkOWEiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNjMTAwNjIiLz48L3JhZGlhbEdyYWRpZW50Pgo8L2RlZnM+CjxwYXRoIGQ9Ik0zNzAuMCAzMDAuMEw2MDguMCAzMDAuME0zNjkuNyAyOTMuN0w2MDYuMiAyNjguOU0zNjguNyAyODcuNUw2MDAuOSAyMzguMk0zNjcuMSAyODEuNUw1OTIuMyAyMDguM00zNjQuOCAyNzUuNkw1ODAuMyAxNzkuNk0zNjIuMCAyNzAuMEw1NjUuNCAxNTIuNk0zNTguNSAyNjQuN0w1NDcuNiAxMjcuNE0zNTQuNiAyNTkuOUw1MjcuMyAxMDQuM00zNTAuMSAyNTUuNEw1MDQuOCA4My42TTM0NS4zIDI1MS41TDQ4MC40IDY1LjRNMzQwLjAgMjQ4LjBMNDU0LjQgNDkuOE0zMzQuNCAyNDUuMkw0MjcuMSAzNy4wTTMyOC41IDI0Mi45TDM5OC43IDI3LjBNMzIyLjUgMjQxLjNMMzY5LjYgMTkuOE0zMTYuMyAyNDAuM0wzMzkuOSAxNS40TTMxMC4wIDI0MC4wTDMxMC4wIDE0LjBNMzAzLjcgMjQwLjNMMjgwLjEgMTUuNE0yOTcuNSAyNDEuM0wyNTAuNCAxOS44TTI5MS41IDI0Mi45TDIyMS4zIDI3LjBNMjg1LjYgMjQ1LjJMMTkyLjkgMzcuME0yODAuMCAyNDguMEwxNjUuNiA0OS44TTI3NC43IDI1MS41TDEzOS42IDY1LjRNMjY5LjkgMjU1LjRMMTE1LjIgODMuNk0yNjUuNCAyNTkuOUw5Mi43IDEwNC4zTTI2MS41IDI2NC43TDcyLjQgMTI3LjRNMjU4LjAgMjcwLjBMNTQuNiAxNTIuNk0yNTUuMiAyNzUuNkwzOS43IDE3OS42TTI1Mi45IDI4MS41TDI3LjcgMjA4LjNNMjUxLjMgMjg3LjVMMTkuMSAyMzguMk0yNTAuMyAyOTMuN0wxMy44IDI2OC45TTI1MC4wIDMwMC4wTDEyLjAgMzAwLjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCN2cikiIHN0cm9rZS13aWR0aD0iOS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPHBhdGggZD0iTTI1OCAzMDBBNTIgNTIgMCAwIDEgMzYyIDMwMFoiIGZpbGw9InVybCgjdnMpIi8+CjxwYXRoIGQ9Ik0xMTYgMzExSDUwNEw0ODggMzMxSDM0NEwzMTAgMzc1TDI3NiAzMzFIMTMyWiBNMjkzIDMzNUgzMjdMMzEwIDM1N1oiIGZpbGw9IiNjMTAwNjIiIGZpbGwtcnVsZT0iZXZlbm9kZCIvPgo8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwIDE0KSI+PHBhdGggZD0iTTEyMi4wNzA5OTA0NDcwNTcxMSA0NDAuMCA5My42Njg2NTA0MzI5OTA2NSAzNzMuNTk4MDU4NjgwNzg1MzZIMTEzLjkzNjI4NDgxMzQwODQ2TDEzNy44ODY2ODYzMDM0NzYwNyA0MzEuMDczMjM1NjU4MTE2SDEyNS45MTc3ODMxNjI4OTIxMkwxNTAuNDE0NDU2ODU2MDk1MjYgMzczLjU5ODA1ODY4MDc4NTM2SDE2OC45NDg0MTQ3MTA5MzYyTDE0MC41NzU1MTE0OTkzODM4OCA0NDAuMFpNMTcyLjAyMjk0MTE4OTY2MzkyIDQ0MC4wIDIwMS4zNDQ0NDM1NjI5MTkzIDM3My41OTgwNTg2ODA3ODUzNkgyMTkuODQ4OTY0NjE1MjQ2MDhMMjQ5LjE5OTkwMzc5MTAxNTYzIDQ0MC4wSDIyOS43MDQyNDc3NTcyMTU5NEwyMDYuNzY0NjI5Nzc0NTA0NzUgMzgyLjc3OTk2NTk2ODY2NjE1SDIxNC4xMzc2NDkxNDY1MjE4OEwxOTEuMTk4MDMxMTYzODEwNyA0NDAuMFpNMTg4LjA1MTEwMDIyNzA2NTI2IDQyNy4wNzI5OTczMTE1NzE1IDE5Mi44ODkwMjc5MjQzNzMxOCA0MTMuMjQyODgyMTU4NzIzNEgyMjUuMzE3ODc2MjkyMTE3OEwyMzAuMTg1MjQwNzkxOTM5OSA0MjcuMDcyOTk3MzExNTcxNVpNMjUyLjI3NDQzMDI2OTc0MzMzIDQ0MC4wIDI4MS41OTU5MzI2NDI5OTg3IDM3My41OTgwNTg2ODA3ODUzNkgzMDAuMTAwNDUzNjk1MzI1NUwzMjkuNDUxMzkyODcxMDk1MDQgNDQwLjBIMzA5Ljk1NTczNjgzNzI5NTRMMjg3LjAxNjExODg1NDU4NDIgMzgyLjc3OTk2NTk2ODY2NjE1SDI5NC4zODkxMzgyMjY2MDEzTDI3MS40NDk1MjAyNDM4OTAxIDQ0MC4wWk0yNjguMzAyNTg5MzA3MTQ0NyA0MjcuMDcyOTk3MzExNTcxNSAyNzMuMTQwNTE3MDA0NDUyNiA0MTMuMjQyODgyMTU4NzIzNEgzMDUuNTY5MzY1MzcyMTk3MjRMMzEwLjQzNjcyOTg3MjAxOTMgNDI3LjA3Mjk5NzMxMTU3MTVaTTM3My43Mjc4NzA1MTA4NzUxIDQ0MS4zMTE3MDEwNDExMjU4NFEzNjUuNzgyNTI0ODQ2NDU1NjYgNDQxLjMxMTcwMTA0MTEyNTg0IDM1OS4wODgzNTEyNDc4MjExNSA0MzguNzk3OTEzMjYyNjEyN1EzNTIuMzk0MTc3NjQ5MTg2NyA0MzYuMjg0MTI1NDg0MDk5NTUgMzQ3LjQ3MjkwNTY1NTI3MzkgNDMxLjY1MDcwNzk5MzAxMTZRMzQyLjU1MTYzMzY2MTM2MTEgNDI3LjAxNzI5MDUwMTkyMzcgMzM5LjgzMDEzMjg5NDkzNjM2IDQyMC43MDU4MzEzMjIyODQ0UTMzNy4xMDg2MzIxMjg1MTE2NiA0MTQuMzk0MzcyMTQyNjQ1MDcgMzM3LjEwODYzMjEyODUxMTY2IDQwNi43OTkwMjkzNDAzOTI3UTMzNy4xMDg2MzIxMjg1MTE2NiAzOTkuMjAzNjg2NTM4MTQwMyAzMzkuODMwMTMyODk0OTM2MzYgMzkyLjg5MjIyNzM1ODUwMVEzNDIuNTUxNjMzNjYxMzYxMSAzODYuNTgwNzY4MTc4ODYxNjYgMzQ3LjUyMDMzNTYxMzM1OTA3IDM4MS45NDczNTA2ODc3NzM3UTM1Mi40ODkwMzc1NjUzNTcgMzc3LjMxMzkzMzE5NjY4NTc1IDM1OS4yNDg2MzQyNzc2NDc2IDM3NC44MDAxNDU0MTgxNzI2M1EzNjYuMDA4MjMwOTg5OTM4MiAzNzIuMjg2MzU3NjM5NjU5NSAzNzQuMTEzODU5Njg0MTg0MTUgMzcyLjI4NjM1NzYzOTY1OTVRMzgzLjQ0OTQyODUyMDY0MTMgMzcyLjI4NjM1NzYzOTY1OTUgMzkwLjg0MTk4ODQ1OTYwODUgMzc1LjQwMDM5NzA4ODAyMTJRMzk4LjIzNDU0ODM5ODU3NTcgMzc4LjUxNDQzNjUzNjM4Mjg1IDQwMy4xNDQzNzY3NDU1NDUzNCAzODQuMzg1OTYzMDYyMzExMkwzOTEuMTQ2MDM2ODAyNDQ3MiAzOTUuMjA2Njg2OTU5NTk4NlEzODcuNzUwNzI4MzQ2MTk5NyAzOTEuNDg0MjYyOTM1MDcwMyAzODMuNzg5NTM1MTQ3MjQ0MyAzODkuNjM0NDk0NTY5NzQ5MzRRMzc5LjgyODM0MTk0ODI4ODkgMzg3Ljc4NDcyNjIwNDQyODM1IDM3NS4wNDYxMjEwNjA2Mjg3NiAzODcuNzg0NzI2MjA0NDI4MzVRMzcwLjc4NzI4NTA4MjIxNzg2IDM4Ny43ODQ3MjYyMDQ0MjgzNSAzNjcuMjg0MDUzNjc4ODU1NSAzODkuMTI5MTAyODE2MDcxMVEzNjMuNzgwODIyMjc1NDkzMTYgMzkwLjQ3MzQ3OTQyNzcxMzg3IDM2MS4yODE3ODg4ODQ1NDgyMyAzOTIuOTkzNzgwNzI4NTQzN1EzNTguNzgyNzU1NDkzNjAzMyAzOTUuNTE0MDgyMDI5MzczNSAzNTcuNDIzNjYwNDgwNzAzNDYgMzk4Ljk5MTE1MTM4NDUzNTY3UTM1Ni4wNjQ1NjU0Njc4MDM3IDQwMi40NjgyMjA3Mzk2OTc4IDM1Ni4wNjQ1NjU0Njc4MDM3IDQwNi43OTkwMjkzNDAzOTI3UTM1Ni4wNjQ1NjU0Njc4MDM3IDQxMC45Njk1NTQ5MTEyNjExIDM1Ny40MjM2NjA0ODA3MDM0NiA0MTQuNDc5MzM1ODIzMjUxM1EzNTguNzgyNzU1NDkzNjAzMyA0MTcuOTg5MTE2NzM1MjQxNSAzNjEuMjgxNzg4ODg0NTQ4MjMgNDIwLjUyNDEzNjQzNzMyODRRMzYzLjc4MDgyMjI3NTQ5MzE2IDQyMy4wNTkxNTYxMzk0MTUzNCAzNjcuMjAzOTEyMTYzOTQyMyA0MjQuNDM2MjQ0MzA3ODg2MTdRMzcwLjYyNzAwMjA1MjM5MTQgNDI1LjgxMzMzMjQ3NjM1NyAzNzQuODIwNDE0OTE3MTQ2MTQgNDI1LjgxMzMzMjQ3NjM1N1EzNzkuMDI2OTI2Nzk5MTU2NTcgNDI1LjgxMzMzMjQ3NjM1NyAzODIuOTg0ODQ1MjQzNzk4MSA0MjQuNDI5Njk0Nzk5MjU4M1EzODYuOTQyNzYzNjg4NDM5NiA0MjMuMDQ2MDU3MTIyMTU5NjUgMzkxLjA1MTE3Njg4NjI3Njk1IDQxOS43MDk2MjIyNzA5NDA0M0w0MDEuNjAwNDIwMDUyMzA5MDYgNDMyLjg2OTE2ODUwMTk2ODU1UTM5NS44NTMxOTAyNDUwNjUxNSA0MzYuOTc3NTgxNjk5ODA1ODUgMzg4LjM5ODQ4MTk0Njc1NTcgNDM5LjE0NDY0MTM3MDQ2NThRMzgwLjk0Mzc3MzY0ODQ0NjIgNDQxLjMxMTcwMTA0MTEyNTg0IDM3My43Mjc4NzA1MTA4NzUxIDQ0MS4zMTE3MDEwNDExMjU4NFpNNDAxLjYwMDQyMDA1MjMwOTA2IDQzMi44NjkxNjg1MDE5Njg1NSAzODQuOTUwNjMzNDc2MjQwODUgNDMwLjQ2NDkyMzA1NDU3MTY3VjQwNS4zNzkzNjkzNjU4NDA4M0g0MDEuNjAwNDIwMDUyMzA5MDZaTTQxMS4yNTk2NDk3NzExNzczIDQ0MC4wIDQ0MC41ODExNTIxNDQ0MzI3IDM3My41OTgwNTg2ODA3ODUzNkg0NTkuMDg1NjczMTk2NzU5NDRMNDg4LjQzNjYxMjM3MjUyODk0IDQ0MC4wSDQ2OC45NDA5NTYzMzg3MjkzTDQ0Ni4wMDEzMzgzNTYwMTgxIDM4Mi43Nzk5NjU5Njg2NjYxNUg0NTMuMzc0MzU3NzI4MDM1Mkw0MzAuNDM0NzM5NzQ1MzI0MDcgNDQwLjBaTTQyNy4yODc4MDg4MDg1Nzg2IDQyNy4wNzI5OTczMTE1NzE1IDQzMi4xMjU3MzY1MDU4ODY1NSA0MTMuMjQyODgyMTU4NzIzNEg0NjQuNTU0NTg0ODczNjMxMTRMNDY5LjQyMTk0OTM3MzQ1MzIzIDQyNy4wNzI5OTczMTE1NzE1Wk00OTkuNTE1Mjg2MTQ4MDgyMiA0NDAuMFYzNzMuNTk4MDU4NjgwNzg1MzZINTE4LjMxMDkzNjQ1NzU0NzhWNDQwLjBaIiBmaWxsPSJ1cmwoI3Z0KSIvPgo8L2c+PC9zdmc+" alt="Vaagai" width="61" height="46">
+ <a href="../" aria-label="Vaagai Media home"><img class="logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MjAgNDcwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IlZhYWdhaSI+CjxkZWZzPgo8cmFkaWFsR3JhZGllbnQgaWQ9InZyIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgY3g9IjMxMCIgY3k9IjMwMCIgcj0iMzAwIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM5ZTAwNTUiLz48c3RvcCBvZmZzZXQ9Ii4zOCIgc3RvcC1jb2xvcj0iI2QxMDA2OSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZmNmZiMyIvPjwvcmFkaWFsR3JhZGllbnQ+CjxsaW5lYXJHcmFkaWVudCBpZD0idnQiIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIwIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNiMzAwNWQiLz48c3RvcCBvZmZzZXQ9Ii41IiBzdG9wLWNvbG9yPSIjZDEwMDY5Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZTgzMThmIi8+PC9saW5lYXJHcmFkaWVudD4KPHJhZGlhbEdyYWRpZW50IGlkPSJ2cyIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiIGN4PSIzMTAiIGN5PSIzMDAiIHI9IjcwIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZjNkOWEiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNjMTAwNjIiLz48L3JhZGlhbEdyYWRpZW50Pgo8L2RlZnM+CjxwYXRoIGQ9Ik0zNzAuMCAzMDAuMEw2MDguMCAzMDAuME0zNjkuNyAyOTMuN0w2MDYuMiAyNjguOU0zNjguNyAyODcuNUw2MDAuOSAyMzguMk0zNjcuMSAyODEuNUw1OTIuMyAyMDguM00zNjQuOCAyNzUuNkw1ODAuMyAxNzkuNk0zNjIuMCAyNzAuMEw1NjUuNCAxNTIuNk0zNTguNSAyNjQuN0w1NDcuNiAxMjcuNE0zNTQuNiAyNTkuOUw1MjcuMyAxMDQuM00zNTAuMSAyNTUuNEw1MDQuOCA4My42TTM0NS4zIDI1MS41TDQ4MC40IDY1LjRNMzQwLjAgMjQ4LjBMNDU0LjQgNDkuOE0zMzQuNCAyNDUuMkw0MjcuMSAzNy4wTTMyOC41IDI0Mi45TDM5OC43IDI3LjBNMzIyLjUgMjQxLjNMMzY5LjYgMTkuOE0zMTYuMyAyNDAuM0wzMzkuOSAxNS40TTMxMC4wIDI0MC4wTDMxMC4wIDE0LjBNMzAzLjcgMjQwLjNMMjgwLjEgMTUuNE0yOTcuNSAyNDEuM0wyNTAuNCAxOS44TTI5MS41IDI0Mi45TDIyMS4zIDI3LjBNMjg1LjYgMjQ1LjJMMTkyLjkgMzcuME0yODAuMCAyNDguMEwxNjUuNiA0OS44TTI3NC43IDI1MS41TDEzOS42IDY1LjRNMjY5LjkgMjU1LjRMMTE1LjIgODMuNk0yNjUuNCAyNTkuOUw5Mi43IDEwNC4zTTI2MS41IDI2NC43TDcyLjQgMTI3LjRNMjU4LjAgMjcwLjBMNTQuNiAxNTIuNk0yNTUuMiAyNzUuNkwzOS43IDE3OS42TTI1Mi45IDI4MS41TDI3LjcgMjA4LjNNMjUxLjMgMjg3LjVMMTkuMSAyMzguMk0yNTAuMyAyOTMuN0wxMy44IDI2OC45TTI1MC4wIDMwMC4wTDEyLjAgMzAwLjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCN2cikiIHN0cm9rZS13aWR0aD0iOS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPHBhdGggZD0iTTI1OCAzMDBBNTIgNTIgMCAwIDEgMzYyIDMwMFoiIGZpbGw9InVybCgjdnMpIi8+CjxwYXRoIGQ9Ik0xMTYgMzExSDUwNEw0ODggMzMxSDM0NEwzMTAgMzc1TDI3NiAzMzFIMTMyWiBNMjkzIDMzNUgzMjdMMzEwIDM1N1oiIGZpbGw9IiNjMTAwNjIiIGZpbGwtcnVsZT0iZXZlbm9kZCIvPgo8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwIDE0KSI+PHBhdGggZD0iTTEyMi4wNzA5OTA0NDcwNTcxMSA0NDAuMCA5My42Njg2NTA0MzI5OTA2NSAzNzMuNTk4MDU4NjgwNzg1MzZIMTEzLjkzNjI4NDgxMzQwODQ2TDEzNy44ODY2ODYzMDM0NzYwNyA0MzEuMDczMjM1NjU4MTE2SDEyNS45MTc3ODMxNjI4OTIxMkwxNTAuNDE0NDU2ODU2MDk1MjYgMzczLjU5ODA1ODY4MDc4NTM2SDE2OC45NDg0MTQ3MTA5MzYyTDE0MC41NzU1MTE0OTkzODM4OCA0NDAuMFpNMTcyLjAyMjk0MTE4OTY2MzkyIDQ0MC4wIDIwMS4zNDQ0NDM1NjI5MTkzIDM3My41OTgwNTg2ODA3ODUzNkgyMTkuODQ4OTY0NjE1MjQ2MDhMMjQ5LjE5OTkwMzc5MTAxNTYzIDQ0MC4wSDIyOS43MDQyNDc3NTcyMTU5NEwyMDYuNzY0NjI5Nzc0NTA0NzUgMzgyLjc3OTk2NTk2ODY2NjE1SDIxNC4xMzc2NDkxNDY1MjE4OEwxOTEuMTk4MDMxMTYzODEwNyA0NDAuMFpNMTg4LjA1MTEwMDIyNzA2NTI2IDQyNy4wNzI5OTczMTE1NzE1IDE5Mi44ODkwMjc5MjQzNzMxOCA0MTMuMjQyODgyMTU4NzIzNEgyMjUuMzE3ODc2MjkyMTE3OEwyMzAuMTg1MjQwNzkxOTM5OSA0MjcuMDcyOTk3MzExNTcxNVpNMjUyLjI3NDQzMDI2OTc0MzMzIDQ0MC4wIDI4MS41OTU5MzI2NDI5OTg3IDM3My41OTgwNTg2ODA3ODUzNkgzMDAuMTAwNDUzNjk1MzI1NUwzMjkuNDUxMzkyODcxMDk1MDQgNDQwLjBIMzA5Ljk1NTczNjgzNzI5NTRMMjg3LjAxNjExODg1NDU4NDIgMzgyLjc3OTk2NTk2ODY2NjE1SDI5NC4zODkxMzgyMjY2MDEzTDI3MS40NDk1MjAyNDM4OTAxIDQ0MC4wWk0yNjguMzAyNTg5MzA3MTQ0NyA0MjcuMDcyOTk3MzExNTcxNSAyNzMuMTQwNTE3MDA0NDUyNiA0MTMuMjQyODgyMTU4NzIzNEgzMDUuNTY5MzY1MzcyMTk3MjRMMzEwLjQzNjcyOTg3MjAxOTMgNDI3LjA3Mjk5NzMxMTU3MTVaTTM3My43Mjc4NzA1MTA4NzUxIDQ0MS4zMTE3MDEwNDExMjU4NFEzNjUuNzgyNTI0ODQ2NDU1NjYgNDQxLjMxMTcwMTA0MTEyNTg0IDM1OS4wODgzNTEyNDc4MjExNSA0MzguNzk3OTEzMjYyNjEyN1EzNTIuMzk0MTc3NjQ5MTg2NyA0MzYuMjg0MTI1NDg0MDk5NTUgMzQ3LjQ3MjkwNTY1NTI3MzkgNDMxLjY1MDcwNzk5MzAxMTZRMzQyLjU1MTYzMzY2MTM2MTEgNDI3LjAxNzI5MDUwMTkyMzcgMzM5LjgzMDEzMjg5NDkzNjM2IDQyMC43MDU4MzEzMjIyODQ0UTMzNy4xMDg2MzIxMjg1MTE2NiA0MTQuMzk0MzcyMTQyNjQ1MDcgMzM3LjEwODYzMjEyODUxMTY2IDQwNi43OTkwMjkzNDAzOTI3UTMzNy4xMDg2MzIxMjg1MTE2NiAzOTkuMjAzNjg2NTM4MTQwMyAzMzkuODMwMTMyODk0OTM2MzYgMzkyLjg5MjIyNzM1ODUwMVEzNDIuNTUxNjMzNjYxMzYxMSAzODYuNTgwNzY4MTc4ODYxNjYgMzQ3LjUyMDMzNTYxMzM1OTA3IDM4MS45NDczNTA2ODc3NzM3UTM1Mi40ODkwMzc1NjUzNTcgMzc3LjMxMzkzMzE5NjY4NTc1IDM1OS4yNDg2MzQyNzc2NDc2IDM3NC44MDAxNDU0MTgxNzI2M1EzNjYuMDA4MjMwOTg5OTM4MiAzNzIuMjg2MzU3NjM5NjU5NSAzNzQuMTEzODU5Njg0MTg0MTUgMzcyLjI4NjM1NzYzOTY1OTVRMzgzLjQ0OTQyODUyMDY0MTMgMzcyLjI4NjM1NzYzOTY1OTUgMzkwLjg0MTk4ODQ1OTYwODUgMzc1LjQwMDM5NzA4ODAyMTJRMzk4LjIzNDU0ODM5ODU3NTcgMzc4LjUxNDQzNjUzNjM4Mjg1IDQwMy4xNDQzNzY3NDU1NDUzNCAzODQuMzg1OTYzMDYyMzExMkwzOTEuMTQ2MDM2ODAyNDQ3MiAzOTUuMjA2Njg2OTU5NTk4NlEzODcuNzUwNzI4MzQ2MTk5NyAzOTEuNDg0MjYyOTM1MDcwMyAzODMuNzg5NTM1MTQ3MjQ0MyAzODkuNjM0NDk0NTY5NzQ5MzRRMzc5LjgyODM0MTk0ODI4ODkgMzg3Ljc4NDcyNjIwNDQyODM1IDM3NS4wNDYxMjEwNjA2Mjg3NiAzODcuNzg0NzI2MjA0NDI4MzVRMzcwLjc4NzI4NTA4MjIxNzg2IDM4Ny43ODQ3MjYyMDQ0MjgzNSAzNjcuMjg0MDUzNjc4ODU1NSAzODkuMTI5MTAyODE2MDcxMVEzNjMuNzgwODIyMjc1NDkzMTYgMzkwLjQ3MzQ3OTQyNzcxMzg3IDM2MS4yODE3ODg4ODQ1NDgyMyAzOTIuOTkzNzgwNzI4NTQzN1EzNTguNzgyNzU1NDkzNjAzMyAzOTUuNTE0MDgyMDI5MzczNSAzNTcuNDIzNjYwNDgwNzAzNDYgMzk4Ljk5MTE1MTM4NDUzNTY3UTM1Ni4wNjQ1NjU0Njc4MDM3IDQwMi40NjgyMjA3Mzk2OTc4IDM1Ni4wNjQ1NjU0Njc4MDM3IDQwNi43OTkwMjkzNDAzOTI3UTM1Ni4wNjQ1NjU0Njc4MDM3IDQxMC45Njk1NTQ5MTEyNjExIDM1Ny40MjM2NjA0ODA3MDM0NiA0MTQuNDc5MzM1ODIzMjUxM1EzNTguNzgyNzU1NDkzNjAzMyA0MTcuOTg5MTE2NzM1MjQxNSAzNjEuMjgxNzg4ODg0NTQ4MjMgNDIwLjUyNDEzNjQzNzMyODRRMzYzLjc4MDgyMjI3NTQ5MzE2IDQyMy4wNTkxNTYxMzk0MTUzNCAzNjcuMjAzOTEyMTYzOTQyMyA0MjQuNDM2MjQ0MzA3ODg2MTdRMzcwLjYyNzAwMjA1MjM5MTQgNDI1LjgxMzMzMjQ3NjM1NyAzNzQuODIwNDE0OTE3MTQ2MTQgNDI1LjgxMzMzMjQ3NjM1N1EzNzkuMDI2OTI2Nzk5MTU2NTcgNDI1LjgxMzMzMjQ3NjM1NyAzODIuOTg0ODQ1MjQzNzk4MSA0MjQuNDI5Njk0Nzk5MjU4M1EzODYuOTQyNzYzNjg4NDM5NiA0MjMuMDQ2MDU3MTIyMTU5NjUgMzkxLjA1MTE3Njg4NjI3Njk1IDQxOS43MDk2MjIyNzA5NDA0M0w0MDEuNjAwNDIwMDUyMzA5MDYgNDMyLjg2OTE2ODUwMTk2ODU1UTM5NS44NTMxOTAyNDUwNjUxNSA0MzYuOTc3NTgxNjk5ODA1ODUgMzg4LjM5ODQ4MTk0Njc1NTcgNDM5LjE0NDY0MTM3MDQ2NThRMzgwLjk0Mzc3MzY0ODQ0NjIgNDQxLjMxMTcwMTA0MTEyNTg0IDM3My43Mjc4NzA1MTA4NzUxIDQ0MS4zMTE3MDEwNDExMjU4NFpNNDAxLjYwMDQyMDA1MjMwOTA2IDQzMi44NjkxNjg1MDE5Njg1NSAzODQuOTUwNjMzNDc2MjQwODUgNDMwLjQ2NDkyMzA1NDU3MTY3VjQwNS4zNzkzNjkzNjU4NDA4M0g0MDEuNjAwNDIwMDUyMzA5MDZaTTQxMS4yNTk2NDk3NzExNzczIDQ0MC4wIDQ0MC41ODExNTIxNDQ0MzI3IDM3My41OTgwNTg2ODA3ODUzNkg0NTkuMDg1NjczMTk2NzU5NDRMNDg4LjQzNjYxMjM3MjUyODk0IDQ0MC4wSDQ2OC45NDA5NTYzMzg3MjkzTDQ0Ni4wMDEzMzgzNTYwMTgxIDM4Mi43Nzk5NjU5Njg2NjYxNUg0NTMuMzc0MzU3NzI4MDM1Mkw0MzAuNDM0NzM5NzQ1MzI0MDcgNDQwLjBaTTQyNy4yODc4MDg4MDg1Nzg2IDQyNy4wNzI5OTczMTE1NzE1IDQzMi4xMjU3MzY1MDU4ODY1NSA0MTMuMjQyODgyMTU4NzIzNEg0NjQuNTU0NTg0ODczNjMxMTRMNDY5LjQyMTk0OTM3MzQ1MzIzIDQyNy4wNzI5OTczMTE1NzE1Wk00OTkuNTE1Mjg2MTQ4MDgyMiA0NDAuMFYzNzMuNTk4MDU4NjgwNzg1MzZINTE4LjMxMDkzNjQ1NzU0NzhWNDQwLjBaIiBmaWxsPSJ1cmwoI3Z0KSIvPgo8L2c+PC9zdmc+" alt="Vaagai" width="61" height="46"></a>
  <div class="navt">Vaagai Awards <span>2026</span></div>
- <a class="backnews" id="backNews" href="../" hidden>&larr; <span>Back to </span>news</a>
- <span class="pill" id="status">Connecting…</span>
+ <a class="back" href="../">&larr; <span>Back to </span>news</a>
 </nav>
 
 <section class="hero">
@@ -418,50 +291,28 @@ mark{background:linear-gradient(transparent 52%,color-mix(in srgb,var(--ac) 30%,
   <div class="stk glass s-tv"><span class="bob" style="animation-delay:-1.4s"><svg viewBox="0 0 48 48"><path d="M17 4l7 7 7-7" fill="none" stroke="#0d0d12" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="4" y="11" width="40" height="29" rx="6" fill="#0d0d12"/><rect x="8" y="15" width="26" height="21" rx="3" fill="#0e9f8a"/><circle cx="39" cy="20" r="2" fill="#fff"/><circle cx="39" cy="27" r="2" fill="#fff"/><g class="blink"><rect x="11" y="18" width="20" height="9" rx="2" fill="#d10069"/><text x="21" y="25.2" text-anchor="middle" font-family="Inter,sans-serif" font-weight="800" font-size="7" fill="#fff">LIVE</text></g><path d="M12 44h24" stroke="#0d0d12" stroke-width="2.4" stroke-linecap="round"/></svg></span></div>
   <div class="stk glass s-mega"><span class="tilt" style="animation-delay:-1s"><svg viewBox="0 0 48 48"><path d="M5 19v10h7l18 10V9L12 19z" fill="#0e9f8a" stroke="#0d0d12" stroke-width="2.4" stroke-linejoin="round"/><path d="M12 29l3 10h6l-3-8" fill="#fff" stroke="#0d0d12" stroke-width="2.4" stroke-linejoin="round"/><path class="wave" d="M35 18a8 8 0 0 1 0 12" fill="none" stroke="#d10069" stroke-width="2.6" stroke-linecap="round"/><path class="wave w2" d="M39 14a14 14 0 0 1 0 20" fill="none" stroke="#2f6bff" stroke-width="2.6" stroke-linecap="round"/></svg></span></div>
   <div class="stk glass s-lol"><span class="pop"><svg viewBox="0 0 48 48"><path d="M5 9h38v24H21l-9 8v-8H5z" fill="#2f6bff" stroke="#0d0d12" stroke-width="2.4" stroke-linejoin="round"/><text x="24" y="27" text-anchor="middle" font-family="Caveat,cursive" font-weight="700" font-size="17" fill="#fff">haha!</text></svg></span></div>
-  <div class="note hand">tap your fave!<svg viewBox="0 0 110 70"><path d="M6 6c10 34 40 52 92 50" fill="none" stroke="#d10069" stroke-width="3" stroke-linecap="round"/><path d="M86 46l13 10-15 6" fill="none" stroke="#d10069" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
  </div>
 
  
  <div class="head">
   <div class="kick hand">Tamil X's favourites, picked by you</div>
   <h1>Vaagai <span class="hl m">Awards<svg viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true"><path d="M6 22 C 60 10, 150 18, 296 8 L 298 50 C 210 58, 110 52, 2 58 Z"/></svg></span> <span class="hl b">2026<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 12 C 40 4, 90 16, 130 8 S 180 6, 196 10"/></svg></span></h1>
-  <p class="sub">From movies and music to politics and the accounts that make you laugh. One vote per device in each category, with live results once you've voted.</p>
-  <div class="cd" id="cd">
-   <div class="cdrow glass" role="timer" aria-label="Time left to vote"><span class="cdlab" id="cdlab">voting closes in</span>
-    <span class="cdu"><b id="cdd">0</b><small>days</small></span><span class="cdu"><b id="cdh">00</b><small>hours</small></span><span class="cdu"><b id="cdm">00</b><small>mins</small></span><span class="cdu s"><b id="cds">00</b><small>secs</small></span>
-   </div>
-   <div class="cdclosed glass"><svg><use href="#i-trophy"/></svg>Voting has closed. Winners coming soon!</div>
-   <div class="cdsub"><span><svg><use href="#i-clock"/></svg><span id="cdDate"></span></span><a class="xlink" id="cdShare" href="#" target="_blank" rel="noopener"><svg width="14" height="14"><use href="#i-x"/></svg>Share the awards on X</a></div>
-  </div>
  </div>
 
- <div class="cats">
-  <div class="cathead">
-   <h2>Categories<span class="hand">pick one, vote, repeat</span></h2>
-   <div class="headr"><div class="prog"><span id="progTxt"></span><span class="segs" id="segs"></span></div><button class="ballotbtn" id="ballotBtn" type="button" disabled><svg><use href="#i-card"/></svg>My ballot card</button></div>
+ <article class="soon glass">
+  <span class="hand big">coming soon!<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 12 C 40 4, 90 16, 130 8 S 180 6, 196 10"/></svg></span>
+  <h2>We're finalising the categories</h2>
+  <p>The Vaagai Awards 2026 will let Tamil X pick its favourites. Voting opens soon. Follow us on X so you hear the moment it goes live.</p>
+  <div class="perks">
+   <div class="perk"><i><svg><use href="#i-trophy"/></svg></i>Vote for your favourites</div>
+   <div class="perk"><i><svg><use href="#i-lock"/></svg></i>One vote per device</div>
+   <div class="perk"><i><svg><use href="#i-chart"/></svg></i>Live results</div>
   </div>
-  <div class="railwrap">
-   <div class="rail" id="rail" role="tablist" aria-label="Award categories"></div>
-  </div>
-  <div class="arrows" style="justify-content:flex-end;margin-top:-4px"><button class="arr" id="railL" type="button" aria-label="Scroll categories left"><svg><use href="#i-left"/></svg></button><button class="arr" id="railR" type="button" aria-label="Scroll categories right"><svg><use href="#i-right"/></svg></button></div>
- </div>
-
- <article class="card glass" id="card" aria-labelledby="qtext">
-  <div class="big glass" aria-hidden="true"><span><svg><use id="bigUse" href="#c-smile"/></svg></span></div>
-  <div class="cat"><span class="chip"><svg><use href="#i-trophy"/></svg><span id="ctitle"></span></span><span class="hand" id="cnote"></span></div>
-  <div class="body" id="body">
-   <h2 id="qtext"></h2>
-   <p class="meta" id="meta"></p>
-   <div id="poll"></div>
-  </div>
-  <div class="foot"><span><svg><use href="#i-eye"/></svg>Open voting</span><span><svg><use href="#i-shield"/></svg>One vote per device</span></div>
-  <div class="pager">
-   <button class="ghost" type="button" id="prevQ"><svg><use href="#i-left"/></svg><span>Previous</span></button>
-   <span id="pos"></span>
-   <button class="ghost" type="button" id="nextQ"><span>Next</span><svg><use href="#i-right"/></svg></button>
+  <div class="ctas">
+   <a class="x" href="https://x.com/intent/follow?screen_name=vaagaimedia" target="_blank" rel="noopener"><svg><use href="#i-x"/></svg>Follow @vaagaimedia</a>
+   <a class="news" href="../"><svg><use href="#i-news"/></svg>Read the latest news</a>
   </div>
  </article>
- <div class="adminbar" id="adminbar" hidden><button class="ghost" id="openAdmin" type="button"><svg><use href="#i-edit"/></svg>Edit this category's options</button><button class="ghost" id="openDeadline" type="button"><svg><use href="#i-clock"/></svg>Voting deadline</button></div>
 </section>
 
 <div class="tapes" aria-hidden="true">
@@ -469,604 +320,20 @@ mark{background:linear-gradient(transparent 52%,color-mix(in srgb,var(--ac) 30%,
  <div class="tape t2"><div class="livebox">LIVE</div><div class="track" id="tr2"></div></div>
 </div>
 
-<footer>
- <div class="l"><img class="logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MjAgNDcwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IlZhYWdhaSI+CjxkZWZzPgo8cmFkaWFsR3JhZGllbnQgaWQ9InZyIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgY3g9IjMxMCIgY3k9IjMwMCIgcj0iMzAwIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM5ZTAwNTUiLz48c3RvcCBvZmZzZXQ9Ii4zOCIgc3RvcC1jb2xvcj0iI2QxMDA2OSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZmNmZiMyIvPjwvcmFkaWFsR3JhZGllbnQ+CjxsaW5lYXJHcmFkaWVudCBpZD0idnQiIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIwIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNiMzAwNWQiLz48c3RvcCBvZmZzZXQ9Ii41IiBzdG9wLWNvbG9yPSIjZDEwMDY5Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZTgzMThmIi8+PC9saW5lYXJHcmFkaWVudD4KPHJhZGlhbEdyYWRpZW50IGlkPSJ2cyIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiIGN4PSIzMTAiIGN5PSIzMDAiIHI9IjcwIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZjNkOWEiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNjMTAwNjIiLz48L3JhZGlhbEdyYWRpZW50Pgo8L2RlZnM+CjxwYXRoIGQ9Ik0zNzAuMCAzMDAuMEw2MDguMCAzMDAuME0zNjkuNyAyOTMuN0w2MDYuMiAyNjguOU0zNjguNyAyODcuNUw2MDAuOSAyMzguMk0zNjcuMSAyODEuNUw1OTIuMyAyMDguM00zNjQuOCAyNzUuNkw1ODAuMyAxNzkuNk0zNjIuMCAyNzAuMEw1NjUuNCAxNTIuNk0zNTguNSAyNjQuN0w1NDcuNiAxMjcuNE0zNTQuNiAyNTkuOUw1MjcuMyAxMDQuM00zNTAuMSAyNTUuNEw1MDQuOCA4My42TTM0NS4zIDI1MS41TDQ4MC40IDY1LjRNMzQwLjAgMjQ4LjBMNDU0LjQgNDkuOE0zMzQuNCAyNDUuMkw0MjcuMSAzNy4wTTMyOC41IDI0Mi45TDM5OC43IDI3LjBNMzIyLjUgMjQxLjNMMzY5LjYgMTkuOE0zMTYuMyAyNDAuM0wzMzkuOSAxNS40TTMxMC4wIDI0MC4wTDMxMC4wIDE0LjBNMzAzLjcgMjQwLjNMMjgwLjEgMTUuNE0yOTcuNSAyNDEuM0wyNTAuNCAxOS44TTI5MS41IDI0Mi45TDIyMS4zIDI3LjBNMjg1LjYgMjQ1LjJMMTkyLjkgMzcuME0yODAuMCAyNDguMEwxNjUuNiA0OS44TTI3NC43IDI1MS41TDEzOS42IDY1LjRNMjY5LjkgMjU1LjRMMTE1LjIgODMuNk0yNjUuNCAyNTkuOUw5Mi43IDEwNC4zTTI2MS41IDI2NC43TDcyLjQgMTI3LjRNMjU4LjAgMjcwLjBMNTQuNiAxNTIuNk0yNTUuMiAyNzUuNkwzOS43IDE3OS42TTI1Mi45IDI4MS41TDI3LjcgMjA4LjNNMjUxLjMgMjg3LjVMMTkuMSAyMzguMk0yNTAuMyAyOTMuN0wxMy44IDI2OC45TTI1MC4wIDMwMC4wTDEyLjAgMzAwLjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCN2cikiIHN0cm9rZS13aWR0aD0iOS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPHBhdGggZD0iTTI1OCAzMDBBNTIgNTIgMCAwIDEgMzYyIDMwMFoiIGZpbGw9InVybCgjdnMpIi8+CjxwYXRoIGQ9Ik0xMTYgMzExSDUwNEw0ODggMzMxSDM0NEwzMTAgMzc1TDI3NiAzMzFIMTMyWiBNMjkzIDMzNUgzMjdMMzEwIDM1N1oiIGZpbGw9IiNjMTAwNjIiIGZpbGwtcnVsZT0iZXZlbm9kZCIvPgo8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwIDE0KSI+PHBhdGggZD0iTTEyMi4wNzA5OTA0NDcwNTcxMSA0NDAuMCA5My42Njg2NTA0MzI5OTA2NSAzNzMuNTk4MDU4NjgwNzg1MzZIMTEzLjkzNjI4NDgxMzQwODQ2TDEzNy44ODY2ODYzMDM0NzYwNyA0MzEuMDczMjM1NjU4MTE2SDEyNS45MTc3ODMxNjI4OTIxMkwxNTAuNDE0NDU2ODU2MDk1MjYgMzczLjU5ODA1ODY4MDc4NTM2SDE2OC45NDg0MTQ3MTA5MzYyTDE0MC41NzU1MTE0OTkzODM4OCA0NDAuMFpNMTcyLjAyMjk0MTE4OTY2MzkyIDQ0MC4wIDIwMS4zNDQ0NDM1NjI5MTkzIDM3My41OTgwNTg2ODA3ODUzNkgyMTkuODQ4OTY0NjE1MjQ2MDhMMjQ5LjE5OTkwMzc5MTAxNTYzIDQ0MC4wSDIyOS43MDQyNDc3NTcyMTU5NEwyMDYuNzY0NjI5Nzc0NTA0NzUgMzgyLjc3OTk2NTk2ODY2NjE1SDIxNC4xMzc2NDkxNDY1MjE4OEwxOTEuMTk4MDMxMTYzODEwNyA0NDAuMFpNMTg4LjA1MTEwMDIyNzA2NTI2IDQyNy4wNzI5OTczMTE1NzE1IDE5Mi44ODkwMjc5MjQzNzMxOCA0MTMuMjQyODgyMTU4NzIzNEgyMjUuMzE3ODc2MjkyMTE3OEwyMzAuMTg1MjQwNzkxOTM5OSA0MjcuMDcyOTk3MzExNTcxNVpNMjUyLjI3NDQzMDI2OTc0MzMzIDQ0MC4wIDI4MS41OTU5MzI2NDI5OTg3IDM3My41OTgwNTg2ODA3ODUzNkgzMDAuMTAwNDUzNjk1MzI1NUwzMjkuNDUxMzkyODcxMDk1MDQgNDQwLjBIMzA5Ljk1NTczNjgzNzI5NTRMMjg3LjAxNjExODg1NDU4NDIgMzgyLjc3OTk2NTk2ODY2NjE1SDI5NC4zODkxMzgyMjY2MDEzTDI3MS40NDk1MjAyNDM4OTAxIDQ0MC4wWk0yNjguMzAyNTg5MzA3MTQ0NyA0MjcuMDcyOTk3MzExNTcxNSAyNzMuMTQwNTE3MDA0NDUyNiA0MTMuMjQyODgyMTU4NzIzNEgzMDUuNTY5MzY1MzcyMTk3MjRMMzEwLjQzNjcyOTg3MjAxOTMgNDI3LjA3Mjk5NzMxMTU3MTVaTTM3My43Mjc4NzA1MTA4NzUxIDQ0MS4zMTE3MDEwNDExMjU4NFEzNjUuNzgyNTI0ODQ2NDU1NjYgNDQxLjMxMTcwMTA0MTEyNTg0IDM1OS4wODgzNTEyNDc4MjExNSA0MzguNzk3OTEzMjYyNjEyN1EzNTIuMzk0MTc3NjQ5MTg2NyA0MzYuMjg0MTI1NDg0MDk5NTUgMzQ3LjQ3MjkwNTY1NTI3MzkgNDMxLjY1MDcwNzk5MzAxMTZRMzQyLjU1MTYzMzY2MTM2MTEgNDI3LjAxNzI5MDUwMTkyMzcgMzM5LjgzMDEzMjg5NDkzNjM2IDQyMC43MDU4MzEzMjIyODQ0UTMzNy4xMDg2MzIxMjg1MTE2NiA0MTQuMzk0MzcyMTQyNjQ1MDcgMzM3LjEwODYzMjEyODUxMTY2IDQwNi43OTkwMjkzNDAzOTI3UTMzNy4xMDg2MzIxMjg1MTE2NiAzOTkuMjAzNjg2NTM4MTQwMyAzMzkuODMwMTMyODk0OTM2MzYgMzkyLjg5MjIyNzM1ODUwMVEzNDIuNTUxNjMzNjYxMzYxMSAzODYuNTgwNzY4MTc4ODYxNjYgMzQ3LjUyMDMzNTYxMzM1OTA3IDM4MS45NDczNTA2ODc3NzM3UTM1Mi40ODkwMzc1NjUzNTcgMzc3LjMxMzkzMzE5NjY4NTc1IDM1OS4yNDg2MzQyNzc2NDc2IDM3NC44MDAxNDU0MTgxNzI2M1EzNjYuMDA4MjMwOTg5OTM4MiAzNzIuMjg2MzU3NjM5NjU5NSAzNzQuMTEzODU5Njg0MTg0MTUgMzcyLjI4NjM1NzYzOTY1OTVRMzgzLjQ0OTQyODUyMDY0MTMgMzcyLjI4NjM1NzYzOTY1OTUgMzkwLjg0MTk4ODQ1OTYwODUgMzc1LjQwMDM5NzA4ODAyMTJRMzk4LjIzNDU0ODM5ODU3NTcgMzc4LjUxNDQzNjUzNjM4Mjg1IDQwMy4xNDQzNzY3NDU1NDUzNCAzODQuMzg1OTYzMDYyMzExMkwzOTEuMTQ2MDM2ODAyNDQ3MiAzOTUuMjA2Njg2OTU5NTk4NlEzODcuNzUwNzI4MzQ2MTk5NyAzOTEuNDg0MjYyOTM1MDcwMyAzODMuNzg5NTM1MTQ3MjQ0MyAzODkuNjM0NDk0NTY5NzQ5MzRRMzc5LjgyODM0MTk0ODI4ODkgMzg3Ljc4NDcyNjIwNDQyODM1IDM3NS4wNDYxMjEwNjA2Mjg3NiAzODcuNzg0NzI2MjA0NDI4MzVRMzcwLjc4NzI4NTA4MjIxNzg2IDM4Ny43ODQ3MjYyMDQ0MjgzNSAzNjcuMjg0MDUzNjc4ODU1NSAzODkuMTI5MTAyODE2MDcxMVEzNjMuNzgwODIyMjc1NDkzMTYgMzkwLjQ3MzQ3OTQyNzcxMzg3IDM2MS4yODE3ODg4ODQ1NDgyMyAzOTIuOTkzNzgwNzI4NTQzN1EzNTguNzgyNzU1NDkzNjAzMyAzOTUuNTE0MDgyMDI5MzczNSAzNTcuNDIzNjYwNDgwNzAzNDYgMzk4Ljk5MTE1MTM4NDUzNTY3UTM1Ni4wNjQ1NjU0Njc4MDM3IDQwMi40NjgyMjA3Mzk2OTc4IDM1Ni4wNjQ1NjU0Njc4MDM3IDQwNi43OTkwMjkzNDAzOTI3UTM1Ni4wNjQ1NjU0Njc4MDM3IDQxMC45Njk1NTQ5MTEyNjExIDM1Ny40MjM2NjA0ODA3MDM0NiA0MTQuNDc5MzM1ODIzMjUxM1EzNTguNzgyNzU1NDkzNjAzMyA0MTcuOTg5MTE2NzM1MjQxNSAzNjEuMjgxNzg4ODg0NTQ4MjMgNDIwLjUyNDEzNjQzNzMyODRRMzYzLjc4MDgyMjI3NTQ5MzE2IDQyMy4wNTkxNTYxMzk0MTUzNCAzNjcuMjAzOTEyMTYzOTQyMyA0MjQuNDM2MjQ0MzA3ODg2MTdRMzcwLjYyNzAwMjA1MjM5MTQgNDI1LjgxMzMzMjQ3NjM1NyAzNzQuODIwNDE0OTE3MTQ2MTQgNDI1LjgxMzMzMjQ3NjM1N1EzNzkuMDI2OTI2Nzk5MTU2NTcgNDI1LjgxMzMzMjQ3NjM1NyAzODIuOTg0ODQ1MjQzNzk4MSA0MjQuNDI5Njk0Nzk5MjU4M1EzODYuOTQyNzYzNjg4NDM5NiA0MjMuMDQ2MDU3MTIyMTU5NjUgMzkxLjA1MTE3Njg4NjI3Njk1IDQxOS43MDk2MjIyNzA5NDA0M0w0MDEuNjAwNDIwMDUyMzA5MDYgNDMyLjg2OTE2ODUwMTk2ODU1UTM5NS44NTMxOTAyNDUwNjUxNSA0MzYuOTc3NTgxNjk5ODA1ODUgMzg4LjM5ODQ4MTk0Njc1NTcgNDM5LjE0NDY0MTM3MDQ2NThRMzgwLjk0Mzc3MzY0ODQ0NjIgNDQxLjMxMTcwMTA0MTEyNTg0IDM3My43Mjc4NzA1MTA4NzUxIDQ0MS4zMTE3MDEwNDExMjU4NFpNNDAxLjYwMDQyMDA1MjMwOTA2IDQzMi44NjkxNjg1MDE5Njg1NSAzODQuOTUwNjMzNDc2MjQwODUgNDMwLjQ2NDkyMzA1NDU3MTY3VjQwNS4zNzkzNjkzNjU4NDA4M0g0MDEuNjAwNDIwMDUyMzA5MDZaTTQxMS4yNTk2NDk3NzExNzczIDQ0MC4wIDQ0MC41ODExNTIxNDQ0MzI3IDM3My41OTgwNTg2ODA3ODUzNkg0NTkuMDg1NjczMTk2NzU5NDRMNDg4LjQzNjYxMjM3MjUyODk0IDQ0MC4wSDQ2OC45NDA5NTYzMzg3MjkzTDQ0Ni4wMDEzMzgzNTYwMTgxIDM4Mi43Nzk5NjU5Njg2NjYxNUg0NTMuMzc0MzU3NzI4MDM1Mkw0MzAuNDM0NzM5NzQ1MzI0MDcgNDQwLjBaTTQyNy4yODc4MDg4MDg1Nzg2IDQyNy4wNzI5OTczMTE1NzE1IDQzMi4xMjU3MzY1MDU4ODY1NSA0MTMuMjQyODgyMTU4NzIzNEg0NjQuNTU0NTg0ODczNjMxMTRMNDY5LjQyMTk0OTM3MzQ1MzIzIDQyNy4wNzI5OTczMTE1NzE1Wk00OTkuNTE1Mjg2MTQ4MDgyMiA0NDAuMFYzNzMuNTk4MDU4NjgwNzg1MzZINTE4LjMxMDkzNjQ1NzU0NzhWNDQwLjBaIiBmaWxsPSJ1cmwoI3Z0KSIvPgo8L2c+PC9zdmc+" alt="" width="48" height="36" style="height:36px"><span>Vaagai Awards 2026 · A Vaagai News poll</span></div>
- <span class="hand">made with love for Tamil X</span>
-</footer>
 
-<div class="scrim" id="scrim">
- <div class="sheet glass" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
-  <h2 id="adminTitle">Edit options</h2>
-  <p id="adminSub">Upload a picture for each option and adjust its name, subtitle and X handle. Only you can see this panel. Photos are cropped to a square automatically.</p>
-  <div id="edList"></div>
-  <p class="err" id="edErr" role="alert"></p>
-  <div class="sfoot">
-   <button class="ghost" type="button" id="cancelAdmin">Cancel</button>
-   <button class="cta" type="button" id="saveAdmin">Save changes</button>
-  </div>
- </div>
-</div>
-<div class="scrim" id="bScrim">
- <div class="sheet glass bsheet" role="dialog" aria-modal="true" aria-labelledby="bTitle">
-  <h2 id="bTitle">Your ballot card</h2>
-  <p>Your picks on one card, ready to post on X.</p>
-  <div class="bprev" id="bPrev"></div>
-  <div class="bacts">
-   <button class="cta" type="button" id="bDl"><svg><use href="#i-dl"/></svg>Download PNG</button>
-   <a class="btn-x" id="bX" href="#" target="_blank" rel="noopener"><svg><use href="#i-x"/></svg>Post on X</a>
-   <button class="ghost" type="button" id="bCopy"><svg><use href="#i-copy"/></svg>Copy image</button>
-   <button class="ghost" type="button" id="bClose">Close</button>
-  </div>
-  <p class="tip"><span class="hand">tip:</span>save the card first, then attach it to your post on X so your followers see your picks.</p>
- </div>
-</div>
-<div class="scrim" id="dlScrim">
- <div class="sheet glass dl" role="dialog" aria-modal="true" aria-labelledby="dlTitle" style="width:min(460px,100%)">
-  <h2 id="dlTitle">Voting deadline</h2>
-  <p>Voting locks automatically at this time and everyone sees the final results.</p>
-  <label>Closing time (India time, IST)<span class="in"><input type="datetime-local" id="dlInput"></span></label>
-  <p class="err" id="dlErr" role="alert"></p>
-  <div class="sfoot"><button class="ghost" type="button" id="dlCancel">Cancel</button><button class="cta" type="button" id="dlSave">Save deadline</button></div>
- </div>
-</div>
-<div id="toast" role="status" aria-live="polite"></div>
+<footer>
+ <div class="l"><img class="logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MjAgNDcwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IlZhYWdhaSI+CjxkZWZzPgo8cmFkaWFsR3JhZGllbnQgaWQ9InZyIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgY3g9IjMxMCIgY3k9IjMwMCIgcj0iMzAwIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM5ZTAwNTUiLz48c3RvcCBvZmZzZXQ9Ii4zOCIgc3RvcC1jb2xvcj0iI2QxMDA2OSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZmNmZiMyIvPjwvcmFkaWFsR3JhZGllbnQ+CjxsaW5lYXJHcmFkaWVudCBpZD0idnQiIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIwIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNiMzAwNWQiLz48c3RvcCBvZmZzZXQ9Ii41IiBzdG9wLWNvbG9yPSIjZDEwMDY5Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZTgzMThmIi8+PC9saW5lYXJHcmFkaWVudD4KPHJhZGlhbEdyYWRpZW50IGlkPSJ2cyIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiIGN4PSIzMTAiIGN5PSIzMDAiIHI9IjcwIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZjNkOWEiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNjMTAwNjIiLz48L3JhZGlhbEdyYWRpZW50Pgo8L2RlZnM+CjxwYXRoIGQ9Ik0zNzAuMCAzMDAuMEw2MDguMCAzMDAuME0zNjkuNyAyOTMuN0w2MDYuMiAyNjguOU0zNjguNyAyODcuNUw2MDAuOSAyMzguMk0zNjcuMSAyODEuNUw1OTIuMyAyMDguM00zNjQuOCAyNzUuNkw1ODAuMyAxNzkuNk0zNjIuMCAyNzAuMEw1NjUuNCAxNTIuNk0zNTguNSAyNjQuN0w1NDcuNiAxMjcuNE0zNTQuNiAyNTkuOUw1MjcuMyAxMDQuM00zNTAuMSAyNTUuNEw1MDQuOCA4My42TTM0NS4zIDI1MS41TDQ4MC40IDY1LjRNMzQwLjAgMjQ4LjBMNDU0LjQgNDkuOE0zMzQuNCAyNDUuMkw0MjcuMSAzNy4wTTMyOC41IDI0Mi45TDM5OC43IDI3LjBNMzIyLjUgMjQxLjNMMzY5LjYgMTkuOE0zMTYuMyAyNDAuM0wzMzkuOSAxNS40TTMxMC4wIDI0MC4wTDMxMC4wIDE0LjBNMzAzLjcgMjQwLjNMMjgwLjEgMTUuNE0yOTcuNSAyNDEuM0wyNTAuNCAxOS44TTI5MS41IDI0Mi45TDIyMS4zIDI3LjBNMjg1LjYgMjQ1LjJMMTkyLjkgMzcuME0yODAuMCAyNDguMEwxNjUuNiA0OS44TTI3NC43IDI1MS41TDEzOS42IDY1LjRNMjY5LjkgMjU1LjRMMTE1LjIgODMuNk0yNjUuNCAyNTkuOUw5Mi43IDEwNC4zTTI2MS41IDI2NC43TDcyLjQgMTI3LjRNMjU4LjAgMjcwLjBMNTQuNiAxNTIuNk0yNTUuMiAyNzUuNkwzOS43IDE3OS42TTI1Mi45IDI4MS41TDI3LjcgMjA4LjNNMjUxLjMgMjg3LjVMMTkuMSAyMzguMk0yNTAuMyAyOTMuN0wxMy44IDI2OC45TTI1MC4wIDMwMC4wTDEyLjAgMzAwLjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCN2cikiIHN0cm9rZS13aWR0aD0iOS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPHBhdGggZD0iTTI1OCAzMDBBNTIgNTIgMCAwIDEgMzYyIDMwMFoiIGZpbGw9InVybCgjdnMpIi8+CjxwYXRoIGQ9Ik0xMTYgMzExSDUwNEw0ODggMzMxSDM0NEwzMTAgMzc1TDI3NiAzMzFIMTMyWiBNMjkzIDMzNUgzMjdMMzEwIDM1N1oiIGZpbGw9IiNjMTAwNjIiIGZpbGwtcnVsZT0iZXZlbm9kZCIvPgo8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwIDE0KSI+PHBhdGggZD0iTTEyMi4wNzA5OTA0NDcwNTcxMSA0NDAuMCA5My42Njg2NTA0MzI5OTA2NSAzNzMuNTk4MDU4NjgwNzg1MzZIMTEzLjkzNjI4NDgxMzQwODQ2TDEzNy44ODY2ODYzMDM0NzYwNyA0MzEuMDczMjM1NjU4MTE2SDEyNS45MTc3ODMxNjI4OTIxMkwxNTAuNDE0NDU2ODU2MDk1MjYgMzczLjU5ODA1ODY4MDc4NTM2SDE2OC45NDg0MTQ3MTA5MzYyTDE0MC41NzU1MTE0OTkzODM4OCA0NDAuMFpNMTcyLjAyMjk0MTE4OTY2MzkyIDQ0MC4wIDIwMS4zNDQ0NDM1NjI5MTkzIDM3My41OTgwNTg2ODA3ODUzNkgyMTkuODQ4OTY0NjE1MjQ2MDhMMjQ5LjE5OTkwMzc5MTAxNTYzIDQ0MC4wSDIyOS43MDQyNDc3NTcyMTU5NEwyMDYuNzY0NjI5Nzc0NTA0NzUgMzgyLjc3OTk2NTk2ODY2NjE1SDIxNC4xMzc2NDkxNDY1MjE4OEwxOTEuMTk4MDMxMTYzODEwNyA0NDAuMFpNMTg4LjA1MTEwMDIyNzA2NTI2IDQyNy4wNzI5OTczMTE1NzE1IDE5Mi44ODkwMjc5MjQzNzMxOCA0MTMuMjQyODgyMTU4NzIzNEgyMjUuMzE3ODc2MjkyMTE3OEwyMzAuMTg1MjQwNzkxOTM5OSA0MjcuMDcyOTk3MzExNTcxNVpNMjUyLjI3NDQzMDI2OTc0MzMzIDQ0MC4wIDI4MS41OTU5MzI2NDI5OTg3IDM3My41OTgwNTg2ODA3ODUzNkgzMDAuMTAwNDUzNjk1MzI1NUwzMjkuNDUxMzkyODcxMDk1MDQgNDQwLjBIMzA5Ljk1NTczNjgzNzI5NTRMMjg3LjAxNjExODg1NDU4NDIgMzgyLjc3OTk2NTk2ODY2NjE1SDI5NC4zODkxMzgyMjY2MDEzTDI3MS40NDk1MjAyNDM4OTAxIDQ0MC4wWk0yNjguMzAyNTg5MzA3MTQ0NyA0MjcuMDcyOTk3MzExNTcxNSAyNzMuMTQwNTE3MDA0NDUyNiA0MTMuMjQyODgyMTU4NzIzNEgzMDUuNTY5MzY1MzcyMTk3MjRMMzEwLjQzNjcyOTg3MjAxOTMgNDI3LjA3Mjk5NzMxMTU3MTVaTTM3My43Mjc4NzA1MTA4NzUxIDQ0MS4zMTE3MDEwNDExMjU4NFEzNjUuNzgyNTI0ODQ2NDU1NjYgNDQxLjMxMTcwMTA0MTEyNTg0IDM1OS4wODgzNTEyNDc4MjExNSA0MzguNzk3OTEzMjYyNjEyN1EzNTIuMzk0MTc3NjQ5MTg2NyA0MzYuMjg0MTI1NDg0MDk5NTUgMzQ3LjQ3MjkwNTY1NTI3MzkgNDMxLjY1MDcwNzk5MzAxMTZRMzQyLjU1MTYzMzY2MTM2MTEgNDI3LjAxNzI5MDUwMTkyMzcgMzM5LjgzMDEzMjg5NDkzNjM2IDQyMC43MDU4MzEzMjIyODQ0UTMzNy4xMDg2MzIxMjg1MTE2NiA0MTQuMzk0MzcyMTQyNjQ1MDcgMzM3LjEwODYzMjEyODUxMTY2IDQwNi43OTkwMjkzNDAzOTI3UTMzNy4xMDg2MzIxMjg1MTE2NiAzOTkuMjAzNjg2NTM4MTQwMyAzMzkuODMwMTMyODk0OTM2MzYgMzkyLjg5MjIyNzM1ODUwMVEzNDIuNTUxNjMzNjYxMzYxMSAzODYuNTgwNzY4MTc4ODYxNjYgMzQ3LjUyMDMzNTYxMzM1OTA3IDM4MS45NDczNTA2ODc3NzM3UTM1Mi40ODkwMzc1NjUzNTcgMzc3LjMxMzkzMzE5NjY4NTc1IDM1OS4yNDg2MzQyNzc2NDc2IDM3NC44MDAxNDU0MTgxNzI2M1EzNjYuMDA4MjMwOTg5OTM4MiAzNzIuMjg2MzU3NjM5NjU5NSAzNzQuMTEzODU5Njg0MTg0MTUgMzcyLjI4NjM1NzYzOTY1OTVRMzgzLjQ0OTQyODUyMDY0MTMgMzcyLjI4NjM1NzYzOTY1OTUgMzkwLjg0MTk4ODQ1OTYwODUgMzc1LjQwMDM5NzA4ODAyMTJRMzk4LjIzNDU0ODM5ODU3NTcgMzc4LjUxNDQzNjUzNjM4Mjg1IDQwMy4xNDQzNzY3NDU1NDUzNCAzODQuMzg1OTYzMDYyMzExMkwzOTEuMTQ2MDM2ODAyNDQ3MiAzOTUuMjA2Njg2OTU5NTk4NlEzODcuNzUwNzI4MzQ2MTk5NyAzOTEuNDg0MjYyOTM1MDcwMyAzODMuNzg5NTM1MTQ3MjQ0MyAzODkuNjM0NDk0NTY5NzQ5MzRRMzc5LjgyODM0MTk0ODI4ODkgMzg3Ljc4NDcyNjIwNDQyODM1IDM3NS4wNDYxMjEwNjA2Mjg3NiAzODcuNzg0NzI2MjA0NDI4MzVRMzcwLjc4NzI4NTA4MjIxNzg2IDM4Ny43ODQ3MjYyMDQ0MjgzNSAzNjcuMjg0MDUzNjc4ODU1NSAzODkuMTI5MTAyODE2MDcxMVEzNjMuNzgwODIyMjc1NDkzMTYgMzkwLjQ3MzQ3OTQyNzcxMzg3IDM2MS4yODE3ODg4ODQ1NDgyMyAzOTIuOTkzNzgwNzI4NTQzN1EzNTguNzgyNzU1NDkzNjAzMyAzOTUuNTE0MDgyMDI5MzczNSAzNTcuNDIzNjYwNDgwNzAzNDYgMzk4Ljk5MTE1MTM4NDUzNTY3UTM1Ni4wNjQ1NjU0Njc4MDM3IDQwMi40NjgyMjA3Mzk2OTc4IDM1Ni4wNjQ1NjU0Njc4MDM3IDQwNi43OTkwMjkzNDAzOTI3UTM1Ni4wNjQ1NjU0Njc4MDM3IDQxMC45Njk1NTQ5MTEyNjExIDM1Ny40MjM2NjA0ODA3MDM0NiA0MTQuNDc5MzM1ODIzMjUxM1EzNTguNzgyNzU1NDkzNjAzMyA0MTcuOTg5MTE2NzM1MjQxNSAzNjEuMjgxNzg4ODg0NTQ4MjMgNDIwLjUyNDEzNjQzNzMyODRRMzYzLjc4MDgyMjI3NTQ5MzE2IDQyMy4wNTkxNTYxMzk0MTUzNCAzNjcuMjAzOTEyMTYzOTQyMyA0MjQuNDM2MjQ0MzA3ODg2MTdRMzcwLjYyNzAwMjA1MjM5MTQgNDI1LjgxMzMzMjQ3NjM1NyAzNzQuODIwNDE0OTE3MTQ2MTQgNDI1LjgxMzMzMjQ3NjM1N1EzNzkuMDI2OTI2Nzk5MTU2NTcgNDI1LjgxMzMzMjQ3NjM1NyAzODIuOTg0ODQ1MjQzNzk4MSA0MjQuNDI5Njk0Nzk5MjU4M1EzODYuOTQyNzYzNjg4NDM5NiA0MjMuMDQ2MDU3MTIyMTU5NjUgMzkxLjA1MTE3Njg4NjI3Njk1IDQxOS43MDk2MjIyNzA5NDA0M0w0MDEuNjAwNDIwMDUyMzA5MDYgNDMyLjg2OTE2ODUwMTk2ODU1UTM5NS44NTMxOTAyNDUwNjUxNSA0MzYuOTc3NTgxNjk5ODA1ODUgMzg4LjM5ODQ4MTk0Njc1NTcgNDM5LjE0NDY0MTM3MDQ2NThRMzgwLjk0Mzc3MzY0ODQ0NjIgNDQxLjMxMTcwMTA0MTEyNTg0IDM3My43Mjc4NzA1MTA4NzUxIDQ0MS4zMTE3MDEwNDExMjU4NFpNNDAxLjYwMDQyMDA1MjMwOTA2IDQzMi44NjkxNjg1MDE5Njg1NSAzODQuOTUwNjMzNDc2MjQwODUgNDMwLjQ2NDkyMzA1NDU3MTY3VjQwNS4zNzkzNjkzNjU4NDA4M0g0MDEuNjAwNDIwMDUyMzA5MDZaTTQxMS4yNTk2NDk3NzExNzczIDQ0MC4wIDQ0MC41ODExNTIxNDQ0MzI3IDM3My41OTgwNTg2ODA3ODUzNkg0NTkuMDg1NjczMTk2NzU5NDRMNDg4LjQzNjYxMjM3MjUyODk0IDQ0MC4wSDQ2OC45NDA5NTYzMzg3MjkzTDQ0Ni4wMDEzMzgzNTYwMTgxIDM4Mi43Nzk5NjU5Njg2NjYxNUg0NTMuMzc0MzU3NzI4MDM1Mkw0MzAuNDM0NzM5NzQ1MzI0MDcgNDQwLjBaTTQyNy4yODc4MDg4MDg1Nzg2IDQyNy4wNzI5OTczMTE1NzE1IDQzMi4xMjU3MzY1MDU4ODY1NSA0MTMuMjQyODgyMTU4NzIzNEg0NjQuNTU0NTg0ODczNjMxMTRMNDY5LjQyMTk0OTM3MzQ1MzIzIDQyNy4wNzI5OTczMTE1NzE1Wk00OTkuNTE1Mjg2MTQ4MDgyMiA0NDAuMFYzNzMuNTk4MDU4NjgwNzg1MzZINTE4LjMxMDkzNjQ1NzU0NzhWNDQwLjBaIiBmaWxsPSJ1cmwoI3Z0KSIvPgo8L2c+PC9zdmc+" alt="" width="48" height="36"><span>&copy; 2026 Vaagai Media</span></div>
+ <span class="hand">Hear People's Voice</span>
+</footer>
 
 <script>
 {
-/* Sample options for build/testing. Edit them from the admin panel. */
-const LOGO = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MjAgNDcwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IlZhYWdhaSI+CjxkZWZzPgo8cmFkaWFsR3JhZGllbnQgaWQ9InZyIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgY3g9IjMxMCIgY3k9IjMwMCIgcj0iMzAwIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM5ZTAwNTUiLz48c3RvcCBvZmZzZXQ9Ii4zOCIgc3RvcC1jb2xvcj0iI2QxMDA2OSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZmNmZiMyIvPjwvcmFkaWFsR3JhZGllbnQ+CjxsaW5lYXJHcmFkaWVudCBpZD0idnQiIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIwIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNiMzAwNWQiLz48c3RvcCBvZmZzZXQ9Ii41IiBzdG9wLWNvbG9yPSIjZDEwMDY5Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZTgzMThmIi8+PC9saW5lYXJHcmFkaWVudD4KPHJhZGlhbEdyYWRpZW50IGlkPSJ2cyIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiIGN4PSIzMTAiIGN5PSIzMDAiIHI9IjcwIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZjNkOWEiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNjMTAwNjIiLz48L3JhZGlhbEdyYWRpZW50Pgo8L2RlZnM+CjxwYXRoIGQ9Ik0zNzAuMCAzMDAuMEw2MDguMCAzMDAuME0zNjkuNyAyOTMuN0w2MDYuMiAyNjguOU0zNjguNyAyODcuNUw2MDAuOSAyMzguMk0zNjcuMSAyODEuNUw1OTIuMyAyMDguM00zNjQuOCAyNzUuNkw1ODAuMyAxNzkuNk0zNjIuMCAyNzAuMEw1NjUuNCAxNTIuNk0zNTguNSAyNjQuN0w1NDcuNiAxMjcuNE0zNTQuNiAyNTkuOUw1MjcuMyAxMDQuM00zNTAuMSAyNTUuNEw1MDQuOCA4My42TTM0NS4zIDI1MS41TDQ4MC40IDY1LjRNMzQwLjAgMjQ4LjBMNDU0LjQgNDkuOE0zMzQuNCAyNDUuMkw0MjcuMSAzNy4wTTMyOC41IDI0Mi45TDM5OC43IDI3LjBNMzIyLjUgMjQxLjNMMzY5LjYgMTkuOE0zMTYuMyAyNDAuM0wzMzkuOSAxNS40TTMxMC4wIDI0MC4wTDMxMC4wIDE0LjBNMzAzLjcgMjQwLjNMMjgwLjEgMTUuNE0yOTcuNSAyNDEuM0wyNTAuNCAxOS44TTI5MS41IDI0Mi45TDIyMS4zIDI3LjBNMjg1LjYgMjQ1LjJMMTkyLjkgMzcuME0yODAuMCAyNDguMEwxNjUuNiA0OS44TTI3NC43IDI1MS41TDEzOS42IDY1LjRNMjY5LjkgMjU1LjRMMTE1LjIgODMuNk0yNjUuNCAyNTkuOUw5Mi43IDEwNC4zTTI2MS41IDI2NC43TDcyLjQgMTI3LjRNMjU4LjAgMjcwLjBMNTQuNiAxNTIuNk0yNTUuMiAyNzUuNkwzOS43IDE3OS42TTI1Mi45IDI4MS41TDI3LjcgMjA4LjNNMjUxLjMgMjg3LjVMMTkuMSAyMzguMk0yNTAuMyAyOTMuN0wxMy44IDI2OC45TTI1MC4wIDMwMC4wTDEyLjAgMzAwLjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCN2cikiIHN0cm9rZS13aWR0aD0iOS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPHBhdGggZD0iTTI1OCAzMDBBNTIgNTIgMCAwIDEgMzYyIDMwMFoiIGZpbGw9InVybCgjdnMpIi8+CjxwYXRoIGQ9Ik0xMTYgMzExSDUwNEw0ODggMzMxSDM0NEwzMTAgMzc1TDI3NiAzMzFIMTMyWiBNMjkzIDMzNUgzMjdMMzEwIDM1N1oiIGZpbGw9IiNjMTAwNjIiIGZpbGwtcnVsZT0iZXZlbm9kZCIvPgo8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwIDE0KSI+PHBhdGggZD0iTTEyMi4wNzA5OTA0NDcwNTcxMSA0NDAuMCA5My42Njg2NTA0MzI5OTA2NSAzNzMuNTk4MDU4NjgwNzg1MzZIMTEzLjkzNjI4NDgxMzQwODQ2TDEzNy44ODY2ODYzMDM0NzYwNyA0MzEuMDczMjM1NjU4MTE2SDEyNS45MTc3ODMxNjI4OTIxMkwxNTAuNDE0NDU2ODU2MDk1MjYgMzczLjU5ODA1ODY4MDc4NTM2SDE2OC45NDg0MTQ3MTA5MzYyTDE0MC41NzU1MTE0OTkzODM4OCA0NDAuMFpNMTcyLjAyMjk0MTE4OTY2MzkyIDQ0MC4wIDIwMS4zNDQ0NDM1NjI5MTkzIDM3My41OTgwNTg2ODA3ODUzNkgyMTkuODQ4OTY0NjE1MjQ2MDhMMjQ5LjE5OTkwMzc5MTAxNTYzIDQ0MC4wSDIyOS43MDQyNDc3NTcyMTU5NEwyMDYuNzY0NjI5Nzc0NTA0NzUgMzgyLjc3OTk2NTk2ODY2NjE1SDIxNC4xMzc2NDkxNDY1MjE4OEwxOTEuMTk4MDMxMTYzODEwNyA0NDAuMFpNMTg4LjA1MTEwMDIyNzA2NTI2IDQyNy4wNzI5OTczMTE1NzE1IDE5Mi44ODkwMjc5MjQzNzMxOCA0MTMuMjQyODgyMTU4NzIzNEgyMjUuMzE3ODc2MjkyMTE3OEwyMzAuMTg1MjQwNzkxOTM5OSA0MjcuMDcyOTk3MzExNTcxNVpNMjUyLjI3NDQzMDI2OTc0MzMzIDQ0MC4wIDI4MS41OTU5MzI2NDI5OTg3IDM3My41OTgwNTg2ODA3ODUzNkgzMDAuMTAwNDUzNjk1MzI1NUwzMjkuNDUxMzkyODcxMDk1MDQgNDQwLjBIMzA5Ljk1NTczNjgzNzI5NTRMMjg3LjAxNjExODg1NDU4NDIgMzgyLjc3OTk2NTk2ODY2NjE1SDI5NC4zODkxMzgyMjY2MDEzTDI3MS40NDk1MjAyNDM4OTAxIDQ0MC4wWk0yNjguMzAyNTg5MzA3MTQ0NyA0MjcuMDcyOTk3MzExNTcxNSAyNzMuMTQwNTE3MDA0NDUyNiA0MTMuMjQyODgyMTU4NzIzNEgzMDUuNTY5MzY1MzcyMTk3MjRMMzEwLjQzNjcyOTg3MjAxOTMgNDI3LjA3Mjk5NzMxMTU3MTVaTTM3My43Mjc4NzA1MTA4NzUxIDQ0MS4zMTE3MDEwNDExMjU4NFEzNjUuNzgyNTI0ODQ2NDU1NjYgNDQxLjMxMTcwMTA0MTEyNTg0IDM1OS4wODgzNTEyNDc4MjExNSA0MzguNzk3OTEzMjYyNjEyN1EzNTIuMzk0MTc3NjQ5MTg2NyA0MzYuMjg0MTI1NDg0MDk5NTUgMzQ3LjQ3MjkwNTY1NTI3MzkgNDMxLjY1MDcwNzk5MzAxMTZRMzQyLjU1MTYzMzY2MTM2MTEgNDI3LjAxNzI5MDUwMTkyMzcgMzM5LjgzMDEzMjg5NDkzNjM2IDQyMC43MDU4MzEzMjIyODQ0UTMzNy4xMDg2MzIxMjg1MTE2NiA0MTQuMzk0MzcyMTQyNjQ1MDcgMzM3LjEwODYzMjEyODUxMTY2IDQwNi43OTkwMjkzNDAzOTI3UTMzNy4xMDg2MzIxMjg1MTE2NiAzOTkuMjAzNjg2NTM4MTQwMyAzMzkuODMwMTMyODk0OTM2MzYgMzkyLjg5MjIyNzM1ODUwMVEzNDIuNTUxNjMzNjYxMzYxMSAzODYuNTgwNzY4MTc4ODYxNjYgMzQ3LjUyMDMzNTYxMzM1OTA3IDM4MS45NDczNTA2ODc3NzM3UTM1Mi40ODkwMzc1NjUzNTcgMzc3LjMxMzkzMzE5NjY4NTc1IDM1OS4yNDg2MzQyNzc2NDc2IDM3NC44MDAxNDU0MTgxNzI2M1EzNjYuMDA4MjMwOTg5OTM4MiAzNzIuMjg2MzU3NjM5NjU5NSAzNzQuMTEzODU5Njg0MTg0MTUgMzcyLjI4NjM1NzYzOTY1OTVRMzgzLjQ0OTQyODUyMDY0MTMgMzcyLjI4NjM1NzYzOTY1OTUgMzkwLjg0MTk4ODQ1OTYwODUgMzc1LjQwMDM5NzA4ODAyMTJRMzk4LjIzNDU0ODM5ODU3NTcgMzc4LjUxNDQzNjUzNjM4Mjg1IDQwMy4xNDQzNzY3NDU1NDUzNCAzODQuMzg1OTYzMDYyMzExMkwzOTEuMTQ2MDM2ODAyNDQ3MiAzOTUuMjA2Njg2OTU5NTk4NlEzODcuNzUwNzI4MzQ2MTk5NyAzOTEuNDg0MjYyOTM1MDcwMyAzODMuNzg5NTM1MTQ3MjQ0MyAzODkuNjM0NDk0NTY5NzQ5MzRRMzc5LjgyODM0MTk0ODI4ODkgMzg3Ljc4NDcyNjIwNDQyODM1IDM3NS4wNDYxMjEwNjA2Mjg3NiAzODcuNzg0NzI2MjA0NDI4MzVRMzcwLjc4NzI4NTA4MjIxNzg2IDM4Ny43ODQ3MjYyMDQ0MjgzNSAzNjcuMjg0MDUzNjc4ODU1NSAzODkuMTI5MTAyODE2MDcxMVEzNjMuNzgwODIyMjc1NDkzMTYgMzkwLjQ3MzQ3OTQyNzcxMzg3IDM2MS4yODE3ODg4ODQ1NDgyMyAzOTIuOTkzNzgwNzI4NTQzN1EzNTguNzgyNzU1NDkzNjAzMyAzOTUuNTE0MDgyMDI5MzczNSAzNTcuNDIzNjYwNDgwNzAzNDYgMzk4Ljk5MTE1MTM4NDUzNTY3UTM1Ni4wNjQ1NjU0Njc4MDM3IDQwMi40NjgyMjA3Mzk2OTc4IDM1Ni4wNjQ1NjU0Njc4MDM3IDQwNi43OTkwMjkzNDAzOTI3UTM1Ni4wNjQ1NjU0Njc4MDM3IDQxMC45Njk1NTQ5MTEyNjExIDM1Ny40MjM2NjA0ODA3MDM0NiA0MTQuNDc5MzM1ODIzMjUxM1EzNTguNzgyNzU1NDkzNjAzMyA0MTcuOTg5MTE2NzM1MjQxNSAzNjEuMjgxNzg4ODg0NTQ4MjMgNDIwLjUyNDEzNjQzNzMyODRRMzYzLjc4MDgyMjI3NTQ5MzE2IDQyMy4wNTkxNTYxMzk0MTUzNCAzNjcuMjAzOTEyMTYzOTQyMyA0MjQuNDM2MjQ0MzA3ODg2MTdRMzcwLjYyNzAwMjA1MjM5MTQgNDI1LjgxMzMzMjQ3NjM1NyAzNzQuODIwNDE0OTE3MTQ2MTQgNDI1LjgxMzMzMjQ3NjM1N1EzNzkuMDI2OTI2Nzk5MTU2NTcgNDI1LjgxMzMzMjQ3NjM1NyAzODIuOTg0ODQ1MjQzNzk4MSA0MjQuNDI5Njk0Nzk5MjU4M1EzODYuOTQyNzYzNjg4NDM5NiA0MjMuMDQ2MDU3MTIyMTU5NjUgMzkxLjA1MTE3Njg4NjI3Njk1IDQxOS43MDk2MjIyNzA5NDA0M0w0MDEuNjAwNDIwMDUyMzA5MDYgNDMyLjg2OTE2ODUwMTk2ODU1UTM5NS44NTMxOTAyNDUwNjUxNSA0MzYuOTc3NTgxNjk5ODA1ODUgMzg4LjM5ODQ4MTk0Njc1NTcgNDM5LjE0NDY0MTM3MDQ2NThRMzgwLjk0Mzc3MzY0ODQ0NjIgNDQxLjMxMTcwMTA0MTEyNTg0IDM3My43Mjc4NzA1MTA4NzUxIDQ0MS4zMTE3MDEwNDExMjU4NFpNNDAxLjYwMDQyMDA1MjMwOTA2IDQzMi44NjkxNjg1MDE5Njg1NSAzODQuOTUwNjMzNDc2MjQwODUgNDMwLjQ2NDkyMzA1NDU3MTY3VjQwNS4zNzkzNjkzNjU4NDA4M0g0MDEuNjAwNDIwMDUyMzA5MDZaTTQxMS4yNTk2NDk3NzExNzczIDQ0MC4wIDQ0MC41ODExNTIxNDQ0MzI3IDM3My41OTgwNTg2ODA3ODUzNkg0NTkuMDg1NjczMTk2NzU5NDRMNDg4LjQzNjYxMjM3MjUyODk0IDQ0MC4wSDQ2OC45NDA5NTYzMzg3MjkzTDQ0Ni4wMDEzMzgzNTYwMTgxIDM4Mi43Nzk5NjU5Njg2NjYxNUg0NTMuMzc0MzU3NzI4MDM1Mkw0MzAuNDM0NzM5NzQ1MzI0MDcgNDQwLjBaTTQyNy4yODc4MDg4MDg1Nzg2IDQyNy4wNzI5OTczMTE1NzE1IDQzMi4xMjU3MzY1MDU4ODY1NSA0MTMuMjQyODgyMTU4NzIzNEg0NjQuNTU0NTg0ODczNjMxMTRMNDY5LjQyMTk0OTM3MzQ1MzIzIDQyNy4wNzI5OTczMTE1NzE1Wk00OTkuNTE1Mjg2MTQ4MDgyMiA0NDAuMFYzNzMuNTk4MDU4NjgwNzg1MzZINTE4LjMxMDkzNjQ1NzU0NzhWNDQwLjBaIiBmaWxsPSJ1cmwoI3Z0KSIvPgo8L2c+PC9zdmc+';
-const QS = [
- {id:'q1', slug:'stress-buster', t:'Stress Buster of the Year', ic:'smile', ac:'mag', note:'your daily dose of laughs',
-  q:'Who is your favourite *stress buster* Tamil social media account on X?',
-  o:[['kuttyak','Kutty AK'],['maara','Maara'],['raagol','Raagol'],['vimalism','Vimalism']]},
- {id:'best-movie', t:'Best Movie of 2026', ic:'film', ac:'blue', note:'the one you’d watch again',
-  q:'Which was the *best Tamil movie* of 2026?',
-  o:[['karuppu','Karuppu','Suriya'],['jailer-2','Jailer 2','Rajinikanth'],['jana-nayagan','Jana Nayagan','Vijay'],['parasakthi','Parasakthi','Sivakarthikeyan']]},
- {id:'album', t:'Favourite Album of the Year', ic:'music', ac:'teal', note:'on loop all year',
-  q:'Which *album* was on repeat for you in 2026?',
-  o:[['jana-nayagan','Jana Nayagan','Anirudh'],['jailer-2','Jailer 2','Anirudh'],['karuppu','Karuppu','Sai Abhyankkar'],['parasakthi','Parasakthi','G.V. Prakash Kumar']]},
- {id:'heartbreak', t:'Heartbreaking Moment of 2026', ic:'heart', ac:'ink', note:'the one that stung',
-  q:'Which moment of 2026 *broke your heart* the most?',
-  o:[['farewell','Vijay’s farewell to cinema','Jana Nayagan'],['delay','Jana Nayagan’s release delay','The long wait'],['lpg','The LPG cylinder shortage','Gulf war fallout'],['flops','Big-star films that flopped','Kollywood 2026']]},
- {id:'scheme', t:'Favourite TN Government Scheme', ic:'landmark', ac:'teal', note:'the one that helped most',
-  q:'Which *Tamil Nadu government scheme* do you like the most?',
-  o:[['free-power','200 units free electricity','For households'],['vettri-payanam','Vettri Payanam','Free bus travel'],['annapoorni','Annapoorni Super Six','Free LPG cylinders'],['gold','Gold for brides & newborns','Gold assistance']]},
- {id:'tvk-debut', t:'TVK Government’s Debut', ic:'star', ac:'blue', note:'be honest!',
-  q:'How would you *rate the TVK government’s* debut performance?',
-  o:[['5','Outstanding','Beyond expectations','5★'],['4','Good','On the right track','4★'],['3','Average','Mixed so far','3★'],['2','Disappointing','Below expectations','2★']]},
- {id:'director', t:'Favourite Director of 2026', ic:'clap', ac:'mag', note:'take a bow',
-  q:'Who is your *favourite director* of 2026?',
-  o:[['nelson','Nelson Dilipkumar','Jailer 2'],['h-vinoth','H. Vinoth','Jana Nayagan'],['rj-balaji','RJ Balaji','Karuppu'],['sudha-kongara','Sudha Kongara','Parasakthi']]},
- {id:'journalist', t:'Go-to Journalist of 2026', ic:'mic', ac:'ink', note:'the voice you trust',
-  q:'Who is your *go-to Tamil journalist* in 2026?',
-  o:[['rangaraj-pandey','Rangaraj Pandey'],['senthilvel','Senthilvel'],['karthigaichelvan','Karthigaichelvan'],['gunasekaran','Mu. Gunasekaran']]},
- {id:'actor', t:'Favourite Actor of 2026', ic:'mask', ac:'blue', note:'star of the year',
-  q:'Who was your *favourite actor* of 2026?',
-  o:[['suriya','Suriya','Karuppu'],['rajinikanth','Rajinikanth','Jailer 2'],['vijay','Vijay','Jana Nayagan'],['sivakarthikeyan','Sivakarthikeyan','Parasakthi']]},
- {id:'youtube', t:'Favourite Tamil YouTube Channel', ic:'play', ac:'mag', note:'binge-worthy',
-  q:'Which *Tamil YouTube channel* did you binge the most in 2026?',
-  o:[['parithabangal','Parithabangal'],['nakkalites','Nakkalites'],['black-sheep','Black Sheep'],['temple-monkeys','Temple Monkeys']]},
- {id:'political-moment', t:'Political Moment of 2026', ic:'ballot', ac:'teal', note:'history in the making',
-  q:'What was the *biggest political moment* of 2026 for you?',
-  o:[['tvk-win','TVK wins 108 seats','Assembly election'],['oath','Vijay sworn in as CM','May 10'],['budget','TVK’s first Budget','August'],['vision','436-scheme vision document','First cabinet meeting']]}
-].map(q => ({...q, slug: q.slug || q.id, opts: q.o.map(([id, name, sub, mark]) => ({id, name, sub: sub || '', mark: mark || '', handle: '', photo: ''}))}));
-const DEF = JSON.parse(JSON.stringify(QS.map(q => q.opts)));
-
-const S = {mode:'connecting', cur:0, counts:{}, mine:{}, myDoc:{}, pick:{}, canVote:false, admin:false, busy:false, stale:false};
-let db = null, uid = null, draft = null;
-const LS = {
-  get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } },
-  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
-};
-const DEV = (() => { let d = LS.get('vaagai26:device'); if (typeof d !== 'string' || !/^[a-z0-9]{8,24}$/.test(d)) { d = (Date.now().toString(36) + Math.random().toString(36).slice(2, 10)).slice(0, 20); LS.set('vaagai26:device', d); } return d; })();
-const $ = s => document.querySelector(s);
-const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const safeImg = v => typeof v === 'string' && v.length < 400000 && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(v) ? v : '';
-const safeHandle = v => typeof v === 'string' && /^[A-Za-z0-9_]{1,15}$/.test(v) ? v : '';
-const ini = n => String(n || '?').replace(/[^\p{L}\p{N}\s]/gu, '').split(/\s+/).filter(Boolean).map(w => w[0]).join('').slice(0, 2).toUpperCase() || '?';
-const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const Qc = () => QS[S.cur];
-const optOf = (q, id) => q.opts.find(o => o.id === id);
-const tot = q => Object.values(S.counts[q.id] || {}).reduce((a, b) => a + b, 0);
-const fmt = n => n.toLocaleString('en-IN');
-const plural = n => fmt(n) + (n === 1 ? ' vote' : ' votes');
-const votedIn = q => !!(S.mine[q.id] && optOf(q, S.mine[q.id]));
-const qmark = t => esc(t).replace(/\*(.+?)\*/g, '<mark>$1</mark>');
-const lockKey = () => 'vaagai26:' + S.mode + ':mine';
-
-function avatar(o) {
-  const p = safeImg(o.photo);
-  if (p) return '<span class="av"><img src="' + esc(p) + '" alt=""></span>';
-  return '<span class="av' + (o.mark ? ' mk' : '') + '">' + esc(o.mark || ini(o.name)) + '</span>';
-}
-function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('on'), 3200); }
-
-/* ---------- categories rail ---------- */
-function renderRail() {
-  $('#rail').innerHTML = QS.map((q, i) =>
-    '<button type="button" role="tab" class="tile c-' + q.ac + (votedIn(q) ? ' done' : '') + '" data-i="' + i + '" aria-current="' + (i === S.cur) + '" aria-selected="' + (i === S.cur) + '">' +
-    '<span class="tic"><svg><use href="#c-' + q.ic + '"/></svg>' + (votedIn(q) ? '<span class="ok"><svg><use href="#i-check"/></svg></span>' : '') + '</span>' +
-    '<b>' + esc(q.t) + '</b><small>' + (votedIn(q) ? 'Voted · ' + plural(tot(q)) : 'Not voted yet') + '</small></button>').join('');
-  const n = QS.filter(votedIn).length;
-  $('#progTxt').innerHTML = 'Voted in <b>' + n + '</b> of ' + QS.length;
-  $('#ballotBtn').disabled = !n;
-  $('#segs').innerHTML = QS.map(q => '<i class="' + (votedIn(q) ? 'on' : '') + '"></i>').join('');
-}
-function scrollTileIntoView() {
-  const t = document.querySelector('.tile[data-i="' + S.cur + '"]'), r = $('#rail');
-  if (t) r.scrollTo({left: t.offsetLeft - (r.clientWidth - t.offsetWidth) / 2, behavior: reduced ? 'auto' : 'smooth'});
-}
-$('#rail').addEventListener('click', e => { const t = e.target.closest('.tile'); if (t) go(+t.dataset.i); });
-$('#railL').addEventListener('click', () => $('#rail').scrollBy({left: -360, behavior: 'smooth'}));
-$('#railR').addEventListener('click', () => $('#rail').scrollBy({left: 360, behavior: 'smooth'}));
-
-function go(i, fromHash) {
-  if (i < 0 || i >= QS.length) return;
-  const changed = i !== S.cur;
-  S.cur = i;
-  if (!fromHash && location.hash !== '#' + QS[i].slug) { try { history.replaceState(null, '', '#' + QS[i].slug); } catch (e) { location.hash = QS[i].slug; } }
-  renderCard(changed);
-  renderRail(); scrollTileIntoView();
-  if (changed && innerWidth < 900) { const c = $('#card'); const y = c.getBoundingClientRect().top + scrollY - 90; if (Math.abs(scrollY - y) > 200) scrollTo({top: y, behavior: reduced ? 'auto' : 'smooth'}); }
-}
-addEventListener('hashchange', () => { const i = QS.findIndex(q => '#' + q.slug === location.hash); if (i >= 0 && i !== S.cur) go(i, true); });
-$('#prevQ').addEventListener('click', () => go((S.cur + QS.length - 1) % QS.length));
-$('#nextQ').addEventListener('click', () => go((S.cur + 1) % QS.length));
-
-/* ---------- ballot ---------- */
-function renderStatus() {
-  const el = $('#status');
-  el.textContent = {connecting:'Connecting…', live: S.stale ? 'Reconnecting…' : 'Live voting', off:'View only', local:'Preview mode'}[S.mode];
-  el.classList.toggle('live', S.mode === 'live' && !S.stale);
-  $('#adminbar').hidden = !S.admin;
-}
-function renderCard(animate) {
-  renderStatus();
-  const q = Qc(), card = $('#card');
-  card.className = 'card glass c-' + q.ac;
-  $('#bigUse').setAttribute('href', '#c-' + q.ic);
-  $('#ctitle').textContent = q.t;
-  $('#cnote').textContent = q.note;
-  $('#qtext').innerHTML = qmark(q.q);
-  $('#pos').textContent = 'Category ' + (S.cur + 1) + ' of ' + QS.length;
-  const body = $('#body');
-  if (animate && !reduced) { body.style.animation = 'none'; void body.offsetWidth; body.style.animation = ''; }
-  if (showRes(q)) renderResults(true); else renderVote();
-}
-function renderVote() {
-  const q = Qc(), poll = $('#poll'), pick = S.pick[q.id];
-  $('#meta').textContent = 'Vote to see results';
-  poll.dataset.view = 'vote'; poll.dataset.q = q.id;
-  poll.innerHTML = '<div class="opts" role="radiogroup" aria-labelledby="qtext">' + q.opts.map(o =>
-    '<button type="button" class="opt" role="radio" data-id="' + esc(o.id) + '" aria-checked="' + (pick === o.id) + '">' + avatar(o) +
-    '<span class="txt"><b>' + esc(o.name) + '</b>' + (o.sub ? '<span class="sub2">' + esc(o.sub) + '</span>' : (safeHandle(o.handle) ? '<small>@' + esc(o.handle) + '</small>' : '')) + '</span>' +
-    '<span class="radio"><svg><use href="#i-check"/></svg></span></button>').join('') + '</div>' +
-    '<button type="button" class="cta" id="voteBtn"></button>';
-  updateVoteBtn();
-}
-function updateVoteBtn() {
-  const b = $('#voteBtn'); if (!b) return;
-  const q = Qc(), o = optOf(q, S.pick[q.id]);
-  let label = o ? 'Vote for ' + o.name : 'Pick an option to vote';
-  if (S.mode === 'connecting') label = 'Connecting…';
-  if (S.mode === 'off') label = 'Sign in with a voting link to vote';
-  if (S.mode === 'live' && !S.canVote) label = 'Your link is view-only';
-  if (S.busy) label = 'Saving your vote…';
-  if (isClosed()) label = 'Voting has closed';
-  b.textContent = label;
-  b.disabled = isClosed() || !o || S.busy || S.mode === 'connecting' || S.mode === 'off' || (S.mode === 'live' && !S.canVote);
-}
-function renderResults(force) {
-  const q = Qc(), poll = $('#poll'), t = tot(q), c = S.counts[q.id] || {};
-  const max = Math.max(0, ...q.opts.map(o => c[o.id] || 0));
-  const sig = q.id + '|' + q.opts.map(o => o.id + (o.photo ? o.photo.length : 0) + o.name + o.sub + o.handle).join('|') + S.mine[q.id];
-  $('#meta').textContent = isClosed() ? 'Final results' : 'Results update live';
-  if (force || poll.dataset.view !== 'res' || poll.dataset.sig !== sig) {
-    poll.dataset.view = 'res'; poll.dataset.sig = sig;
-    const nextI = QS.findIndex((x, i) => i > S.cur && !votedIn(x)), anyI = nextI >= 0 ? nextI : QS.findIndex(x => !votedIn(x));
-    poll.innerHTML =
-      '<div class="stat"><div class="n"><b id="totN">0</b><span id="totL">votes cast so far</span></div><span class="hand">and counting!</span></div>' +
-      '<div class="opts">' + q.opts.map(o => {
-        const h = safeHandle(o.handle), mine = o.id === S.mine[q.id];
-        return '<div class="opt' + (mine ? ' mine' : '') + '" data-id="' + esc(o.id) + '"><i class="fill"></i>' + avatar(o) +
-          '<span class="txt"><b>' + (mine ? '<svg aria-label="Your vote"><use href="#i-check"/></svg>' : '') + esc(o.name) + '</b>' +
-          (h ? '<a href="https://x.com/' + esc(h) + '" target="_blank" rel="noopener">@' + esc(h) + '</a>' : (mine ? '<small>Your vote' + (o.sub ? ' · ' + esc(o.sub) : '') + '</small>' : (o.sub ? '<small>' + esc(o.sub) + '</small>' : ''))) + '</span>' +
-          '<span class="right"><span class="tag" hidden>Leading</span><span class="pct">0%</span></span></div>';
-      }).join('') + '</div>' +
-      (votedIn(q) ? '<div class="lockmsg"><svg><use href="#i-lock"/></svg>Your vote is locked for this device</div>'
-                  : '<div class="closednote"><svg width="15" height="15"><use href="#i-lock"/></svg>Voting has closed. These are the final results.</div>') +
-      '<div class="next">' + nextActs(q, anyI) + '</div>';
-  }
-  requestAnimationFrame(() => requestAnimationFrame(() => {
-    q.opts.forEach(o => {
-      const row = poll.querySelector('.opt[data-id="' + CSS.escape(o.id) + '"]'); if (!row) return;
-      const n = c[o.id] || 0, pct = t ? Math.round(n / t * 100) : 0, lead = n > 0 && n === max;
-      row.querySelector('.pct').textContent = pct + '%';
-      row.querySelector('.fill').style.width = pct + '%';
-      row.querySelector('.tag').hidden = !lead;
-      row.classList.toggle('lead', lead);
-      row.title = plural(n);
-    });
-    countTo($('#totN'), t);
-    $('#totL').textContent = (t === 1 ? 'vote' : 'votes') + ' cast so far';
-  }));
-}
-function nextActs(q, anyI) {
-  const o = optOf(q, S.mine[q.id]);
-  const text = o ? 'I voted for ' + o.name + ' as ' + q.t + ' at the ' + TAG + ' by Vaagai News. Cast your vote:' : 'Check out the ' + q.t + ' results at the ' + TAG + ':';
-  let h = '';
-  if (QS.every(votedIn)) h += '<div class="alldone"><span class="hand">You voted in every category!</span>Thank you for being part of the Vaagai Awards 2026.<br><button class="ballotbtn" type="button" data-ballot><svg><use href="#i-card"/></svg>Get my ballot card</button></div>';
-  else if (!isClosed() && anyI >= 0) h += '<button type="button" class="cta" data-go="' + anyI + '">Next: ' + esc(QS[anyI].t) + '<svg><use href="#i-right"/></svg></button>';
-  h += '<a class="btn-x" href="' + esc(xHref(text, catUrl(q))) + '" target="_blank" rel="noopener"><svg><use href="#i-x"/></svg>Post on X</a>';
-  h += '<button type="button" class="iconbtn" data-copy="' + esc(catUrl(q)) + '" aria-label="Copy link to this category" title="Copy link"><svg><use href="#i-link"/></svg></button>';
-  return h;
-}
-function countTo(el, to) {
-  if (!el) return;
-  const from = +(el.dataset.v || 0); el.dataset.v = to;
-  if (reduced || from === to) { el.textContent = fmt(to); return; }
-  const t0 = performance.now(), d = 700;
-  const step = now => { const k = Math.min(1, (now - t0) / d), e = 1 - Math.pow(1 - k, 3); el.textContent = fmt(Math.round(from + (to - from) * e)); if (k < 1) requestAnimationFrame(step); };
-  requestAnimationFrame(step);
-}
-
-$('#poll').addEventListener('click', e => {
-  const o = e.target.closest('button.opt');
-  if (o) {
-    S.pick[Qc().id] = o.dataset.id;
-    document.querySelectorAll('button.opt').forEach(b => b.setAttribute('aria-checked', String(b === o)));
-    updateVoteBtn(); return;
-  }
-  if (e.target.closest('#voteBtn')) return vote();
-  const g = e.target.closest('[data-go]'); if (g) go(+g.dataset.go);
-});
-$('#poll').addEventListener('keydown', e => {
-  const o = e.target.closest('button.opt'); if (!o || !['ArrowRight','ArrowLeft','ArrowDown','ArrowUp'].includes(e.key)) return;
-  const all = [...document.querySelectorAll('button.opt')], i = all.indexOf(o);
-  const nx = all[(i + (e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : all.length - 1)) % all.length];
-  nx.focus(); nx.click(); e.preventDefault();
-});
-
-async function vote() {
-  const q = Qc(), pick = S.pick[q.id];
-  if (!pick || S.busy || votedIn(q)) return;
-  if (isClosed()) { toast('Voting has closed.'); renderCard(); return; }
-  const lock = LS.get(lockKey()) || {};
-  if (lock[q.id]) { S.mine[q.id] = lock[q.id]; renderCard(); renderRail(); toast('This device has already voted in this category.'); return; }
-  S.busy = true; updateVoteBtn();
-  const r = $('#voteBtn').getBoundingClientRect();
-  try {
-    if (S.mode === 'live') {
-      const body = {...S.myDoc, [q.id]: pick, ['d_' + q.id]: DEV, at: Date.now()};
-      const ref = db.collection('votes').doc(uid);
-      try { await ref.set(body); }
-      catch (e) { if (e && e.code === 'unavailable') { await new Promise(res => setTimeout(res, 600 + Math.random() * 800)); await ref.set(body); } else throw e; }
-      S.myDoc = body;
-      const c = S.counts[q.id] = S.counts[q.id] || {}; c[pick] = (c[pick] || 0) + 1;
-    } else if (S.mode === 'local') {
-      const all = LS.get('vaagai26:local:counts') || {}; const c = all[q.id] = all[q.id] || {};
-      c[pick] = (c[pick] || 0) + 1; LS.set('vaagai26:local:counts', all); S.counts = all;
-    } else { S.busy = false; return; }
-    S.mine[q.id] = pick; lock[q.id] = pick; LS.set(lockKey(), lock);
-    S.busy = false;
-    confetti(r.left + r.width / 2, r.top + r.height / 2);
-    renderCard(); renderRail();
-    toast(QS.every(votedIn) ? 'That\u2019s every category! Grab your ballot card.' : 'Vote counted! Thanks for taking part.');
-  } catch (e) {
-    S.busy = false;
-    if (e && e.code === 'invalid_argument') { S.canVote = false; toast('This link is view-only, so your vote wasn’t saved.'); }
-    else if (e && e.code === 'quota_exceeded') toast('The poll is full right now. Please try again later.');
-    else toast('Couldn’t save your vote. Please try again.');
-    updateVoteBtn();
-  }
-}
-function confetti(x, y) {
-  if (reduced) return;
-  const cols = ['#d10069', '#0e9f8a', '#2f6bff', '#0d0d12', '#ff7cbd'];
-  for (let i = 0; i < 36; i++) {
-    const p = document.createElement('i');
-    p.className = 'confetti'; p.style.left = x + 'px'; p.style.top = y + 'px'; p.style.background = cols[i % cols.length];
-    document.body.appendChild(p);
-    const a = Math.random() * Math.PI * 2, d = 120 + Math.random() * 220;
-    p.animate([
-      {transform: 'translate(-50%,-50%) rotate(0deg)', opacity: 1},
-      {transform: 'translate(' + Math.cos(a) * d + 'px,' + (Math.sin(a) * d + 120) + 'px) rotate(' + (Math.random() * 720 - 360) + 'deg)', opacity: 0}
-    ], {duration: 1300 + Math.random() * 700, easing: 'cubic-bezier(.15,.7,.4,1)'}).onfinish = () => p.remove();
-  }
-}
-
-/* ticker tapes */
-(function tapes() {
-  const a = ['Voting open now', 'Hear People\u2019s Voice', 'Results update live', 'Vaagai Awards 2026'];
-  const b = ['Best Movie', 'Stress Buster', 'Album of the Year', 'Go-to Journalist', 'Political Moment', 'Favourite Actor'];
-  const row = list => { const s = list.map(x => '<span>' + esc(x) + '</span>').join(''); return s + s + s + s; };
-  $('#tr1').innerHTML = row(b); $('#tr2').innerHTML = row(a);
-  if (reduced) { try { $('.plane').pauseAnimations(); } catch (e) {} }
-})();
-
-/* ---------- admin ---------- */
-function openAdmin() {
-  draft = Qc().opts.map(o => ({...o}));
-  $('#adminTitle').textContent = 'Edit: ' + Qc().t;
-  $('#edErr').textContent = ''; drawEditor(); $('#scrim').classList.add('on'); $('#edList input')?.focus();
-}
-function closeAdmin() { $('#scrim').classList.remove('on'); draft = null; }
-function drawEditor() {
-  $('#edList').innerHTML = draft.map((o, i) =>
-    '<div class="ed" data-i="' + i + '">' + avatar(o) +
-    '<div class="f"><label>Name<span class="in"><input data-k="name" value="' + esc(o.name) + '" maxlength="48"></span></label>' +
-    '<label>Subtitle<span class="in"><input data-k="sub" value="' + esc(o.sub) + '" maxlength="48" placeholder="optional"></span></label>' +
-    '<label>X handle<span class="in"><span>@</span><input data-k="handle" value="' + esc(o.handle) + '" maxlength="15" placeholder="optional" autocapitalize="off" spellcheck="false"></span></label></div>' +
-    '<div class="acts"><label class="ghost" tabindex="0"><svg><use href="#i-cam"/></svg>' + (safeImg(o.photo) ? 'Change photo' : 'Upload photo') +
-    '<input type="file" accept="image/*" class="sr" data-k="photo"></label>' +
-    (safeImg(o.photo) ? '<button type="button" class="ghost" data-act="rm">Remove photo</button>' : '') + '</div></div>').join('');
-}
-async function toThumb(file) {
-  if (!file || !/^image\//.test(file.type)) throw new Error('type');
-  const url = URL.createObjectURL(file);
-  try {
-    const img = new Image();
-    await new Promise((res, rej) => { img.onload = res; img.onerror = rej; img.src = url; });
-    const w = img.naturalWidth, h = img.naturalHeight, s = Math.min(w, h), c = document.createElement('canvas');
-    c.width = c.height = 256;
-    const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, 256, 256);
-    x.drawImage(img, (w - s) / 2, (h - s) / 2, s, s, 0, 0, 256, 256);
-    return c.toDataURL('image/jpeg', 0.85);
-  } finally { URL.revokeObjectURL(url); }
-}
-$('#edList').addEventListener('input', e => {
-  const k = e.target.dataset.k, i = +e.target.closest('.ed').dataset.i;
-  if (k === 'name' || k === 'sub') draft[i][k] = e.target.value;
-  if (k === 'handle') { e.target.value = e.target.value.replace(/^@/, '').replace(/[^A-Za-z0-9_]/g, ''); draft[i].handle = e.target.value; }
-});
-$('#edList').addEventListener('change', async e => {
-  if (e.target.dataset.k !== 'photo') return;
-  const i = +e.target.closest('.ed').dataset.i;
-  try { draft[i].photo = await toThumb(e.target.files[0]); drawEditor(); }
-  catch (err) { $('#edErr').textContent = 'That file couldn’t be read as an image. Try a JPG or PNG.'; }
-});
-$('#edList').addEventListener('click', e => { if (e.target.closest('[data-act=rm]')) { draft[+e.target.closest('.ed').dataset.i].photo = ''; drawEditor(); } });
-$('#edList').addEventListener('keydown', e => { const l = e.target.closest('label.ghost'); if (l && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); l.querySelector('input').click(); } });
-$('#openAdmin').addEventListener('click', openAdmin);
-$('#cancelAdmin').addEventListener('click', closeAdmin);
-$('#scrim').addEventListener('click', e => { if (e.target.id === 'scrim') closeAdmin(); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && draft) closeAdmin(); });
-const docId = (q, o) => q.id === 'q1' ? o.id : q.id + '__' + o.id;
-$('#saveAdmin').addEventListener('click', async () => {
-  if (draft.some(o => !o.name.trim())) { $('#edErr').textContent = 'Every option needs a name.'; return; }
-  const q = Qc(), btn = $('#saveAdmin'); btn.disabled = true; btn.textContent = 'Saving…';
-  try {
-    const changed = draft.filter((o, i) => JSON.stringify(o) !== JSON.stringify(q.opts[i]));
-    if (S.mode === 'live') {
-      for (const o of changed) await db.doc('nominees/' + docId(q, o)).set({q: q.id, opt: o.id, name: o.name.trim(), sub: o.sub.trim(), handle: o.handle, photo: o.photo});
-    } else {
-      const all = LS.get('vaagai26:local:noms2') || {}; all[q.id] = draft; LS.set('vaagai26:local:noms2', all);
-    }
-    q.opts = draft.map(o => ({...o, name: o.name.trim(), sub: o.sub.trim()}));
-    closeAdmin(); renderCard(); renderRail(); toast(changed.length ? 'Options updated.' : 'No changes to save.');
-  } catch (e) {
-    $('#edErr').textContent = e && e.code === 'invalid_argument' ? 'Only the page owner can change options.' : 'Couldn’t save. Check your connection and try again.';
-  } finally { btn.disabled = false; btn.textContent = 'Save changes'; }
-});
-
-/* ---------- sharing, countdown, ballot ---------- */
-/* Inside Claude the page is shared by its artifact link; on the Vaagai Media site it shares its own address. */
-const SHARE_URL = window.claude ? 'https://claude.ai/artifact/NaVAcu7GmsEy7gbDKBbbaL' : location.href.split('#')[0];
-if (!window.claude) $('#backNews').hidden = false;
-const TAG = '#VaagaiAwards2026';
-const DEFAULT_CLOSE = Date.parse('2026-12-31T23:59:00+05:30');
-S.closesAt = DEFAULT_CLOSE;
-let downloads = null, lastBallot = null;
-const catUrl = q => SHARE_URL + '#' + q.slug;
-const xHref = (text, url) => 'https://x.com/intent/tweet?text=' + encodeURIComponent(text) + '&url=' + encodeURIComponent(url);
-const isClosed = () => Date.now() >= S.closesAt;
-const showRes = q => votedIn(q) || isClosed();
-const istFmt = new Intl.DateTimeFormat('en-IN', {timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit'});
-async function copyText(t) {
-  try { await navigator.clipboard.writeText(t); toast('Link copied. Paste it anywhere!'); }
-  catch (e) { toast('Copy isn’t allowed here. Link: ' + t); }
-}
-
-const cdPrev = {};
-function renderCountdown() {
-  const cd = $('#cd'), left = Math.max(0, S.closesAt - Date.now()), closed = left <= 0;
-  cd.classList.toggle('closed', closed);
-  cd.classList.toggle('urgent', !closed && left < 864e5);
-  $('#cdlab').textContent = !closed && left < 864e5 ? 'final hours!' : 'voting closes in';
-  $('#cdDate').textContent = (closed ? 'Closed ' : 'Closes ') + istFmt.format(new Date(S.closesAt)) + ' IST';
-  const v = {d: Math.floor(left / 864e5), h: Math.floor(left / 36e5) % 24, m: Math.floor(left / 6e4) % 60, s: Math.floor(left / 1e3) % 60};
-  for (const k in v) {
-    const txt = k === 'd' ? String(v[k]) : String(v[k]).padStart(2, '0');
-    if (cdPrev[k] !== txt) {
-      const el = $('#cd' + k); el.textContent = txt;
-      if (cdPrev[k] !== undefined && !reduced) { el.classList.remove('tk'); void el.offsetWidth; el.classList.add('tk'); }
-      cdPrev[k] = txt;
-    }
-  }
-  if (closed && !renderCountdown.wasClosed) { renderCountdown.wasClosed = true; if (S.mode !== 'connecting') { renderCard(); renderRail(); } }
-}
-$('#cdShare').href = xHref('Vote for your favourites at the ' + TAG + ' by Vaagai News!', SHARE_URL);
-setInterval(renderCountdown, 1000);
-
-/* deadline (admin) */
-const toIstInput = ms => new Date(ms + 5.5 * 36e5).toISOString().slice(0, 16);
-$('#openDeadline').addEventListener('click', () => { $('#dlInput').value = toIstInput(S.closesAt); $('#dlErr').textContent = ''; $('#dlScrim').classList.add('on'); $('#dlInput').focus(); });
-$('#dlCancel').addEventListener('click', () => $('#dlScrim').classList.remove('on'));
-$('#dlScrim').addEventListener('click', e => { if (e.target.id === 'dlScrim') $('#dlScrim').classList.remove('on'); });
-$('#dlSave').addEventListener('click', async () => {
-  const v = $('#dlInput').value, ms = Date.parse(v + ':00+05:30');
-  if (!v || isNaN(ms)) { $('#dlErr').textContent = 'Pick a valid date and time.'; return; }
-  const btn = $('#dlSave'); btn.disabled = true;
-  try {
-    if (S.mode === 'live') await db.doc('config/poll').set({closesAt: new Date(ms).toISOString()});
-    else LS.set('vaagai26:local:closes', ms);
-    S.closesAt = ms; renderCountdown.wasClosed = false; renderCountdown(); renderCard(); renderRail();
-    $('#dlScrim').classList.remove('on'); toast('Voting deadline updated.');
-  } catch (e) { $('#dlErr').textContent = 'Couldn’t save. Only the page owner can change the deadline.'; }
-  finally { btn.disabled = false; }
-});
-
-/* ballot card */
-const ACC = {mag: ['#d10069', '#ffe4f1'], teal: ['#0e9f8a', '#dcf5ef'], blue: ['#2f6bff', '#e4ecff'], ink: ['#0d0d12', '#ececf1']};
-const loadImg = src => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; });
-function rrect(x, c, y, w, h, r) { x.beginPath(); x.moveTo(c + r, y); x.arcTo(c + w, y, c + w, y + h, r); x.arcTo(c + w, y + h, c, y + h, r); x.arcTo(c, y + h, c, y, r); x.arcTo(c, y, c + w, y, r); x.closePath(); }
-function fit(x, t, w) { if (x.measureText(t).width <= w) return t; while (t.length > 1 && x.measureText(t + '…').width > w) t = t.slice(0, -1); return t + '…'; }
-async function makeBallot() {
-  try { await Promise.all(['800 72px "Bricolage Grotesque"', '700 30px "Bricolage Grotesque"', '700 52px Caveat', '600 20px Inter', '500 24px Inter'].map(f => document.fonts.load(f))); } catch (e) {}
-  const W = 1600, H = 900, c = document.createElement('canvas'); c.width = W; c.height = H;
-  const x = c.getContext('2d');
-  x.fillStyle = '#fff'; x.fillRect(0, 0, W, H);
-  [[1480, 90, 420, 'rgba(209,0,105,.16)'], [80, 760, 380, 'rgba(14,159,138,.14)'], [1500, 820, 360, 'rgba(47,107,255,.12)']].forEach(([cx, cy, r, col]) => {
-    const g = x.createRadialGradient(cx, cy, 0, cx, cy, r); g.addColorStop(0, col); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, W, H);
-  });
-  [[0, 0], [W, H]].forEach(([ox, oy]) => { for (let i = 0; i < 2600; i++) { const a = Math.random() * Math.PI / 2, d = Math.pow(Math.random(), 1.8) * 360; const px = ox ? ox - Math.cos(a) * d : Math.cos(a) * d, py = oy ? oy - Math.sin(a) * d : Math.sin(a) * d; x.fillStyle = 'rgba(13,13,18,' + (0.04 + Math.random() * 0.16) * (1 - d / 360) + ')'; x.fillRect(px, py, 1 + Math.random() * 1.6, 1 + Math.random() * 1.6); } });
-  try {
-    const lg = await loadImg(LOGO);
-    x.drawImage(lg, 62, 46, 158, 120);
-  } catch (e) {}
-  x.font = '800 72px "Bricolage Grotesque", Inter, sans-serif'; x.textBaseline = 'alphabetic';
-  const tx = 246, ty = 128, w1 = x.measureText('Vaagai ').width, w2 = x.measureText('Awards').width, w3 = x.measureText('Vaagai Awards ').width, w4 = x.measureText('2026').width;
-  x.save(); x.translate(tx + w1 - 8, ty - 30); x.rotate(-0.012); x.fillStyle = 'rgba(209,0,105,.3)'; x.fillRect(0, 0, w2 + 16, 38); x.restore();
-  x.fillStyle = '#0d0d12'; x.fillText('Vaagai Awards 2026', tx, ty);
-  x.strokeStyle = '#2f6bff'; x.lineWidth = 6; x.lineCap = 'round'; x.beginPath(); x.moveTo(tx + w3, ty + 18); x.bezierCurveTo(tx + w3 + w4 * .3, ty + 8, tx + w3 + w4 * .6, ty + 26, tx + w3 + w4 + 6, ty + 14); x.stroke();
-  const voted = QS.filter(votedIn);
-  x.font = '500 22px Inter, sans-serif'; x.fillStyle = '#6b6b78';
-  x.fillText('Voted in ' + voted.length + ' of ' + QS.length + ' categories  ·  ' + TAG, tx + 2, ty + 54);
-  x.save(); x.translate(1340, 112); x.rotate(-0.08); x.font = '700 54px Caveat, cursive'; x.fillStyle = '#0e9f8a'; x.textAlign = 'center'; x.fillText('my picks!', 0, 0); x.restore();
-  const avs = await Promise.all(voted.map(q => { const o = optOf(q, S.mine[q.id]), p = safeImg(o && o.photo); return p ? loadImg(p).catch(() => null) : null; }));
-  const colW = 710, boxH = 80, gapY = 92, y0 = 214;
-  voted.forEach((q, i) => {
-    const col = i < 6 ? 0 : 1, row = col ? i - 6 : i, bx = 70 + col * 750, by = y0 + row * gapY, o = optOf(q, S.mine[q.id]), [ac, ac50] = ACC[q.ac];
-    x.save(); x.shadowColor = 'rgba(13,13,18,.08)'; x.shadowBlur = 18; x.shadowOffsetY = 6; rrect(x, bx, by, colW, boxH, 22); x.fillStyle = '#fff'; x.fill(); x.restore();
-    rrect(x, bx, by, colW, boxH, 22); x.strokeStyle = '#e9e9ef'; x.lineWidth = 1.5; x.stroke();
-    const ax = bx + 48, ay = by + boxH / 2;
-    x.save(); x.beginPath(); x.arc(ax, ay, 27, 0, Math.PI * 2); x.closePath();
-    if (avs[i]) { x.clip(); x.drawImage(avs[i], ax - 27, ay - 27, 54, 54); }
-    else { x.fillStyle = ac50; x.fill(); x.fillStyle = ac; x.font = '800 21px "Bricolage Grotesque", Inter, sans-serif'; x.textAlign = 'center'; x.fillText(o.mark || ini(o.name), ax, ay + 7); }
-    x.restore();
-    x.textAlign = 'left';
-    x.font = '600 18px Inter, sans-serif'; x.fillStyle = '#6b6b78'; x.fillText(fit(x, q.t, colW - 170), bx + 92, by + 32);
-    x.font = '700 28px "Bricolage Grotesque", Inter, sans-serif'; x.fillStyle = '#0d0d12'; x.fillText(fit(x, o.name, colW - 170), bx + 92, by + 64);
-    rrect(x, bx + colW - 58, by + 22, 36, 36, 11); x.fillStyle = ac; x.fill();
-    x.strokeStyle = '#fff'; x.lineWidth = 3.5; x.lineJoin = 'round'; x.beginPath(); x.moveTo(bx + colW - 49, by + 41); x.lineTo(bx + colW - 42, by + 48); x.lineTo(bx + colW - 30, by + 33); x.stroke();
-  });
-  if (!voted.length) { x.font = '700 40px Caveat, cursive'; x.fillStyle = '#6b6b78'; x.fillText('No votes yet — go pick your favourites!', 70, 300); }
-  x.save(); x.translate(0, 822); x.rotate(-0.018);
-  x.fillStyle = '#d10069'; x.fillRect(-20, -6, W + 40, 92);
-  x.fillStyle = '#0d0d12'; x.fillRect(-20, 4, W + 40, 76);
-  x.fillStyle = '#d10069'; x.fillRect(60, 22, 96, 40); x.fillStyle = '#fff'; x.font = '800 20px Inter, sans-serif'; x.fillText('LIVE', 84, 49);
-  x.font = '700 30px "Bricolage Grotesque", Inter, sans-serif'; x.fillText('Cast your vote  ·  ' + TAG + '  ·  Vaagai News', 184, 53);
-  x.restore();
-  return c;
-}
-async function openBallot() {
-  $('#bScrim').classList.add('on');
-  $('#bPrev').innerHTML = '<span class="ld">drawing your card…</span>';
-  const n = QS.filter(votedIn).length;
-  $('#bX').href = xHref('My picks for the ' + TAG + ' are in! ' + n + ' of ' + QS.length + ' categories voted. Who are yours?', SHARE_URL);
-  $('#bDl').hidden = !(downloads || S.mode === 'local');
-  try {
-    const c = await makeBallot();
-    lastBallot = await new Promise(r => c.toBlob(r, 'image/png'));
-    const img = new Image(); img.alt = 'Your Vaagai Awards 2026 ballot card'; img.src = c.toDataURL('image/png');
-    $('#bPrev').replaceChildren(img);
-  } catch (e) { $('#bPrev').innerHTML = '<span class="ld">couldn’t draw the card, try again</span>'; }
-}
-$('#ballotBtn').addEventListener('click', openBallot);
-$('#bClose').addEventListener('click', () => $('#bScrim').classList.remove('on'));
-$('#bScrim').addEventListener('click', e => { if (e.target.id === 'bScrim') $('#bScrim').classList.remove('on'); });
-$('#bDl').addEventListener('click', async () => {
-  if (!lastBallot) return;
-  const name = 'vaagai-awards-2026-my-ballot.png';
-  if (downloads) {
-    try { await downloads.save({filename: name, data: lastBallot}); toast('Ballot card saved.'); }
-    catch (e) { if (e && e.code === 'declined') return; if (e && e.code === 'rate_limited') toast('One moment, then try again.'); else toast('Saving isn’t available here. Long-press the image to save it.'); }
-  } else {
-    const a = document.createElement('a'); a.href = URL.createObjectURL(lastBallot); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
-  }
-});
-$('#bCopy').addEventListener('click', async () => {
-  if (!lastBallot) return;
-  try { await navigator.clipboard.write([new ClipboardItem({'image/png': lastBallot})]); toast('Card copied. Paste it into your post on X!'); }
-  catch (e) { toast('Copying images isn’t supported here. Use Download instead.'); }
-});
-document.addEventListener('keydown', e => { if (e.key === 'Escape') { $('#bScrim').classList.remove('on'); $('#dlScrim').classList.remove('on'); } });
-$('#poll').addEventListener('click', e => { const b = e.target.closest('[data-copy]'); if (b) copyText(b.dataset.copy); if (e.target.closest('[data-ballot]')) openBallot(); });
-
-/* ---------- data ---------- */
-function applyNoms(list) {
-  QS.forEach((q, qi) => {
-    q.opts = DEF[qi].map(d => {
-      const o = list.find(x => x && x.q === q.id && (x.opt === d.id || x._id === d.id || x._id === q.id + '__' + d.id)) || {};
-      return {id: d.id, mark: d.mark,
-        name: typeof o.name === 'string' && o.name.trim() ? o.name.slice(0, 48) : d.name,
-        sub: typeof o.sub === 'string' ? o.sub.slice(0, 48) : d.sub,
-        handle: safeHandle(o.handle), photo: safeImg(o.photo)};
-    });
-  });
-}
-function startLocal() {
-  S.mode = 'local'; S.canVote = true;
-  S.admin = location.protocol === 'file:' || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname); /* option editing only on your own computer */
-  const ln = LS.get('vaagai26:local:noms2');
-  if (ln && typeof ln === 'object') applyNoms(Object.entries(ln).flatMap(([qid, arr]) => Array.isArray(arr) ? arr.map(o => ({...o, q: qid, opt: o.id})) : []));
-  S.counts = LS.get('vaagai26:local:counts') || {};
-  const lc = LS.get('vaagai26:local:closes'); if (typeof lc === 'number') S.closesAt = lc;
-  renderCountdown();
-  const m = LS.get(lockKey()); S.mine = m && typeof m === 'object' ? m : {};
-  renderCard(); renderRail();
-}
-async function startLive() {
-  let user = null;
-  try { [db, user] = await Promise.all([claude.use('db'), claude.use('user')]); } catch (e) { db = null; }
-  if (!db) { S.mode = 'off'; renderCard(); renderRail(); return; }
-  try { uid = user ? await user.id() : null; } catch (e) { uid = null; }
-  let canW = null, owner = false, editor = false;
-  try { canW = user ? await user.can('data.write') : null; } catch (e) {}
-  try { owner = user ? await user.isOwner() : false; } catch (e) {}
-  try { editor = user ? await user.canEdit() : false; } catch (e) {}
-  S.mode = 'live'; S.canVote = !!uid && canW !== false; S.admin = !!(owner || editor);
-  claude.use('downloads').then(d => { downloads = d; }).catch(() => {});
-  db.doc('config/poll').onSnapshot(d => {
-    const v = d.exists ? Date.parse(d.data().closesAt) : NaN;
-    S.closesAt = isNaN(v) ? DEFAULT_CLOSE : v; renderCountdown.wasClosed = false; renderCountdown(); renderCard(); renderRail();
-  }, () => {});
-  const lock = LS.get(lockKey()) || {};
-  S.mine = {...lock};
-  renderCard(); renderRail();
-  let timer = setTimeout(() => { S.stale = true; renderStatus(); toast('Live results can’t be reached yet. They’ll appear once connected.'); }, 10000);
-  const settle = () => { if (timer) { clearTimeout(timer); timer = null; } if (S.stale) { S.stale = false; renderStatus(); } };
-  db.collection('nominees').onSnapshot(snap => {
-    applyNoms(snap.docs.filter(d => d.exists).map(d => ({_id: d.id, ...d.data()})));
-    renderCard(); renderRail();
-  }, () => {});
-  db.collection('votes').onSnapshot(snap => {
-    const counts = {}, seen = {}, mine = {...(LS.get(lockKey()) || {})};
-    snap.docs.forEach(d => {
-      if (!d.exists) return;
-      const v = d.data();
-      QS.forEach(q => {
-        const pick = v[q.id];
-        if (typeof pick !== 'string' || !DEF[QS.indexOf(q)].some(o => o.id === pick)) return;
-        const dev = typeof v['d_' + q.id] === 'string' ? v['d_' + q.id] : 'u:' + d.id;
-        const sq = seen[q.id] = seen[q.id] || new Set();
-        if (!sq.has(dev)) { sq.add(dev); const c = counts[q.id] = counts[q.id] || {}; c[pick] = (c[pick] || 0) + 1; }
-        if (uid && d.id === uid && !mine[q.id]) mine[q.id] = pick;
-      });
-      if (uid && d.id === uid) S.myDoc = {...v};
-    });
-    S.counts = counts;
-    if (!S.busy) S.mine = mine;
-    if (!snap.metadata.fromCache) settle();
-    if (showRes(Qc()) && $('#poll').dataset.view === 'res') renderResults(false); else renderCard();
-    renderRail();
-  }, () => { settle(); S.stale = true; renderStatus(); });
-}
-S.cur = Math.max(0, QS.findIndex(q => '#' + q.slug === location.hash));
-renderCountdown();
-renderCard(); renderRail();
-requestAnimationFrame(scrollTileIntoView);
-if (window.claude && typeof window.claude.use === 'function') startLive(); else startLocal();
+const esc = v => String(v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const a = ['Coming soon', 'Vaagai Awards 2026', 'Hear People\u2019s Voice', 'Follow @vaagaimedia'];
+const b = ['Tamil X\u2019s favourites', 'Picked by you', 'Voting opens soon', 'Vaagai Media'];
+const row = list => { const s = list.map(x => '<span>' + esc(x) + '</span>').join(''); return s + s + s + s; };
+document.getElementById('tr1').innerHTML = row(b); document.getElementById('tr2').innerHTML = row(a);
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) { try { document.querySelector('.plane').pauseAnimations(); } catch (e) {} }
 }
 </script>
 </body>
