@@ -1,0 +1,89 @@
+# Vaagai Media — vaagaimedia.in, news from @vaagaimedia
+
+Live at **https://vaagaimedia.in** (GitHub Pages, custom domain in `public/CNAME`). The Vaagai Awards poll lives at **/awards/** (`public/awards/index.html`).
+
+A newspaper-style news site that turns every post on the X account **@vaagaimedia** into a news story
+(headline, text, photos/video, date, link back to x.com), auto-sorted into 14 categories.
+It runs on Node ≥ 18 and has **no npm dependencies**.
+
+## Run
+
+```bash
+cd /workspace/vaagai-media
+nohup node server.js > server.log 2>&1 &      # or: npm start
+open http://localhost:4300
+```
+
+Stop it with `pkill -f "node server.js"`. Data is kept in `data/posts.json`.
+
+| URL | What |
+|---|---|
+| `/` | Front page: date bar (English + Tamil), category chips, Top Stories, hero, Latest, "In Pictures" carousel, Popular Posts, category sections |
+| `/category/<slug>` | Category page, e.g. `/category/politics` (24 per page, `?page=2`) |
+| `/post/<id>` | Article page (media, full text, stats, "View on 𝕏", related) |
+| `/latest`, `/search?q=` | All stories, search |
+| `/api/status` | Source, last fetch, counts, backfill progress |
+| `/api/posts?category=&limit=` | JSON posts |
+| `POST /api/refresh` | Fetch now |
+
+## Data sources (`sources/`)
+
+All sources return the same post shape (see `lib/normalize.js`). Pick one with `DATA_SOURCE`:
+
+| Source | File | Status |
+|---|---|---|
+| `xapi` | `sources/xApi.js` | Official X API v2. Used automatically if `X_BEARER_TOKEN` is set. |
+| `fxtwitter` | `sources/fxtwitter.js` | **Live by default.** Public, no login: `api.fxtwitter.com/2/profile/<handle>/statuses` with cursor paging. The endpoint randomly returns 404 about half the time, so each page retries up to 8 times. |
+| `syndication` | `sources/syndication.js` | X embed timeline (`__NEXT_DATA__`). Only shows the latest ~20 posts, and it returned HTTP 429 when tested. It's kept as a fallback. |
+| `sample` | `sources/sample.js` | Placeholder posts marked "[SAMPLE]", shown with a yellow **Sample data** banner. Only used if everything else fails. |
+
+`DATA_SOURCE=auto` (the default) tries them in this order: xapi (only if a token is set), fxtwitter, syndication, sample.
+Reposts and replies to other accounts are skipped. Duplicates are removed by post id.
+
+### Plug in an X API key
+
+1. `cp .env.example .env` (`.env` is git-ignored, so don't commit it).
+2. Set `X_BEARER_TOKEN=...` (a bearer token from an X developer app with read access to user timelines).
+3. Restart the server. `/api/status` should now show `"source": "xapi"`. To force it, set `DATA_SOURCE=xapi`.
+
+## Scheduler
+
+`lib/fetcher.js` uses an in-process `setInterval`. It fetches the newest page every `FETCH_INTERVAL_MIN` (15) minutes.
+If more than 20 posts arrived since the last run, it pages back until it reaches posts it already has (up to 5 pages).
+On first run, a background **backfill** walks older pages (`BACKFILL_DELAY_MS` between pages). Its cursor is saved, so a restart picks up where it stopped.
+
+## Categories
+
+Rules live in **`config/categories.json`**. It's editable and hot-reloaded: save the file and all posts are re-categorized within about 2 seconds.
+
+- Each category has `slug`, `name`, `taName` (the Tamil label), `color`, `weight`, `en` (English keywords) and `ta` (Tamil keywords).
+- `en` keywords match whole words or phrases, case-insensitive, and hashtags count. Start a keyword with `=` to make it case-sensitive (`=US`, `=CM`).
+- `ta` keywords match as substrings, so stems like `அமைச்சர்` also catch suffixed forms.
+- Scoring: `weight × (1 + log2(hits))`. The top score becomes the primary category, and up to 3 more become secondary tags, so a story can also appear on other category pages.
+  Geographic categories (Tamil Nadu, India) have lower weights, so topical ones like Politics or Crime win the primary slot.
+- If nothing matches, the post goes to the `fallback` category (`india`).
+- **AI hook:** set `CLASSIFIER=ai` and implement `classifyWithModel()` in `lib/classifiers/ai.js`. It falls back to keywords until you do. No paid service is called by default.
+- To re-run the classifier by hand: `npm run recategorize`.
+
+## Fonts (self-hosted, OFL, in `public/fonts`)
+
+- Headlines: **Playfair Display** for Latin and **Noto Serif Tamil** for Tamil.
+- Body: **Inter** for Latin and **Mukta Malar** for Tamil.
+
+Each role is a single CSS family (`VM Serif`, `VM Sans`), and `unicode-range` picks the Latin or Tamil file glyph by glyph.
+Latin and Tamil faces share identical weight ranges. Chrome only combines faces with identical descriptors, so without this, 400-weight Tamil fell back to a system font.
+
+## Screenshots
+
+`node scripts/capture.mjs` uses headless Chrome through playwright-core and writes to `shots/`.
+
+## GitHub Pages (static, auto-updating)
+
+- To build locally: `bash scripts/fetch-fonts.sh && node scripts/build-static.js --fetch --out dist`. This pre-renders the home page, every category page, every article and the latest pages, and adds a client-side search. All links are relative, so it works under `/<repo>/`.
+- `.github/workflows/pages.yml` runs every 15 minutes, on manual dispatch and on push. Each run:
+  1. Restores the previous `data/posts.json` from the live site.
+  2. Fetches new posts through the same no-login FxTwitter route and re-categorizes them.
+  3. Rebuilds the site and deploys it with `actions/deploy-pages`.
+  No data or fonts are committed: fonts come from Fontsource at build time.
+- To publish once with a gh login, run `bash scripts/publish-pages.sh`. It creates the public repo, pushes, enables Pages with the GitHub Actions source and starts the workflow.
+- To switch to the official X API in CI, add an `X_BEARER_TOKEN` **repository secret**. Never commit it.

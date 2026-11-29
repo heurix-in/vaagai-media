@@ -1,0 +1,15 @@
+{
+  "name": "vaagai-media",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Vaagai Media - newspaper-style news site auto-built from the @vaagaimedia X account",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "fetch": "node scripts/fetch-once.js",
+    "recategorize": "node scripts/recategorize.js"
+  },
+  "engines": { "node": ">=18" },
+  "license": "UNLICENSED"
+}

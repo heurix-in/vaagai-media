@@ -1,0 +1,58 @@
+name: Update news & deploy to GitHub Pages
+
+on:
+  schedule:
+    - cron: '*/15 * * * *'   # every 15 minutes (GitHub may delay scheduled runs at busy times)
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      DATA_SOURCE: auto          # FxTwitter public API, no login. Set an X_BEARER_TOKEN repo secret to use the official X API instead.
+      X_BEARER_TOKEN: ${{ secrets.X_BEARER_TOKEN }}
+      BACKFILL_DELAY_MS: '1500'
+      # Served at the custom domain root (public/CNAME). The live site is the source of the previous posts.json.
+      PAGES_BASE: /
+      SITE_URL: https://vaagaimedia.in/
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Fonts (Fontsource, OFL)
+        run: bash scripts/fetch-fonts.sh
+      - name: Restore previous posts from the live site
+        run: |
+          mkdir -p data
+          if curl -fsSL "${SITE_URL}data/posts.json" -o data/posts.json; then echo "restored $(wc -c < data/posts.json) bytes from the live site";
+          elif [ -f seed/posts.json ]; then cp seed/posts.json data/posts.json; echo "live site not reachable yet, starting from seed/posts.json";
+          else rm -f data/posts.json; echo "no previous data, full backfill"; fi
+      - name: Fetch new @vaagaimedia posts, categorize, build static site
+        run: node scripts/build-static.js --fetch --out dist --max-minutes 15
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
