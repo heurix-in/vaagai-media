@@ -1,0 +1,4 @@
+{
+  "_note": "Posts that mention any of these words (in the post, its headline or a quoted post) never appear in 'Yesterday in 3'. Not case-sensitive.",
+  "exclude": ["savukku", "சவுக்கு"]
+}
