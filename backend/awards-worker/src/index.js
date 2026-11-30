@@ -25,7 +25,7 @@
 import { DurableObject } from 'cloudflare:workers';
 
 export const OPTIONS = {
-  'journalist': ['aravind-gunasekar', 'shabbir-ahmed', 'kannan-jeevanantham', 'savukku-shankar'],
+  'journalist': ['aravind-gunasekar', 'shabbir-ahmed', 'kannan-jeevanantham', 'savukku-shankar', 'kishore-k-swamy'],
   'content-creator': ['parithabangal', 'kaathadi-club', 'vishnu-popzz', 'vj-siddhu-vlogz'],
   'stressbuster': ['kutty-ak-annna', 'maara', 'raagh-ol'],
   'movie': ['baththa', 'mandaadi', 'dc', 'scene', 'blast'],
