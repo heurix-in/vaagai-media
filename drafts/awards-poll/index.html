@@ -10,6 +10,8 @@
 <meta property="og:description" content="Tamil cinema, music, politics and Tamil X. Hear People's Voice. Live results.">
 <meta property="og:image" content="thumb.png">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://script.google.com" crossorigin>
+<link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -400,6 +402,18 @@ mark{background:linear-gradient(transparent 52%,color-mix(in srgb,var(--ac) 30%,
 @keyframes stamp{from{transform:scale(2.4) rotate(-28deg);opacity:0}}
 @media (max-width:420px){.ab-row{grid-template-columns:1fr 84px}.ab-h{font-size:21px}}
 @media (prefers-reduced-motion:reduce){.about,.about *,.ab-done,.ab-done *{animation:none!important}.ab-sky,.ab-gop{stroke-dashoffset:0}.ab-ring{display:none}}
+
+/* "Counting your vote" state while the server saves it */
+.stat.pend .n{align-items:center}
+.stat.pend .n span{color:#fff;font-weight:600;font-size:15px}
+.stat .gspin{width:26px;height:26px;border-width:3px;border-color:rgba(255,255,255,.18);border-top-color:#2fe0c2;flex:none}
+.opt.pend .fill{width:100%;background:linear-gradient(100deg,transparent 20%,rgba(209,0,105,.07) 45%,rgba(14,159,138,.09) 55%,transparent 80%);background-size:220% 100%;animation:shimmer 1.15s linear infinite;transition:none}
+.opt.pend.mine .fill{background-color:var(--teal-50)}
+.opt.pend .pct{opacity:.35}
+.opt.pend.mine{animation:pickPop .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes shimmer{from{background-position:120% 0}to{background-position:-120% 0}}
+@keyframes pickPop{40%{transform:scale(1.025)}}
+@media (prefers-reduced-motion:reduce){.opt.pend .fill,.opt.pend.mine{animation:none}}
 
 /* PIN gate (early access) */
 .gate{z-index:60;background:rgba(255,255,255,.5)}
@@ -848,11 +862,13 @@ async function vote() {
     } else if (S.mode === 'remote') {
       const body = {pin: PIN, device: DEVICE, cat: q.id, opt: pick, fp: FP, ua: navigator.userAgent};
       let res;
+      renderPending(q, pick);
       /* The server ignores a repeat of the same vote, so retrying after a dropped connection can't count it twice. */
       try { res = await api(null, body); }
       catch (e) { await new Promise(r2 => setTimeout(r2, 900)); res = await api(null, body); }
       if (!res || !res.ok) {
         const err = res && res.error;
+        clearPending();
         if (err === 'pin') { S.busy = false; lockOut(); return; }
         if (err === 'already_voted' && optOf(q, res.pick)) {
           applyTally(res);
@@ -863,6 +879,7 @@ async function vote() {
         if (err === 'closed') { S.busy = false; toast('Voting has closed.'); refresh(false); renderCard(); return; }
         throw {code: err === 'busy' ? 'busy' : 'server'};
       }
+      clearPending();
       applyTally(res);
     } else if (S.mode === 'local') {
       const all = LS.get('vaagai26:local:counts') || {}; const c = all[q.id] = all[q.id] || {};
@@ -875,6 +892,7 @@ async function vote() {
     toast(QS.every(votedIn) ? 'That\u2019s every category! Grab your ballot card.' : 'Vote counted! Thanks for taking part.');
   } catch (e) {
     S.busy = false;
+    if (clearPending() && Qc().id === q.id) renderCard();
     if (e && e.code === 'invalid_argument') { S.canVote = false; toast('This link is view-only, so your vote wasn’t saved.'); }
     else if (e && e.code === 'quota_exceeded') toast('The poll is full right now. Please try again later.');
     else if (e && e.code === 'busy') toast('Lots of people are voting right now. Please try again in a moment.');
@@ -1184,6 +1202,32 @@ async function startLive() {
     renderRail();
   }, () => { settle(); S.stale = true; renderStatus(); });
 }
+/* Shown the moment Vote is tapped, until the server confirms. No numbers are shown until they are real. */
+let pendT = null;
+function renderPending(q, pick) {
+  if (Qc().id !== q.id) return;
+  const poll = $('#poll');
+  poll.dataset.view = 'pending'; poll.dataset.sig = '';
+  $('#meta').textContent = 'Saving to the live count';
+  poll.innerHTML =
+    '<div class="stat pend" role="status"><div class="n"><span class="gspin" aria-hidden="true"></span><span id="pendTx">Counting your vote…</span></div><span class="hand">hang tight!</span></div>' +
+    '<div class="opts">' + q.opts.map(o => {
+      const mine = o.id === pick;
+      return '<div class="opt pend' + (mine ? ' mine' : '') + '"><i class="fill"></i>' + avatar(o) +
+        '<span class="txt"><b>' + (mine ? '<svg aria-label="Your vote"><use href="#i-check"/></svg>' : '') + esc(o.name) + '</b>' +
+        (mine ? '<small>Your vote · saving</small>' : (o.sub ? '<small>' + esc(o.sub) + '</small>' : '')) + '</span>' +
+        '<span class="right"><span class="pct">–</span></span></div>';
+    }).join('') + '</div>';
+  clearTimeout(pendT);
+  pendT = setTimeout(() => { const t = $('#pendTx'); if (t) t.textContent = 'Still counting… the server is a little slow right now.'; }, 6000);
+}
+function clearPending() {
+  clearTimeout(pendT); pendT = null;
+  const was = $('#poll').dataset.view === 'pending';
+  if (was) $('#poll').dataset.view = '';
+  return was;
+}
+
 /* ---------- "Where are you voting from?" (optional city and age) ---------- */
 const ABK = 'vaagai26:about';
 const CITIES = ['Chennai','Coimbatore','Madurai','Tiruchirappalli','Salem','Tirunelveli','Erode','Tiruppur','Vellore','Thoothukudi','Thanjavur','Dindigul','Kanchipuram','Karur','Nagercoil','Hosur','Kumbakonam','Cuddalore','Sivakasi','Pollachi','Namakkal','Krishnagiri','Villupuram','Ramanathapuram','Theni','Virudhunagar','Pudukkottai','Nagapattinam','Tiruvannamalai','Ooty','Puducherry','Bengaluru','Hyderabad','Mumbai','Delhi','Kochi','Dubai','Abu Dhabi','Kuwait','Doha','Riyadh','Muscat','Singapore','Kuala Lumpur','Colombo','London','Toronto','New York','Sydney'];
