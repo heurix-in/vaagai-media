@@ -1162,7 +1162,10 @@ async function api(params, body) {
 }
 function applyTally(res) {
   if (!res || typeof res !== 'object') return;
-  if (typeof res.at === 'number') { if (res.at < (S.tallyAt || 0)) return; S.tallyAt = res.at; }   /* never step back to older numbers */
+  /* Never step back to older numbers: a reply with fewer votes than already shown is ignored unless it is newer (votes cleared). */
+  if (typeof res.total === 'number' && res.total < (S.total || 0) && !(res.at > (S.tallyAt || 0))) return;
+  if (typeof res.total === 'number') S.total = res.total;
+  if (typeof res.at === 'number') S.tallyAt = Math.max(S.tallyAt || 0, res.at);
   if (res.counts && typeof res.counts === 'object') S.counts = res.counts;
   const c = Date.parse(res.closesAt);
   if (!isNaN(c) && c !== S.closesAt) { S.closesAt = c; renderCountdown.wasClosed = false; renderCountdown(); }
