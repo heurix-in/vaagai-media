@@ -1,4 +1,6 @@
-# Vaagai Awards voting server
+# Vaagai Awards voting server (retired)
+
+> **Retired on 1 Dec 2026.** The live poll now runs on Cloudflare (`backend/awards-worker`). Its 49 votes and 2 city/age answers were copied across, and this server's PIN was set to `moved`, so it refuses all requests. Keep the Google Sheet as the record of the first votes.
 
 A free voting backend that runs in your own Google account: a Google Sheet stores one row per vote, and a Google Apps Script web app (`Code.gs`) accepts votes and serves the live counts.
 
