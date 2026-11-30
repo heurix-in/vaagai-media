@@ -1,5 +1,5 @@
 {
-  "_comment": "Settings for the live /awards/ page. apiUrl is the Google Apps Script web app address (ends in /exec). testing=true keeps the page out of search engines. Rebuild with: node scripts/make-awards-page.js",
+  "_comment": "Settings for the live /awards/ page. apiUrl is the Google Apps Script web app address (ends in /exec). testing=true hides the page from search engines. Rebuild with: node scripts/make-awards-page.js",
   "apiUrl": "https://script.google.com/macros/s/AKfycbzAcbG6qSL6_8syvM59Yr3nZIu7dFE_bc5kRlDNRnF5SKCnMIeXoUB_T9LBvITDZzDv/exec",
-  "testing": true
+  "testing": false
 }

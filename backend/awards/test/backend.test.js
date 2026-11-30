@@ -131,4 +131,30 @@ t('clearAllVotes empties the sheet and the counts', () => {
   assert.strictEqual(g.get({ pin: '0000' }).total, 0);
 });
 
+t('PIN set to off opens the poll to everyone', () => {
+  const g = load({ props: { PIN: 'off' } });
+  const c = g.get({ a: 'check' });
+  assert.strictEqual(c.ok, true); assert.strictEqual(c.open, true);
+  assert.strictEqual(g.post({ device: dev(1), cat: 'movie', opt: 'dc' }).ok, true);
+  assert.strictEqual(load().get({ a: 'check', pin: '0000' }).open, false);
+});
+
+t('city and age are optional, checked, and kept once per device (latest answer wins)', () => {
+  const g = load();
+  g.post({ pin: '0000', device: dev(1), cat: 'movie', opt: 'dc' });
+  g.post({ pin: '0000', device: dev(1), cat: 'song', opt: 'radhimaa' });
+  assert.strictEqual(g.post({ kind: 'about', pin: '0000', device: dev(1), city: 'Madurai', age: '27' }).ok, true);
+  assert.deepStrictEqual([...g.sheets.Voters.rows[1].slice(1)], [dev(1), 'Madurai', '27', '2']);
+  assert.strictEqual(g.post({ kind: 'about', pin: '0000', device: dev(1), city: '  Tiruchirappalli ', age: '' }).ok, true);
+  assert.strictEqual(g.sheets.Voters.rows.length, 2, 'updated, not duplicated');
+  assert.deepStrictEqual([...g.sheets.Voters.rows[1].slice(2, 4)], ['Tiruchirappalli', '']);
+  assert.strictEqual(g.post({ kind: 'about', pin: '0000', device: dev(2), city: 'மதுரை' }).ok, true, 'Tamil city names are fine');
+  assert.strictEqual(g.post({ kind: 'about', pin: '0000', device: dev(3), city: '=HYPERLINK("x")' }).error, 'city');
+  assert.strictEqual(g.post({ kind: 'about', pin: '0000', device: dev(3), age: '7' }).error, 'age');
+  assert.strictEqual(g.post({ kind: 'about', pin: '0000', device: dev(3), age: 'abc' }).error, 'age');
+  assert.strictEqual(g.post({ kind: 'about', pin: '0000', device: dev(3) }).error, 'empty');
+  assert.strictEqual(g.post({ kind: 'about', pin: '9999', device: dev(3), city: 'Salem' }).error, 'pin');
+  assert.strictEqual(g.get({ pin: '0000' }).total, 2, 'vote counts untouched');
+});
+
 console.log('\n' + pass + ' backend checks passed');

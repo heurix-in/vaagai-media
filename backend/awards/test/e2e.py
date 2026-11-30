@@ -111,10 +111,49 @@ async def main():
         await d1.wait_for_function("document.querySelector('#totN').textContent === '12'", timeout=9000)
         check(True, 'device 1 shows 12 journalist votes')
 
+        # after the last category: optional city and age card
+        cats = await d12.evaluate("[...document.querySelectorAll('.tile')].length")
+        for i in range(cats):
+            await d12.click(f'.tile[data-i="{i}"]')
+            if await d12.query_selector('#voteBtn'):
+                await d12.click('#poll button.opt')
+                await d12.click('#voteBtn')
+                await d12.wait_for_selector('.lockmsg', timeout=20000)
+        await d12.wait_for_selector('#about', timeout=5000)
+        check(True, 'after voting in every category the city/age card appears')
+        await d12.fill('#abAge', '7'); await d12.click('[data-about=send]')
+        check('between 10 and 100' in await d12.text_content('#abErr'), 'an impossible age is refused with a message')
+        await d12.fill('#abCity', 'Madurai'); await d12.fill('#abAge', '27')
+        await d12.wait_for_timeout(1200)
+        await d12.screenshot(path='/tmp/e2e-about.png')
+        await d12.click('[data-about=send]')
+        await d12.wait_for_selector('.ab-done', timeout=15000)
+        v = json.loads(urllib.request.urlopen(API + '/__voters').read())
+        check(len(v) == 1 and v[0][2:4] == ['Madurai', '27'] and v[0][4] == str(cats), 'city and age are saved once, with how many categories that device voted')
+        await d12.reload(); await d12.wait_for_selector('.lockmsg', timeout=15000)
+        check(await d12.query_selector('#about') is None, 'the card does not come back after answering')
+
+        # skipping works too
+        c13, d13 = await open_dev(b, errs); await unlock(d13)
+        await d13.click(f'.tile[data-i="{cats-1}"]'); await vote(d13, 'good')
+        await d13.wait_for_selector('#about', timeout=5000)
+        await d13.click('[data-about=skip]')
+        await d13.wait_for_function("!document.querySelector('#about')", timeout=5000)
+        check(len(json.loads(urllib.request.urlopen(API + '/__voters').read())) == 1, 'Skip saves nothing')
+
         # PIN change locks everyone out
         urllib.request.urlopen(API + '/__setpin?pin=5555')
         await d1.wait_for_selector('#gate.on', timeout=9000)
         check('changed' in await d1.text_content('#gErr'), 'when the PIN changes, open pages go back to the PIN screen')
+
+        # PIN switched off: new visitors go straight in, no PIN screen
+        urllib.request.urlopen(API + '/__setpin?pin=off')
+        c14, d14 = await open_dev(b, errs)
+        await d14.wait_for_selector('#gate:not(.on)', state='attached', timeout=15000)
+        await d14.wait_for_function("document.querySelector('#status').textContent === 'Live voting'", timeout=15000)
+        check(await d14.evaluate("getComputedStyle(document.querySelector('.hero')).visibility") == 'visible', 'with the PIN switched off, the poll opens without a PIN')
+        await vote(d14, 'savukku-shankar')
+        check(True, 'and votes still work')
 
         check(not errs, 'no page errors ' + str(errs[:3]))
         await d12.screenshot(path='/tmp/e2e-d12.png')

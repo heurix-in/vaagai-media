@@ -5,7 +5,7 @@
  * so the numbers on the site can never drift from what is stored.
  *
  * Rules enforced here (not just in the browser):
- *  - the PIN must match (Script property PIN, default 0000)
+ *  - the PIN must match (Script property PIN, default 0000; set it to off to open the poll to everyone)
  *  - one vote per device in each category: a second attempt is refused and the first vote stands
  *  - only real categories and options are accepted
  *  - no votes after the closing time
@@ -35,7 +35,8 @@ var CACHE_KEY = 'tally-v1';
 
 /* ---------- helpers ---------- */
 function prop_(k, d) { var v = PropertiesService.getScriptProperties().getProperty(k); return v === null || v === '' ? d : v; }
-function pinOk_(p) { return String(p || '') === String(prop_('PIN', '0000')); }
+function pinOff_() { return String(prop_('PIN', '0000')).trim().toLowerCase() === 'off'; }
+function pinOk_(p) { return pinOff_() || String(p || '') === String(prop_('PIN', '0000')); }
 function closesAt_() { var t = Date.parse(prop_('CLOSES_AT', DEFAULT_CLOSES)); return isNaN(t) ? Date.parse(DEFAULT_CLOSES) : t; }
 function devOk_(d) { return typeof d === 'string' && /^[A-Za-z0-9-]{16,64}$/.test(d); }
 function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
@@ -95,7 +96,7 @@ function currentTally_() {
 function doGet(e) {
   var p = (e && e.parameter) || {};
   if (!pinOk_(p.pin)) return out_({ok: false, error: 'pin'});
-  if (p.a === 'check') return out_({ok: true});
+  if (p.a === 'check') return out_({ok: true, open: pinOff_()});
   var res = currentTally_();
   res.ok = true;
   if (devOk_(p.device) && p.mine === '1') res.mine = mineFrom_(tally_(rows_(sheet_())).seen, p.device);
@@ -106,7 +107,43 @@ function doGet(e) {
 function doPost(e) {
   var b;
   try { b = JSON.parse(e.postData.contents); } catch (err) { return out_({ok: false, error: 'bad_request'}); }
-  return out_(castVote_(b));
+  return out_(b && b.kind === 'about' ? saveAbout_(b) : castVote_(b));
+}
+
+/* ---------- optional city and age, asked after the last category ---------- */
+var ABOUT_SHEET = 'Voters';
+var ABOUT_HEAD = ['Time (IST)', 'Device', 'City', 'Age', 'Categories voted'];
+function aboutSheet_() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sh = ss.getSheetByName(ABOUT_SHEET);
+  if (!sh) {
+    sh = ss.insertSheet(ABOUT_SHEET);
+    sh.getRange(1, 1, 1, ABOUT_HEAD.length).setValues([ABOUT_HEAD]).setFontWeight('bold');
+    sh.setFrozenRows(1);
+    sh.getRange('A:E').setNumberFormat('@');
+  }
+  return sh;
+}
+function saveAbout_(b) {
+  if (!pinOk_(b.pin)) return {ok: false, error: 'pin'};
+  if (!devOk_(b.device)) return {ok: false, error: 'device'};
+  var city = String(b.city || '').replace(/\s+/g, ' ').trim().slice(0, 40);
+  if (city && !/^[\p{L}\p{M} .,'()-]+$/u.test(city)) return {ok: false, error: 'city'};
+  var age = String(b.age === undefined || b.age === null ? '' : b.age).trim();
+  if (age && !(/^\d{1,3}$/.test(age) && +age >= 10 && +age <= 100)) return {ok: false, error: 'age'};
+  if (!city && !age) return {ok: false, error: 'empty'};
+  var lock = LockService.getScriptLock();
+  try { lock.waitLock(28000); } catch (err) { return {ok: false, error: 'busy'}; }
+  try {
+    var voted = Object.keys(mineFrom_(tally_(rows_(sheet_())).seen, b.device)).length;
+    var sh = aboutSheet_(), n = sh.getLastRow() - 1, row = -1;
+    var devs = n > 0 ? sh.getRange(2, 2, n, 1).getDisplayValues() : [];
+    for (var i = 0; i < devs.length; i++) if (devs[i][0] === b.device) { row = i + 2; break; }
+    var vals = [Utilities.formatDate(new Date(), 'Asia/Kolkata', 'yyyy-MM-dd HH:mm:ss'), b.device, city, age, String(voted)];
+    if (row > 0) sh.getRange(row, 1, 1, vals.length).setValues([vals]); else sh.appendRow(vals);
+    SpreadsheetApp.flush();
+    return {ok: true};
+  } finally { lock.releaseLock(); }
 }
 
 function castVote_(b) {

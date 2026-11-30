@@ -23,6 +23,7 @@ http.createServer(async (req, res) => {
   }
   if (u.pathname === '/echo') return send(res, 200, echo.get(u.searchParams.get('id')) || '{}');
   if (u.pathname === '/__rows') return send(res, 200, JSON.stringify((g.votesSheet() || { rows: [] }).rows.slice(1)));
+  if (u.pathname === '/__voters') return send(res, 200, JSON.stringify((g.sheets.Voters || { rows: [] }).rows.slice(1)));
   if (u.pathname === '/__setpin') { g.props.PIN = u.searchParams.get('pin'); return send(res, 200, '{}'); }
   if (req.method === 'OPTIONS') return send(res, 405, '');
   send(res, 404, '{}');

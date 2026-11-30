@@ -3,7 +3,6 @@
 <head>
 <meta charset="utf-8">
 <link rel="icon" href="../img/vaagai-logo.svg" type="image/svg+xml">
-<meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vaagai Awards 2026</title>
 <meta name="description" content="Vote in the Vaagai Awards 2026 across Tamil cinema, music, politics and Tamil X. One vote per device, live results.">
@@ -342,7 +341,56 @@ mark{background:linear-gradient(transparent 52%,color-mix(in srgb,var(--ac) 30%,
  .headr{width:100%;justify-content:space-between}
 }
 @media(prefers-reduced-motion:reduce){.cdu b.tk{animation:none}}
-/* PIN gate (live site testing round) */
+/* "Where are you voting from?" card, shown after the last category */
+.about{flex:1 1 100%;position:relative;padding:16px 18px 18px;border-radius:24px;text-align:left;overflow:hidden;
+ background:radial-gradient(120% 90% at 0% 0%,#fff 0%,rgba(255,255,255,0) 60%),linear-gradient(150deg,var(--mag-50) 0%,#fff 48%,var(--teal-50) 100%);
+ border:1px solid rgba(209,0,105,.16);box-shadow:0 24px 40px -28px rgba(209,0,105,.55);animation:abIn .75s cubic-bezier(.2,.9,.25,1.15) both}
+.about>*{position:relative;animation:abUp .6s cubic-bezier(.2,.8,.2,1) both}
+.about>.ab-art{animation-delay:.05s}.about>.ab-k{animation-delay:.16s}.about>.ab-h{animation-delay:.24s}
+.about>.ab-p{animation-delay:.32s}.about>.ab-row{animation-delay:.4s}.about>.ab-acts{animation-delay:.48s}
+@keyframes abIn{from{opacity:0;transform:translateY(22px) scale(.96)}}
+@keyframes abUp{from{opacity:0;transform:translateY(14px)}}
+.ab-art{margin:-4px -6px 0}
+.ab-art svg{width:100%;height:auto;display:block;overflow:visible}
+.ab-sky{fill:none;stroke:var(--ink);stroke-opacity:.26;stroke-width:1.6;stroke-linejoin:round;stroke-dasharray:1000;stroke-dashoffset:1000;animation:draw 2s .15s ease-out forwards}
+.ab-gop{fill:var(--mag);fill-opacity:.1;stroke:var(--mag);stroke-opacity:.55;stroke-width:1.6;stroke-linejoin:round;stroke-dasharray:400;stroke-dashoffset:400;animation:draw 1.6s .5s ease-out forwards}
+.ab-route{fill:none;stroke:var(--teal);stroke-width:2.6;stroke-linecap:round;stroke-dasharray:1.5 9;animation:march 1.1s linear infinite}
+@keyframes march{to{stroke-dashoffset:-21}}
+.ab-pin{fill:var(--mag);transform-box:fill-box;transform-origin:50% 100%;animation:pinDrop .9s .55s cubic-bezier(.3,1.6,.5,1) both,pinBob 2.6s 1.7s ease-in-out infinite}
+.ab-pin circle{fill:#fff}
+@keyframes pinDrop{0%{opacity:0;transform:translateY(-80px) scale(.6)}60%{opacity:1;transform:translateY(0) scale(1.1,.88)}100%{transform:none}}
+@keyframes pinBob{50%{transform:translateY(-7px)}}
+.ab-shadow{fill:var(--ink);opacity:.14;transform-box:fill-box;transform-origin:center;animation:shad 2.6s 1.7s ease-in-out infinite}
+@keyframes shad{50%{transform:scale(.68);opacity:.07}}
+.ab-ring{fill:none;stroke:var(--mag);stroke-width:1.4;transform-box:fill-box;transform-origin:center;opacity:0;animation:ring 2.6s 1.4s ease-out infinite}
+.ab-ring.r2{animation-delay:2.7s}
+@keyframes ring{0%{opacity:.85;transform:scale(.4)}100%{opacity:0;transform:scale(5.5)}}
+.ab-spark{transform-box:fill-box;transform-origin:center;animation:twinkle 2.4s ease-in-out infinite}
+.ab-spark.s1{fill:var(--blue)}.ab-spark.s2{fill:var(--teal);animation-delay:.8s}.ab-spark.s3{fill:var(--mag);animation-delay:1.5s}
+@keyframes twinkle{0%,100%{transform:scale(.35) rotate(0);opacity:.25}50%{transform:scale(1) rotate(45deg);opacity:1}}
+.about.hop .ab-pin{animation:pinHop .55s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pinHop{40%{transform:translateY(-16px) scale(1.06,.94)}}
+.ab-tag{font:700 11px/1 Inter,system-ui,sans-serif;fill:#fff}
+.ab-label{opacity:0;transition:opacity .3s}
+.about.named .ab-label{opacity:1}
+.ab-k{display:block;color:var(--mag);font-size:23px;line-height:1;margin-top:2px}
+.ab-h{font:800 23px/1.12 "Bricolage Grotesque",Inter,sans-serif;margin:4px 0;letter-spacing:-.015em}
+.ab-p{margin:0 0 12px;font-size:13.5px;line-height:1.45;color:var(--muted)}
+.ab-row{display:grid;grid-template-columns:1fr 98px;gap:10px}
+.ab-f{display:grid;gap:5px;font-size:12px;font-weight:600;color:var(--muted);letter-spacing:.02em}
+.ab-f input{width:100%;border:1.5px solid var(--line);border-radius:14px;background:#fff;padding:11px 12px;font-size:16px;outline:none;transition:border-color .2s,box-shadow .2s,transform .2s}
+.ab-f input:focus{border-color:var(--mag);box-shadow:0 0 0 4px var(--mag-50);transform:translateY(-1px)}
+.about .err{margin:6px 0 0}
+.ab-acts{display:flex;gap:10px;align-items:center;margin-top:6px}
+.ab-acts .cta{margin:0;flex:1;min-height:50px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.ab-acts .cta svg{width:18px;height:18px}
+.ab-done{flex:1 1 100%;display:flex;align-items:center;justify-content:center;gap:10px;padding:12px 16px;border-radius:18px;background:var(--mag-50);color:#8a0046;font-weight:600;font-size:14px;animation:abIn .6s cubic-bezier(.2,.9,.25,1.15) both}
+.ab-done svg{width:24px;height:24px;color:var(--mag);flex:none;animation:stamp .7s .1s cubic-bezier(.3,1.7,.5,1) both}
+@keyframes stamp{from{transform:scale(2.4) rotate(-28deg);opacity:0}}
+@media (max-width:420px){.ab-row{grid-template-columns:1fr 84px}.ab-h{font-size:21px}}
+@media (prefers-reduced-motion:reduce){.about,.about *,.ab-done,.ab-done *{animation:none!important}.ab-sky,.ab-gop{stroke-dashoffset:0}.ab-ring{display:none}}
+
+/* PIN gate (early access) */
 .gate{z-index:60;background:rgba(255,255,255,.5)}
 body.gated>*:not(nav):not(#gate):not(svg):not(#toast){visibility:hidden}
 .gsheet{width:min(420px,100%);text-align:center;padding:30px 26px 26px}
@@ -356,6 +404,10 @@ body.gated>*:not(nav):not(#gate):not(svg):not(#toast){visibility:hidden}
 .gsheet .err{margin:10px 0 0}
 .gsheet .cta{margin-top:12px}
 .gsheet.shake{animation:shake .38s}
+.gsheet[data-state=loading] .gpin,.gsheet[data-state=pin] .gload{display:none}
+.gload{display:flex;align-items:center;justify-content:center;gap:10px;padding:18px 0 6px;color:var(--muted);font-weight:600}
+.gspin{width:20px;height:20px;border-radius:50%;border:2.5px solid var(--mag-50);border-top-color:var(--mag);animation:gspin .8s linear infinite}
+@keyframes gspin{to{transform:rotate(360deg)}}
 @keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
 </style>
 </head>
@@ -390,6 +442,7 @@ body.gated>*:not(nav):not(#gate):not(svg):not(#toast){visibility:hidden}
   <symbol id="c-ballot" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16v8H4z"/><path d="M8 12V4h8v8"/><path d="M10 8l1.5 1.5L14 7"/><path d="M8 16h8"/></symbol>
   <symbol id="c-cloud" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 10.5 3.75 3.75 0 0 1 17.25 18z"/><path d="M9 21l1-2M13 21l1-2"/></symbol>
   <symbol id="c-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9.5L5.5 20v-4H4z"/><path d="M8 9.5h8M8 12.5h5"/></symbol>
+ <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.6"/></symbol>
  <symbol id="i-x" viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 3h3.1l-6.8 7.8L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></symbol>
   <symbol id="i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></symbol>
   <symbol id="i-card" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 10h6M7 14h10" stroke-linecap="round"/><circle cx="17" cy="9.5" r="1.5" fill="currentColor"/></symbol>
@@ -530,14 +583,17 @@ body.gated>*:not(nav):not(#gate):not(svg):not(#toast){visibility:hidden}
  </div>
 </div>
 <div class="scrim gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gTitle">
- <form class="sheet glass gsheet" id="gForm" autocomplete="off" novalidate>
+ <form class="sheet glass gsheet" id="gForm" data-state="loading" autocomplete="off" novalidate>
   <img class="glogo" id="gLogo" alt="Vaagai">
-  <span class="hand gk">invite-only preview</span>
+  <div class="gload" role="status"><span class="gspin" aria-hidden="true"></span>Opening the poll…</div>
+  <div class="gpin">
+  <span class="hand gk">early access</span>
   <h2 id="gTitle">Enter the PIN</h2>
-  <p>Voting is open to a small group while we test it. Enter the 4-digit PIN you were given.</p>
+  <p>Voting is open early to a few people before everyone else. Enter the 4-digit PIN you were given.</p>
   <span class="in"><input id="gPin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" aria-label="4-digit PIN" aria-describedby="gErr"></span>
   <p class="err" id="gErr" role="alert"></p>
   <button class="cta" type="submit" id="gGo">Open the poll</button>
+  </div>
  </form>
 </div>
 <div id="toast" role="status" aria-live="polite"></div>
@@ -729,6 +785,7 @@ function nextActs(q, anyI) {
   const o = optOf(q, S.mine[q.id]);
   const text = o ? 'I voted for ' + o.name + ' as ' + q.t + ' at the ' + TAG + ' by Vaagai News. Cast your vote:' : 'Check out the ' + q.t + ' results at the ' + TAG + ':';
   let h = '';
+  if (QS.every(votedIn) || (S.cur === QS.length - 1 && votedIn(q))) h += aboutCard();
   if (QS.every(votedIn)) h += '<div class="alldone"><span class="hand">You voted in every category!</span>Thank you for being part of the Vaagai Awards 2026.<br><button class="ballotbtn" type="button" data-ballot><svg><use href="#i-card"/></svg>Get my ballot card</button></div>';
   else if (!isClosed() && anyI >= 0) h += '<button type="button" class="cta" data-go="' + anyI + '">Next: ' + esc(QS[anyI].t) + '<svg><use href="#i-right"/></svg></button>';
   h += '<a class="btn-x" href="' + esc(xHref(text, catUrl(q))) + '" target="_blank" rel="noopener"><svg><use href="#i-x"/></svg>Post on X</a>';
@@ -1116,6 +1173,80 @@ async function startLive() {
     renderRail();
   }, () => { settle(); S.stale = true; renderStatus(); });
 }
+/* ---------- "Where are you voting from?" (optional city and age) ---------- */
+const ABK = 'vaagai26:about';
+const CITIES = ['Chennai','Coimbatore','Madurai','Tiruchirappalli','Salem','Tirunelveli','Erode','Tiruppur','Vellore','Thoothukudi','Thanjavur','Dindigul','Kanchipuram','Karur','Nagercoil','Hosur','Kumbakonam','Cuddalore','Sivakasi','Pollachi','Namakkal','Krishnagiri','Villupuram','Ramanathapuram','Theni','Virudhunagar','Pudukkottai','Nagapattinam','Tiruvannamalai','Ooty','Puducherry','Bengaluru','Hyderabad','Mumbai','Delhi','Kochi','Dubai','Abu Dhabi','Kuwait','Doha','Riyadh','Muscat','Singapore','Kuala Lumpur','Colombo','London','Toronto','New York','Sydney'];
+function aboutCard() {
+  const st = LS.get(ABK);
+  if (st && st.done) return st.city || st.age ? '<div class="ab-done"><svg aria-hidden="true"><use href="#i-pin"/></svg>' +
+    (st.city ? 'Pinned! Voting from ' + esc(st.city) + '.' : 'Thanks for telling us!') + '</div>' : '';
+  return '<div class="about" id="about">' +
+    '<div class="ab-art" aria-hidden="true"><svg viewBox="0 0 320 118">' +
+      '<path class="ab-sky" d="M0 100H18V80H30V70H40V84H52V62H60V54H68V62H76V100M132 100V74H144V64H156V78H168V58H180V48H192V58H202V82H214V70H224V60H236V70H244V88H256V56Q264 42 272 56V88H284V74H296V64H306V100H320"/>' +
+      '<path class="ab-gop" d="M78 100V84H82L84 72H88L90 60H94L96 48H100L102 36H110L112 48H116L118 60H122L124 72H128L130 84H132V100Z"/>' +
+      '<path class="ab-route" d="M6 112C70 112 92 92 158 96S262 114 314 104"/>' +
+      '<ellipse class="ab-shadow" cx="160" cy="95" rx="11" ry="3"/>' +
+      '<circle class="ab-ring" cx="160" cy="94" r="5"/><circle class="ab-ring r2" cx="160" cy="94" r="5"/>' +
+      '<g class="ab-pin"><path d="M160 34c-11.6 0-20 8.6-20 19.6C140 68 160 92 160 92s20-24 20-38.4C180 42.6 171.6 34 160 34z"/><circle cx="160" cy="53" r="7"/></g>' +
+      '<g class="ab-label"><rect x="186" y="26" rx="9" width="110" height="20" fill="var(--ink)"/><text class="ab-tag" id="abTag" x="196" y="40">Madurai</text></g>' +
+      '<path class="ab-spark s1" d="M40 22l2.5 6.5 6.5 2.5-6.5 2.5L40 40l-2.5-6.5L31 31l6.5-2.5z"/>' +
+      '<path class="ab-spark s2" d="M284 12l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/>' +
+      '<path class="ab-spark s3" d="M118 14l1.6 4 4 1.6-4 1.6-1.6 4-1.6-4-4-1.6 4-1.6z"/>' +
+    '</svg></div>' +
+    '<span class="hand ab-k">one last thing!</span>' +
+    '<h3 class="ab-h">Where are you voting from?</h3>' +
+    '<p class="ab-p">Both are optional. They help us show how each city voted. We never ask for your name.</p>' +
+    '<div class="ab-row"><label class="ab-f">Your city<input id="abCity" list="abCities" maxlength="40" autocomplete="address-level2" placeholder="e.g. Madurai" enterkeyhint="next"></label>' +
+    '<label class="ab-f">Age<input id="abAge" inputmode="numeric" maxlength="3" placeholder="e.g. 27" enterkeyhint="done"></label></div>' +
+    '<datalist id="abCities">' + CITIES.map(c => '<option value="' + c + '">').join('') + '</datalist>' +
+    '<p class="err" id="abErr" role="alert"></p>' +
+    '<div class="ab-acts"><button type="button" class="cta" data-about="send"><svg aria-hidden="true"><use href="#i-pin"/></svg>Pin my city</button>' +
+    '<button type="button" class="ghost" data-about="skip">Skip</button></div></div>';
+}
+function finishAbout(st) {
+  LS.set(ABK, st);
+  const q = Qc(); if (showRes(q)) renderResults(true);
+}
+async function sendAbout(btn) {
+  const city = ($('#abCity').value || '').replace(/\s+/g, ' ').trim().slice(0, 40), age = ($('#abAge').value || '').trim();
+  const err = m => { $('#abErr').textContent = m; };
+  if (!city && !age) return err('Type your city or age, or tap Skip.');
+  if (city && !/^[\p{L}\p{M} .,'()-]+$/u.test(city)) return err('Use letters only for the city name.');
+  if (age && !(/^\d{1,3}$/.test(age) && +age >= 10 && +age <= 100)) return err('Enter an age between 10 and 100.');
+  err(''); btn.disabled = true; btn.lastChild.textContent = 'Saving…';
+  try {
+    if (S.mode === 'remote') {
+      const r = await api(null, {kind: 'about', pin: PIN, device: DEVICE, city, age});
+      if (!r || !r.ok) { if (r && r.error === 'pin') { lockOut(); return; } throw new Error(r && r.error); }
+    }
+    const box = btn.getBoundingClientRect();
+    finishAbout({done: true, city, age});
+    confetti(box.left + box.width / 2, box.top + box.height / 2);
+    toast(city ? 'Pinned! Thanks for voting from ' + city + '.' : 'Thanks for telling us!');
+  } catch (e) { btn.disabled = false; btn.lastChild.textContent = 'Pin my city'; err('Couldn’t save that. Please try again.'); }
+}
+$('#poll').addEventListener('click', e => {
+  const b = e.target.closest('[data-about]'); if (!b) return;
+  if (b.dataset.about === 'skip') finishAbout({done: true});
+  else sendAbout(b);
+});
+$('#poll').addEventListener('input', e => {
+  if (e.target.id === 'abAge') e.target.value = e.target.value.replace(/\D/g, '').slice(0, 3);
+  if (e.target.id === 'abCity') {
+    const card = $('#about'), v = e.target.value.trim(), tag = $('#abTag');
+    if (!card || !tag) return;
+    tag.textContent = v.length > 16 ? v.slice(0, 15) + '…' : v;
+    try { tag.previousSibling.setAttribute('width', Math.max(40, Math.ceil(tag.getComputedTextLength()) + 20)); } catch (x) {}
+    card.classList.toggle('named', !!v);
+    if (CITIES.includes(v) || (v && !e.inputType)) { card.classList.remove('hop'); void card.offsetWidth; card.classList.add('hop'); }
+  }
+});
+$('#poll').addEventListener('keydown', e => {
+  if (e.key !== 'Enter') return;
+  if (e.target.id === 'abCity') { e.preventDefault(); $('#abAge').focus(); }
+  if (e.target.id === 'abAge') { e.preventDefault(); const b = document.querySelector('[data-about=send]'); if (b) sendAbout(b); }
+});
+
 /* ---------- live site: PIN gate + Vaagai voting server ---------- */
 const API = "https://script.google.com/macros/s/AKfycbzAcbG6qSL6_8syvM59Yr3nZIu7dFE_bc5kRlDNRnF5SKCnMIeXoUB_T9LBvITDZzDv/exec";
 const PINK = 'vaagai26:pin', DEVK = 'vaagai26:deviceId';
@@ -1201,7 +1332,7 @@ async function startRemote() {
 }
 document.addEventListener('visibilitychange', () => { if (!document.hidden && S.mode === 'remote') refresh(true); });
 function showGate(msg) {
-  document.body.classList.add('gated'); $('#gate').classList.add('on');
+  document.body.classList.add('gated'); $('#gate').classList.add('on'); $('#gForm').dataset.state = 'pin';
   $('#gErr').textContent = msg || ''; $('#gPin').value = '';
   setTimeout(() => $('#gPin').focus(), 50);
 }
@@ -1216,8 +1347,7 @@ async function tryPin(p, saved) {
     const r = await api({a: 'check', pin: p, t: Date.now()});
     if (r && r.ok) {
       PIN = p; LS.set(PINK, p);
-      document.body.classList.remove('gated'); $('#gate').classList.remove('on');
-      await startRemote(); return;
+      openPoll(); return;
     }
     if (saved) { try { localStorage.removeItem(PINK); } catch (e) {} showGate(); }
     else { $('#gErr').textContent = 'That PIN isn’t right. Please try again.'; $('#gPin').value = ''; $('#gPin').focus();
@@ -1233,13 +1363,23 @@ $('#gForm').addEventListener('submit', e => {
   tryPin(p, false);
 });
 $('#gPin').addEventListener('input', e => { e.target.value = e.target.value.replace(/\D/g, '').slice(0, 4); if (e.target.value.length === 4) $('#gForm').requestSubmit(); });
+function openPoll() {
+  document.body.classList.remove('gated'); $('#gate').classList.remove('on');
+  startRemote();
+}
+/* Opens straight away when the PIN is switched off on the server, or when this device already has the right PIN. */
 async function startRemoteGate() {
   S.mode = 'connecting'; renderStatus();
   $('#gLogo').src = LOGO;
+  document.body.classList.add('gated'); $('#gate').classList.add('on'); $('#gForm').dataset.state = 'loading';
   DEVICE = await deviceId();
-  const saved = LS.get(PINK);
-  showGate();
-  if (typeof saved === 'string' && /^\d{4}$/.test(saved)) tryPin(saved, true);
+  const saved = LS.get(PINK), p = typeof saved === 'string' && /^\d{4}$/.test(saved) ? saved : '';
+  try {
+    const r = await api({a: 'check', pin: p, t: Date.now()});
+    if (r && r.ok) { PIN = p; openPoll(); return; }
+    if (p) { try { localStorage.removeItem(PINK); } catch (e) {} }
+    showGate();
+  } catch (e) { showGate('Couldn’t reach the voting server. Check your internet and try again.'); }
 }
 
 S.cur = Math.max(0, QS.findIndex(q => '#' + q.slug === location.hash));
