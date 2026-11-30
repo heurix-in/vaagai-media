@@ -1,0 +1,124 @@
+"""End-to-end test: 13 separate browser 'devices' use the built /awards/ page against the mock server.
+Run from the repo root after starting: python3 -m http.server 8791 (in /tmp/site) and node mock-server.js 8792."""
+import asyncio, json, urllib.request
+from playwright.async_api import async_playwright
+
+PAGE = 'http://localhost:8791/awards/'
+API = 'http://127.0.0.1:8792'
+ok = 0
+def check(cond, msg):
+    global ok
+    if not cond: raise AssertionError(msg)
+    ok += 1; print('ok ', msg)
+def rows(): return json.loads(urllib.request.urlopen(API + '/__rows').read())
+
+async def open_dev(b, errs):
+    ctx = await b.new_context(viewport={'width': 420, 'height': 900})
+    pg = await ctx.new_page()
+    pg.on('pageerror', lambda e: errs.append(str(e)))
+    await pg.goto(PAGE)
+    return ctx, pg
+
+async def unlock(pg, pin='0000'):
+    await pg.wait_for_selector('#gate.on')
+    await pg.fill('#gPin', pin)
+    if pin == '0000':
+        await pg.wait_for_selector('#gate:not(.on)', state='attached', timeout=15000)
+        await pg.wait_for_function("document.querySelector('#status').textContent === 'Live voting'", timeout=15000)
+
+async def vote(pg, opt):
+    await pg.click(f'button.opt[data-id="{opt}"]')
+    await pg.click('#voteBtn')
+    await pg.wait_for_selector('.lockmsg', timeout=20000)
+
+async def total(pg): return int((await pg.text_content('#totN')).replace(',', ''))
+
+async def main():
+    errs = []
+    async with async_playwright() as p:
+        b = await p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])
+        c1, d1 = await open_dev(b, errs)
+        await d1.wait_for_selector('#gate.on')
+        hidden = await d1.evaluate("getComputedStyle(document.querySelector('.hero')).visibility")
+        check(hidden == 'hidden', 'poll is hidden behind the PIN screen')
+        await d1.fill('#gPin', '1234')
+        await d1.wait_for_function("document.querySelector('#gErr').textContent.includes('isn')", timeout=15000)
+        check(await d1.is_visible('#gate.on'), 'wrong PIN is refused')
+        await d1.fill('#gPin', '0000')
+        await d1.wait_for_selector('#gate:not(.on)', state='attached', timeout=15000)
+        check(True, 'PIN 0000 opens the poll')
+        await vote(d1, 'aravind-gunasekar')
+        await d1.wait_for_function("document.querySelector('#totN').textContent === '1'", timeout=5000)
+        check(True, 'first vote: total shows 1')
+
+        # 9 more devices vote at the same time
+        devs = [await open_dev(b, errs) for _ in range(9)]
+        await asyncio.gather(*[unlock(pg) for _, pg in devs])
+        opts = ['aravind-gunasekar', 'shabbir-ahmed', 'kannan-jeevanantham', 'savukku-shankar']
+        await asyncio.gather(*[vote(pg, opts[i % 4]) for i, (_, pg) in enumerate(devs)])
+        r = [x for x in rows() if x[2] == 'journalist']
+        check(len(r) == 10 and len({x[1] for x in r}) == 10, '10 devices voting at once -> exactly 10 stored votes, all different devices')
+        await d1.wait_for_function("document.querySelector('#totN').textContent === '10'", timeout=9000)
+        check(True, 'device 1 sees the total update to 10 without reloading')
+
+        c11, d11 = await open_dev(b, errs); await unlock(d11); await vote(d11, 'savukku-shankar')
+        await d1.wait_for_function("document.querySelector('#totN').textContent === '11'", timeout=9000)
+        check(True, '11th vote shows up on device 1 within a few seconds')
+
+        # refresh: still locked, no vote button, PIN remembered
+        _, d3 = devs[2]
+        await d3.reload(); await d3.wait_for_selector('#gate:not(.on)', state='attached', timeout=15000)
+        await d3.wait_for_selector('.lockmsg', timeout=15000)
+        check(await d3.query_selector('#voteBtn') is None, 'after refresh the voted category shows results only (no vote button)')
+
+        # a forced second vote straight to the server is refused
+        res = await d3.evaluate("""async () => { const d = JSON.parse(localStorage.getItem('vaagai26:deviceId'));
+            const r = await fetch('%s/exec', {method: 'POST', body: JSON.stringify({pin: '0000', device: d, cat: 'journalist', opt: 'shabbir-ahmed'})}); return r.json(); }""" % API)
+        check(res['ok'] is False and res['error'] == 'already_voted', 'a forced second vote from the same device is refused by the server')
+        check(len([x for x in rows() if x[2] == 'journalist']) == 11, 'count stays at 11')
+
+        # cleared site storage: device is still recognised (cookie)
+        _, d4 = devs[3]
+        await d4.evaluate('localStorage.clear()'); await d4.reload(); await unlock(d4)
+        await d4.wait_for_selector('.lockmsg', timeout=15000)
+        check(True, 'after clearing local storage the device is still recognised as having voted')
+
+        # cleared storage and cookies: device is still recognised (IndexedDB)
+        c5, d5 = devs[4]
+        await d5.evaluate('localStorage.clear()'); await c5.clear_cookies(); await d5.reload(); await unlock(d5)
+        await d5.wait_for_selector('.lockmsg', timeout=15000)
+        check(True, 'after clearing storage and cookies the device is still recognised')
+
+        # double-tap on the vote button counts once
+        c12, d12 = await open_dev(b, errs); await unlock(d12)
+        await d12.click('button.opt[data-id="kannan-jeevanantham"]')
+        await d12.evaluate("const b = document.querySelector('#voteBtn'); b.click(); b.click(); b.click();")
+        await d12.wait_for_selector('.lockmsg', timeout=20000)
+        await asyncio.sleep(1.5)
+        dev12 = await d12.evaluate("JSON.parse(localStorage.getItem('vaagai26:deviceId'))")
+        mine = [x for x in rows() if x[2] == 'journalist' and x[1] == dev12]
+        check(len(mine) == 1, 'double-tapping Vote stores one vote')
+
+        # voting in a second category counts separately
+        await d12.click('.tile[data-i="4"]')
+        await vote(d12, 'dc')
+        check(len([x for x in rows() if x[2] == 'movie']) == 1, 'a vote in another category is counted on its own')
+
+        # totals match the stored rows exactly
+        res = json.loads(urllib.request.urlopen(API + '/exec?pin=0000').read())
+        s = sum(sum(m.values()) for m in res['counts'].values())
+        check(s == len(rows()) == res['total'] == 13, f'server totals ({s}) equal the stored rows ({len(rows())})')
+        await d1.wait_for_function("document.querySelector('#totN').textContent === '12'", timeout=9000)
+        check(True, 'device 1 shows 12 journalist votes')
+
+        # PIN change locks everyone out
+        urllib.request.urlopen(API + '/__setpin?pin=5555')
+        await d1.wait_for_selector('#gate.on', timeout=9000)
+        check('changed' in await d1.text_content('#gErr'), 'when the PIN changes, open pages go back to the PIN screen')
+
+        check(not errs, 'no page errors ' + str(errs[:3]))
+        await d12.screenshot(path='/tmp/e2e-d12.png')
+        await b.close()
+    print(f'\n{ok} end-to-end checks passed')
+
+asyncio.run(main())

@@ -1,0 +1,276 @@
+{
+  "_note": "Final poll categories from awards.docx, regrouped by section. 'image' = suggested 1:1 file name for each option (the TVK rating options are text-only).",
+  "sections": [
+    {
+      "section": "Media & Creators",
+      "questions": [
+        {
+          "id": "journalist",
+          "title": "Your Go-to Journalist",
+          "type": "choice",
+          "options": [
+            {
+              "name": "Aravind Gunasekar",
+              "image": "journalist--aravind-gunasekar.jpg"
+            },
+            {
+              "name": "Shabbir Ahmed",
+              "image": "journalist--shabbir-ahmed.jpg"
+            },
+            {
+              "name": "Kannan Jeevanantham",
+              "image": "journalist--kannan-jeevanantham.jpg"
+            },
+            {
+              "name": "Savukku Shankar",
+              "image": "journalist--savukku-shankar.jpg"
+            }
+          ]
+        },
+        {
+          "id": "content-creator",
+          "title": "Favourite Content Creators of 2026",
+          "type": "choice",
+          "options": [
+            {
+              "name": "Parithabangal",
+              "image": "content-creator--parithabangal.jpg"
+            },
+            {
+              "name": "Kaathadi Club",
+              "image": "content-creator--kaathadi-club.jpg"
+            },
+            {
+              "name": "Vishnu Popzz",
+              "image": "content-creator--vishnu-popzz.jpg"
+            },
+            {
+              "name": "VJ Siddhu Vlogz",
+              "image": "content-creator--vj-siddhu-vlogz.jpg"
+            }
+          ]
+        },
+        {
+          "id": "stressbuster",
+          "title": "Stressbuster X Page",
+          "type": "choice",
+          "options": [
+            {
+              "name": "Kutty – AK Annna",
+              "image": "stressbuster--kutty-ak-annna.jpg"
+            },
+            {
+              "name": "Maara",
+              "image": "stressbuster--maara.jpg"
+            },
+            {
+              "name": "Raagol",
+              "image": "stressbuster--raagol.jpg"
+            }
+          ]
+        },
+        {
+          "id": "weather-blogger",
+          "title": "Favourite Independent Weather Blogger",
+          "type": "choice",
+          "options": [
+            {
+              "name": "Tamilnadu Weatherman",
+              "image": "weather-blogger--tamilnadu-weatherman.jpg"
+            },
+            {
+              "name": "Chennai Rains (COMK)",
+              "image": "weather-blogger--chennai-rains-comk.jpg"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "section": "Cinema",
+      "questions": [
+        {
+          "id": "movie",
+          "title": "Favourite Movie of 2026",
+          "type": "choice",
+          "options": [
+            {
+              "name": "Baththa",
+              "image": "movie--baththa.jpg"
+            },
+            {
+              "name": "Mandaadi",
+              "image": "movie--mandaadi.jpg"
+            },
+            {
+              "name": "DC",
+              "image": "movie--dc.jpg"
+            },
+            {
+              "name": "Scene",
+              "image": "movie--scene.jpg"
+            },
+            {
+              "name": "Blast",
+              "image": "movie--blast.jpg"
+            }
+          ]
+        },
+        {
+          "id": "director",
+          "title": "Favourite Director of 2026",
+          "type": "choice",
+          "options": [
+            {
+              "name": "Karthik Subburaj – Dorothy",
+              "image": "director--karthik-subburaj-dorothy.jpg"
+            },
+            {
+              "name": "Balaji Tharaneetharan – Baththa",
+              "image": "director--balaji-tharaneetharan-baththa.jpg"
+            },
+            {
+              "name": "Arun Matheswaran – DC",
+              "image": "director--arun-matheswaran-dc.jpg"
+            },
+            {
+              "name": "Mathimaran – Mandaadi",
+              "image": "director--mathimaran-mandaadi.jpg"
+            },
+            {
+              "name": "Jithu Madhavan – Scene",
+              "image": "director--jithu-madhavan-scene.jpg"
+            }
+          ]
+        },
+        {
+          "id": "actor",
+          "title": "Favourite Actor of 2026",
+          "type": "choice",
+          "options": [
+            {
+              "name": "Rishikanth",
+              "image": "actor--rishikanth.jpg"
+            },
+            {
+              "name": "Sanath",
+              "image": "actor--sanath.jpg"
+            },
+            {
+              "name": "Suriya",
+              "image": "actor--suriya.jpg"
+            },
+            {
+              "name": "Soori",
+              "image": "actor--soori.jpg"
+            },
+            {
+              "name": "Vijay Sethupathi",
+              "image": "actor--vijay-sethupathi.jpg"
+            }
+          ]
+        },
+        {
+          "id": "actress",
+          "title": "Favourite Actress of 2026",
+          "type": "choice",
+          "options": [
+            {
+              "name": "Nazriya – Scene",
+              "image": "actress--nazriya-scene.jpg"
+            },
+            {
+              "name": "Preity Mukundhan – DC",
+              "image": "actress--preity-mukundhan-dc.jpg"
+            },
+            {
+              "name": "Mamitha Baiju – Vishwanath & Sons",
+              "image": "actress--mamitha-baiju-vishwanath-and-sons.jpg"
+            },
+            {
+              "name": "Anishma Anilkumar – Modha Rathiri",
+              "image": "actress--anishma-anilkumar-modha-rathiri.jpg"
+            },
+            {
+              "name": "Radhika Sarathkumar – Thaai Kizhavi",
+              "image": "actress--radhika-sarathkumar-thaai-kizhavi.jpg"
+            }
+          ]
+        },
+        {
+          "id": "song",
+          "title": "Favourite Song of 2026",
+          "type": "choice",
+          "options": [
+            {
+              "name": "Chellame Magale",
+              "image": "song--chellame-magale.jpg"
+            },
+            {
+              "name": "Raga of Revenge",
+              "image": "song--raga-of-revenge.jpg"
+            },
+            {
+              "name": "Muthumani",
+              "image": "song--muthumani.jpg"
+            },
+            {
+              "name": "Pattampoochi",
+              "image": "song--pattampoochi.jpg"
+            }
+          ]
+        },
+        {
+          "id": "movie-reviewer",
+          "title": "Favourite Movie Reviewer / Influencer",
+          "type": "choice",
+          "options": [
+            {
+              "name": "Trendswood",
+              "image": "movie-reviewer--trendswood.jpg"
+            },
+            {
+              "name": "Prashanth Rangasamy",
+              "image": "movie-reviewer--prashanth-rangasamy.jpg"
+            },
+            {
+              "name": "Chrissuccess",
+              "image": "movie-reviewer--chrissuccess.jpg"
+            },
+            {
+              "name": "Blue Sattai Maaran",
+              "image": "movie-reviewer--blue-sattai-maaran.jpg"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "section": "Politics",
+      "questions": [
+        {
+          "id": "tvk-debut",
+          "title": "How would you rate the TVK government's debut performance?",
+          "type": "rating",
+          "options": [
+            {
+              "name": "Outstanding"
+            },
+            {
+              "name": "Very Good"
+            },
+            {
+              "name": "Good"
+            },
+            {
+              "name": "Average"
+            },
+            {
+              "name": "Disappointing"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

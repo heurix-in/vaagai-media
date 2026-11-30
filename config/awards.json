@@ -1,0 +1,5 @@
+{
+  "_comment": "Settings for the live /awards/ page. apiUrl is the Google Apps Script web app address (ends in /exec). testing=true keeps the page out of search engines. Rebuild with: node scripts/make-awards-page.js",
+  "apiUrl": "",
+  "testing": true
+}

@@ -9,7 +9,8 @@
     "start": "node server.js",
     "fetch": "node scripts/fetch-once.js",
     "recategorize": "node scripts/recategorize.js",
-    "test": "node scripts/test-classifier.js"
+    "test": "node scripts/test-classifier.js && node backend/awards/test/backend.test.js",
+    "awards:page": "node scripts/make-awards-page.js"
   },
   "engines": { "node": ">=18" },
   "license": "UNLICENSED"
