@@ -1048,7 +1048,7 @@ $('#saveAdmin').addEventListener('click', async () => {
 const SHARE_URL = window.claude ? 'https://claude.ai/artifact/NaVAcu7GmsEy7gbDKBbbaL' : location.href.split('#')[0];
 if (!window.claude) $('#backNews').hidden = false;
 const TAG = '#VaagaiAwards2026';
-const DEFAULT_CLOSE = Date.parse('2026-12-31T23:59:00+05:30');
+const DEFAULT_CLOSE = Date.parse('2026-12-24T23:59:00+05:30');
 S.closesAt = DEFAULT_CLOSE;
 let downloads = null, lastBallot = null;
 const catUrl = q => SHARE_URL + '#' + q.slug;

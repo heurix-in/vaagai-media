@@ -19,7 +19,7 @@
  * the counts are always computed from the stored rows.
  *
  * Settings (Cloudflare dashboard → Worker → Settings → Variables): PIN (default 0000, "off" opens the
- * poll), CLOSES_AT (default 2026-12-31T23:59:00+05:30). Secret: ADMIN_KEY.
+ * poll), CLOSES_AT (default 2026-12-24T23:59:00+05:30). Secret: ADMIN_KEY.
  */
 
 import { DurableObject } from 'cloudflare:workers';
@@ -36,7 +36,7 @@ export const OPTIONS = {
   'movie-reviewer': ['trendswood', 'prashanth-rangasamy', 'chrissuccess', 'blue-sattai-maaran'],
   'tvk-debut': ['outstanding', 'very-good', 'good', 'average', 'disappointing'],
 };
-const DEFAULT_CLOSES = '2026-12-31T23:59:00+05:30';
+const DEFAULT_CLOSES = '2026-12-24T23:59:00+05:30';
 const POLL_NAME = 'vaagai-awards-2026';
 const ORIGINS = ['https://vaagaimedia.in', 'https://www.vaagaimedia.in'];
 const LOCAL = /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
