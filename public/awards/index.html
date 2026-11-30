@@ -393,6 +393,11 @@ mark{background:linear-gradient(transparent 52%,color-mix(in srgb,var(--ac) 30%,
 .ab-f{display:grid;gap:5px;font-size:12px;font-weight:600;color:var(--muted);letter-spacing:.02em}
 .ab-f input{width:100%;border:1.5px solid var(--line);border-radius:14px;background:#fff;padding:11px 12px;font-size:16px;outline:none;transition:border-color .2s,box-shadow .2s,transform .2s}
 .ab-f input:focus{border-color:var(--mag);box-shadow:0 0 0 4px var(--mag-50);transform:translateY(-1px)}
+.ab-sel{position:relative;display:block}
+.ab-sel select{width:100%;appearance:none;-webkit-appearance:none;border:1.5px solid var(--line);border-radius:14px;background:#fff;padding:11px 36px 11px 12px;font-size:16px;color:var(--ink);outline:none;cursor:pointer;transition:border-color .2s,box-shadow .2s}
+.ab-sel select:focus{border-color:var(--mag);box-shadow:0 0 0 4px var(--mag-50)}
+.ab-sel::after{content:"";position:absolute;right:14px;top:50%;width:8px;height:8px;margin-top:-6px;border-right:2px solid var(--mag);border-bottom:2px solid var(--mag);transform:rotate(45deg);pointer-events:none}
+.ab-other{margin-top:10px;animation:abUp .35s ease both}
 .about .err{margin:6px 0 0}
 .ab-acts{display:flex;gap:10px;align-items:center;margin-top:6px}
 .ab-acts .cta{margin:0;flex:1;min-height:50px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
@@ -1227,11 +1232,11 @@ function clearPending() {
 
 /* ---------- "Where are you voting from?" (optional city and age) ---------- */
 const ABK = 'vaagai26:about';
-const CITIES = ['Chennai','Coimbatore','Madurai','Tiruchirappalli','Salem','Tirunelveli','Erode','Tiruppur','Vellore','Thoothukudi','Thanjavur','Dindigul','Kanchipuram','Karur','Nagercoil','Hosur','Kumbakonam','Cuddalore','Sivakasi','Pollachi','Namakkal','Krishnagiri','Villupuram','Ramanathapuram','Theni','Virudhunagar','Pudukkottai','Nagapattinam','Tiruvannamalai','Ooty','Puducherry','Bengaluru','Hyderabad','Mumbai','Delhi','Kochi','Dubai','Abu Dhabi','Kuwait','Doha','Riyadh','Muscat','Singapore','Kuala Lumpur','Colombo','London','Toronto','New York','Sydney'];
+const DISTRICTS = ["Ariyalur", "Chengalpattu", "Chennai", "Coimbatore", "Cuddalore", "Dharmapuri", "Dindigul", "Erode", "Kallakurichi", "Kanchipuram", "Kanyakumari", "Karur", "Krishnagiri", "Madurai", "Mayiladuthurai", "Nagapattinam", "Namakkal", "Nilgiris", "Perambalur", "Pudukkottai", "Ramanathapuram", "Ranipet", "Salem", "Sivaganga", "Tenkasi", "Thanjavur", "Theni", "Thoothukudi", "Tiruchirappalli", "Tirunelveli", "Tirupathur", "Tiruppur", "Tiruvallur", "Tiruvannamalai", "Tiruvarur", "Vellore", "Viluppuram", "Virudhunagar"]; /* all 38 districts of Tamil Nadu */
 function aboutCard() {
   const st = LS.get(ABK);
   if (st && st.done) return st.city || st.age ? '<div class="ab-done"><svg aria-hidden="true"><use href="#i-pin"/></svg>' +
-    (st.city ? 'Pinned! Voting from ' + esc(st.city) + '.' : 'Thanks for telling us!') + '</div>' : '';
+    (st.city ? 'Saved! Voting from ' + esc(st.city) + '.' : 'Thanks for telling us!') + '</div>' : '';
   return '<div class="about" id="about">' +
     '<div class="ab-art" aria-hidden="true"><svg viewBox="0 0 320 118">' +
       '<path class="ab-sky" d="M0 100H18V80H30V70H40V84H52V62H60V54H68V62H76V100M132 100V74H144V64H156V78H168V58H180V48H192V58H202V82H214V70H224V60H236V70H244V88H256V56Q264 42 272 56V88H284V74H296V64H306V100H320"/>' +
@@ -1248,11 +1253,12 @@ function aboutCard() {
     '<span class="hand ab-k">one last thing!</span>' +
     '<h3 class="ab-h">Where are you voting from?</h3>' +
     '<p class="ab-p">Both are optional. They help us show how each city voted. We never ask for your name.</p>' +
-    '<div class="ab-row"><label class="ab-f">Your city<input id="abCity" list="abCities" maxlength="40" autocomplete="address-level2" placeholder="e.g. Madurai" enterkeyhint="next"></label>' +
+    '<div class="ab-row"><label class="ab-f">Your district<span class="ab-sel"><select id="abDist"><option value="">Choose your district</option>' +
+      DISTRICTS.map(c => '<option>' + c + '</option>').join('') + '<option value="__other">Outside Tamil Nadu</option></select></span></label>' +
     '<label class="ab-f">Age<input id="abAge" inputmode="numeric" maxlength="3" placeholder="e.g. 27" enterkeyhint="done"></label></div>' +
-    '<datalist id="abCities">' + CITIES.map(c => '<option value="' + c + '">').join('') + '</datalist>' +
+    '<label class="ab-f ab-other" hidden>Your city or country<input id="abCity" maxlength="40" autocomplete="address-level2" placeholder="e.g. Bengaluru, Dubai, Kuwait" enterkeyhint="next"></label>' +
     '<p class="err" id="abErr" role="alert"></p>' +
-    '<div class="ab-acts"><button type="button" class="cta" data-about="send"><svg aria-hidden="true"><use href="#i-pin"/></svg>Pin my city</button>' +
+    '<div class="ab-acts"><button type="button" class="cta" data-about="send"><svg aria-hidden="true"><use href="#i-pin"/></svg>Save my city</button>' +
     '<button type="button" class="ghost" data-about="skip">Skip</button></div></div>';
 }
 function finishAbout(st) {
@@ -1260,9 +1266,11 @@ function finishAbout(st) {
   const q = Qc(); if (showRes(q)) renderResults(true);
 }
 async function sendAbout(btn) {
-  const city = ($('#abCity').value || '').replace(/\s+/g, ' ').trim().slice(0, 40), age = ($('#abAge').value || '').trim();
+  const dist = $('#abDist').value, other = dist === '__other';
+  const city = (other ? ($('#abCity').value || '') : dist).replace(/\s+/g, ' ').trim().slice(0, 40), age = ($('#abAge').value || '').trim();
+  if (other && !city) return err('Type your city or country, or tap Skip.');
   const err = m => { $('#abErr').textContent = m; };
-  if (!city && !age) return err('Type your city or age, or tap Skip.');
+  if (!city && !age) return err('Choose your district or enter your age, or tap Skip.');
   if (city && !/^[\p{L}\p{M} .,'()-]+$/u.test(city)) return err('Use letters only for the city name.');
   if (age && !(/^\d{1,3}$/.test(age) && +age >= 10 && +age <= 100)) return err('Enter an age between 10 and 100.');
   err(''); btn.disabled = true; btn.lastChild.textContent = 'Saving…';
@@ -1274,8 +1282,8 @@ async function sendAbout(btn) {
     const box = btn.getBoundingClientRect();
     finishAbout({done: true, city, age});
     confetti(box.left + box.width / 2, box.top + box.height / 2);
-    toast(city ? 'Pinned! Thanks for voting from ' + city + '.' : 'Thanks for telling us!');
-  } catch (e) { btn.disabled = false; btn.lastChild.textContent = 'Pin my city'; err('Couldn’t save that. Please try again.'); }
+    toast(city ? 'Saved! Thanks for voting from ' + city + '.' : 'Thanks for telling us!');
+  } catch (e) { btn.disabled = false; btn.lastChild.textContent = 'Save my city'; err('Couldn’t save that. Please try again.'); }
 }
 $('#poll').addEventListener('click', e => {
   const b = e.target.closest('[data-about]'); if (!b) return;
@@ -1284,18 +1292,29 @@ $('#poll').addEventListener('click', e => {
 });
 $('#poll').addEventListener('input', e => {
   if (e.target.id === 'abAge') e.target.value = e.target.value.replace(/\D/g, '').slice(0, 3);
-  if (e.target.id === 'abCity') {
-    const card = $('#about'), v = e.target.value.trim(), tag = $('#abTag');
+  if (e.target.id === 'abCity') pinTag(e.target.value.trim(), !e.inputType);
+});
+function pinTag(v, hop) {
+  {
+    const card = $('#about'), tag = $('#abTag');
     if (!card || !tag) return;
     tag.textContent = v.length > 16 ? v.slice(0, 15) + '…' : v;
     try { tag.previousSibling.setAttribute('width', Math.max(40, Math.ceil(tag.getComputedTextLength()) + 20)); } catch (x) {}
     card.classList.toggle('named', !!v);
-    if (CITIES.includes(v) || (v && !e.inputType)) { card.classList.remove('hop'); void card.offsetWidth; card.classList.add('hop'); }
+    if (v && hop) { card.classList.remove('hop'); void card.offsetWidth; card.classList.add('hop'); }
   }
+}
+$('#poll').addEventListener('change', e => {
+  if (e.target.id !== 'abDist') return;
+  const v = e.target.value, box = document.querySelector('.ab-other');
+  if (box) box.hidden = v !== '__other';
+  if (v === '__other') { pinTag(($('#abCity').value || '').trim(), false); setTimeout(() => $('#abCity').focus(), 30); }
+  else { pinTag(v, true); if (v) $('#abAge').focus(); }
+  $('#abErr').textContent = '';
 });
 $('#poll').addEventListener('keydown', e => {
   if (e.key !== 'Enter') return;
-  if (e.target.id === 'abCity') { e.preventDefault(); $('#abAge').focus(); }
+  if (e.target.id === 'abCity') { e.preventDefault(); const b = document.querySelector('[data-about=send]'); if (b) sendAbout(b); }
   if (e.target.id === 'abAge') { e.preventDefault(); const b = document.querySelector('[data-about=send]'); if (b) sendAbout(b); }
 });
 
