@@ -9,7 +9,7 @@
     "start": "node server.js",
     "fetch": "node scripts/fetch-once.js",
     "recategorize": "node scripts/recategorize.js",
-    "test": "node scripts/test-classifier.js && node backend/awards/test/backend.test.js",
+    "test": "node scripts/test-classifier.js && node backend/awards/test/backend.test.js && node backend/awards-worker/test/worker.test.mjs",
     "awards:page": "node scripts/make-awards-page.js"
   },
   "engines": { "node": ">=18" },

@@ -1,0 +1,19 @@
+# Vaagai Awards 2026 voting server (Cloudflare Worker + SQLite Durable Object).
+# Published by .github/workflows/awards-worker.yml. PIN and CLOSES_AT are set in the Cloudflare
+# dashboard (Worker → Settings → Variables and Secrets); keep_vars stops a deploy from resetting them.
+name = "vaagai-awards"
+main = "src/index.js"
+compatibility_date = "2025-06-01"
+workers_dev = true
+keep_vars = true
+
+[[durable_objects.bindings]]
+name = "POLL"
+class_name = "Poll"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Poll"]
+
+[observability]
+enabled = true

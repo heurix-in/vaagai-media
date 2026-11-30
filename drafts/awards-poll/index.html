@@ -1382,17 +1382,62 @@ async function startRemote() {
   QS.forEach(q => { if (typeof lock[q.id] === 'string' && optOf(q, lock[q.id])) S.mine[q.id] = lock[q.id]; });
   renderCard(); renderRail();
   await refresh(true);
-  clearInterval(pollTimer);
-  pollTimer = setInterval(() => { if (!document.hidden) refresh(false); }, 4000);
+  schedulePoll();
+  connectLive();
 }
-document.addEventListener('visibilitychange', () => { if (!document.hidden && S.mode === 'remote') refresh(true); });
+/* Live push: the Cloudflare server sends new counts the moment anyone votes. If the live connection
+   is down (or the server is the old Google one), the page falls back to checking every 4 seconds. */
+const LIVE_OK = typeof WebSocket === 'function' && !/script\.google\.com/.test(API);
+let live = null, liveUp = false, liveTry = 0, liveRetryT = null, pingT = null;
+function schedulePoll() {
+  clearInterval(pollTimer);
+  pollTimer = setInterval(() => { if (!document.hidden) refresh(false); }, liveUp ? 30000 : 4000);
+}
+function connectLive() {
+  if (!LIVE_OK || S.mode !== 'remote' || (live && live.readyState <= 1)) return;
+  clearTimeout(liveRetryT);
+  let u;
+  try { u = new URL(API); } catch (e) { return; }
+  u.protocol = u.protocol === 'https:' ? 'wss:' : 'ws:';
+  u.pathname = '/ws'; u.search = '?pin=' + encodeURIComponent(PIN);
+  let ws;
+  try { ws = new WebSocket(u.href); } catch (e) { return; }
+  live = ws;
+  ws.onopen = () => {
+    liveUp = true; liveTry = 0; schedulePoll();
+    clearInterval(pingT); pingT = setInterval(() => { try { ws.send('ping'); } catch (e) {} }, 45000);
+    if (S.stale) { S.stale = false; renderStatus(); }
+  };
+  ws.onmessage = ev => {
+    if (ev.data === 'pong') return;
+    let m; try { m = JSON.parse(ev.data); } catch (e) { return; }
+    if (m && m.type === 'tally') applyTally(m);
+  };
+  ws.onclose = () => {
+    if (live !== ws) return;
+    live = null; clearInterval(pingT);
+    if (liveUp) { liveUp = false; schedulePoll(); refresh(false); }
+    if (S.mode !== 'remote') return;
+    liveRetryT = setTimeout(connectLive, Math.min(30000, 1000 * Math.pow(2, liveTry++)));
+  };
+  ws.onerror = () => { try { ws.close(); } catch (e) {} };
+}
+function stopLive() {
+  clearTimeout(liveRetryT); clearInterval(pingT);
+  if (live) { const w = live; live = null; liveUp = false; try { w.close(); } catch (e) {} }
+}
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden || S.mode !== 'remote') return;
+  refresh(true);
+  if (LIVE_OK && !live) { liveTry = 0; connectLive(); }
+});
 function showGate(msg) {
   document.body.classList.add('gated'); $('#gate').classList.add('on'); $('#gForm').dataset.state = 'pin';
   $('#gErr').textContent = msg || ''; $('#gPin').value = '';
   setTimeout(() => $('#gPin').focus(), 50);
 }
 function lockOut() {
-  clearInterval(pollTimer); try { localStorage.removeItem(PINK); } catch (e) {}
+  clearInterval(pollTimer); stopLive(); try { localStorage.removeItem(PINK); } catch (e) {}
   S.mode = 'connecting'; renderStatus();
   showGate('The PIN has changed. Enter the new PIN to continue.');
 }

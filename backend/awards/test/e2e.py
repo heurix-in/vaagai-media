@@ -4,7 +4,9 @@ import asyncio, json, urllib.request
 from playwright.async_api import async_playwright
 
 PAGE = 'http://localhost:8791/awards/'
+import os
 API = 'http://127.0.0.1:8792'
+LIVE = os.environ.get('E2E_LIVE') == '1'
 ok = 0
 def check(cond, msg):
     global ok
@@ -61,9 +63,15 @@ async def main():
         await d1.wait_for_function("document.querySelector('#totN').textContent === '10'", timeout=9000)
         check(True, 'device 1 sees the total update to 10 without reloading')
 
-        c11, d11 = await open_dev(b, errs); await unlock(d11); await vote(d11, 'savukku-shankar')
+        c11, d11 = await open_dev(b, errs); await unlock(d11)
+        await d11.click('button.opt[data-id="savukku-shankar"]')
+        import time; t0 = time.time()
+        await d11.click('#voteBtn')
         await d1.wait_for_function("document.querySelector('#totN').textContent === '11'", timeout=9000)
-        check(True, '11th vote shows up on device 1 within a few seconds')
+        lag = time.time() - t0
+        await d11.wait_for_selector('.lockmsg', timeout=20000)
+        check(True, '11th vote shows up on device 1 (%.1f s after tapping Vote)' % lag)
+        if LIVE: check(lag < 2.0, 'with live push, other screens update in under 2 s')
 
         # refresh: still locked, no vote button, PIN remembered
         _, d3 = devs[2]

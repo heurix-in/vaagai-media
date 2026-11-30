@@ -1,0 +1,246 @@
+/**
+ * Vaagai Awards 2026 voting server on Cloudflare (Worker + one SQLite Durable Object).
+ *
+ * Same request format as the old Google Apps Script server, so the poll page works with either:
+ *   GET  /?a=check&pin=…                PIN check ({ok, open})
+ *   GET  /?pin=…[&device=…&mine=1]      current counts (+ this device's votes)
+ *   POST /  {pin, device, cat, opt, …}  cast a vote
+ *   POST /  {kind:'about', pin, device, city, age}   optional city and age
+ *   GET  /ws?pin=…                      WebSocket: new counts are pushed the moment anyone votes
+ * Owner-only (need ADMIN_KEY):
+ *   GET  /export.csv?key=…&what=votes|voters
+ *   GET  /admin/stats?key=…
+ *   POST /admin/import?key=…  {votes:[[time, device, cat, opt, fp, ua]], voters:[[time, device, city, age, voted]]}
+ *
+ * Every vote is one row in a SQLite table whose primary key is (device, category), so a device can
+ * never have two votes in one category. All requests run one at a time inside the Durable Object, and
+ * the counts are always computed from the stored rows.
+ *
+ * Settings (Cloudflare dashboard → Worker → Settings → Variables): PIN (default 0000, "off" opens the
+ * poll), CLOSES_AT (default 2026-12-31T23:59:00+05:30). Secret: ADMIN_KEY.
+ */
+
+import { DurableObject } from 'cloudflare:workers';
+
+export const OPTIONS = {
+  'journalist': ['aravind-gunasekar', 'shabbir-ahmed', 'kannan-jeevanantham', 'savukku-shankar'],
+  'content-creator': ['parithabangal', 'kaathadi-club', 'vishnu-popzz', 'vj-siddhu-vlogz'],
+  'stressbuster': ['kutty-ak-annna', 'maara', 'raagh-ol'],
+  'weather-blogger': ['tamilnadu-weatherman', 'chennai-rains-comk'],
+  'movie': ['baththa', 'mandaadi', 'dc', 'scene', 'blast'],
+  'director': ['karthik-subburaj', 'balaji-tharaneetharan', 'arun-matheswaran', 'mathimaran', 'jithu-madhavan'],
+  'actor': ['rishikanth', 'sanath', 'suriya', 'soori', 'vijay-sethupathi'],
+  'actress': ['nazriya', 'preity-mukundhan', 'mamitha-baiju', 'anishma-anilkumar', 'radhika-sarathkumar'],
+  'song': ['chellame-magale', 'raga-of-revenge', 'radhimaa', 'pattampoochi'],
+  'movie-reviewer': ['trendswood', 'prashanth-rangasamy', 'chrissuccess', 'blue-sattai-maaran'],
+  'tvk-debut': ['outstanding', 'very-good', 'good', 'average', 'disappointing'],
+};
+const DEFAULT_CLOSES = '2026-12-31T23:59:00+05:30';
+const POLL_NAME = 'vaagai-awards-2026';
+const ORIGINS = ['https://vaagaimedia.in', 'https://www.vaagaimedia.in'];
+const LOCAL = /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
+
+const isCat = (c) => Object.prototype.hasOwnProperty.call(OPTIONS, c);
+const isOpt = (c, o) => isCat(c) && OPTIONS[c].includes(o);
+const devOk = (d) => typeof d === 'string' && /^[A-Za-z0-9-]{16,64}$/.test(d);
+const ist = (t) => new Date(t + 5.5 * 36e5).toISOString().replace('T', ' ').slice(0, 19);
+const json = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
+const csvCell = (v) => { const s = String(v ?? ''); return /[",\n\r]/.test(s) || /^[=+\-@]/.test(s) ? '"' + s.replace(/"/g, '""').replace(/^([=+\-@])/, "'$1") + '"' : s; };
+const safeEq = (a, b) => {
+  a = String(a || ''); b = String(b || '');
+  if (!a || !b || a.length !== b.length) return false;
+  let x = 0; for (let i = 0; i < a.length; i++) x |= a.charCodeAt(i) ^ b.charCodeAt(i); return x === 0;
+};
+async function sha(s) {
+  const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
+  return [...new Uint8Array(d)].slice(0, 6).map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+export default {
+  async fetch(req, env) {
+    const origin = req.headers.get('Origin') || '';
+    const allow = ORIGINS.includes(origin) || LOCAL.test(origin) ? origin : ORIGINS[0];
+    const cors = { 'Access-Control-Allow-Origin': allow, 'Vary': 'Origin', 'Access-Control-Allow-Methods': 'GET, POST, OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type', 'Access-Control-Max-Age': '86400' };
+    if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
+    const stub = env.POLL.get(env.POLL.idFromName(POLL_NAME));
+    const res = await stub.fetch(req);
+    if (res.status === 101) return res;
+    const out = new Response(res.body, res);
+    for (const [k, v] of Object.entries(cors)) out.headers.set(k, v);
+    return out;
+  },
+};
+
+export class Poll extends DurableObject {
+  constructor(ctx, env) {
+    super(ctx, env);
+    this.ctx = ctx;
+    this.env = env || {};
+    this.sql = ctx.storage.sql;
+    this.sql.exec(`CREATE TABLE IF NOT EXISTS votes (device TEXT NOT NULL, cat TEXT NOT NULL, opt TEXT NOT NULL, t INTEGER NOT NULL,
+      fp TEXT, ua TEXT, ip TEXT, src TEXT, PRIMARY KEY (device, cat))`);
+    this.sql.exec(`CREATE TABLE IF NOT EXISTS voters (device TEXT PRIMARY KEY, city TEXT, age TEXT, voted INTEGER, t INTEGER, src TEXT)`);
+    this.tally = null;
+    /* Screens send "ping" to keep the connection open; answered without waking the object. */
+    if (typeof this.ctx.setWebSocketAutoResponse === 'function' && typeof WebSocketRequestResponsePair === 'function') {
+      this.ctx.setWebSocketAutoResponse(new WebSocketRequestResponsePair('ping', 'pong'));
+    }
+  }
+
+  /* ---------- settings ---------- */
+  pinSetting() { const p = this.env.PIN; return p === undefined || p === null || String(p).trim() === '' ? '0000' : String(p).trim(); }
+  pinOff() { return this.pinSetting().toLowerCase() === 'off'; }
+  pinOk(p) { return this.pinOff() || String(p || '') === this.pinSetting(); }
+  closesAt() { const t = Date.parse(this.env.CLOSES_AT || DEFAULT_CLOSES); return isNaN(t) ? Date.parse(DEFAULT_CLOSES) : t; }
+  adminOk(k) { return safeEq(k, this.env.ADMIN_KEY); }
+
+  /* ---------- counts, always from the stored rows ---------- */
+  getTally() {
+    if (this.tally) return this.tally;
+    const counts = {};
+    let total = 0;
+    for (const r of this.sql.exec('SELECT cat, opt, COUNT(*) AS n FROM votes GROUP BY cat, opt').toArray()) {
+      if (!isOpt(r.cat, r.opt)) continue;
+      (counts[r.cat] = counts[r.cat] || {})[r.opt] = r.n;
+      total += r.n;
+    }
+    const cats = Object.keys(OPTIONS);
+    const voters = this.sql.exec(`SELECT COUNT(DISTINCT device) AS n FROM votes WHERE cat IN (${cats.map(() => '?').join(',')})`, ...cats).one().n;
+    this.tally = { counts, voters, total, closesAt: new Date(this.closesAt()).toISOString(), at: Date.now() };
+    return this.tally;
+  }
+  mine(device) {
+    const m = {};
+    for (const r of this.sql.exec('SELECT cat, opt FROM votes WHERE device = ?', device).toArray()) if (isOpt(r.cat, r.opt)) m[r.cat] = r.opt;
+    return m;
+  }
+  changed() {
+    this.tally = null;
+    const msg = JSON.stringify({ type: 'tally', ...this.getTally() });
+    for (const ws of this.ctx.getWebSockets()) { try { ws.send(msg); } catch (e) { /* closed */ } }
+  }
+
+  /* ---------- live push ---------- */
+  attach(ws) {
+    this.ctx.acceptWebSocket(ws);
+    ws.send(JSON.stringify({ type: 'tally', ...this.getTally() }));
+  }
+  webSocketMessage(ws, msg) { if (msg === 'ping') { try { ws.send('pong'); } catch (e) { /* closed */ } } }
+  webSocketClose(ws) { try { ws.close(); } catch (e) { /* already closed */ } }
+  webSocketError() {}
+
+  /* ---------- requests ---------- */
+  async fetch(req) {
+    const url = new URL(req.url);
+    const p = Object.fromEntries(url.searchParams);
+    try {
+      if (url.pathname === '/ws') {
+        if (req.headers.get('Upgrade') !== 'websocket') return json({ ok: false, error: 'websocket' }, 426);
+        if (!this.pinOk(p.pin)) return json({ ok: false, error: 'pin' }, 403);
+        const pair = new WebSocketPair();
+        this.attach(pair[1]);
+        return new Response(null, { status: 101, webSocket: pair[0] });
+      }
+      if (url.pathname === '/export.csv') return this.adminOk(p.key) ? this.exportCsv(p.what) : json({ ok: false, error: 'key' }, 403);
+      if (url.pathname === '/admin/stats') return this.adminOk(p.key) ? json(this.stats()) : json({ ok: false, error: 'key' }, 403);
+      if (url.pathname === '/admin/import' && req.method === 'POST') {
+        if (!this.adminOk(p.key)) return json({ ok: false, error: 'key' }, 403);
+        return json(this.importRows(await req.json()));
+      }
+      if (url.pathname !== '/') return json({ ok: false, error: 'not_found' }, 404);
+      if (req.method === 'GET') return json(this.get(p));
+      if (req.method === 'POST') {
+        let b;
+        try { b = JSON.parse(await req.text()); } catch (e) { return json({ ok: false, error: 'bad_request' }); }
+        if (!b || typeof b !== 'object') return json({ ok: false, error: 'bad_request' });
+        const ip = await sha('vaagai26|' + (req.headers.get('CF-Connecting-IP') || ''));
+        return json(b.kind === 'about' ? this.saveAbout(b) : this.vote(b, ip));
+      }
+      return json({ ok: false, error: 'method' }, 405);
+    } catch (e) {
+      return json({ ok: false, error: 'server' }, 500);
+    }
+  }
+
+  get(p) {
+    if (!this.pinOk(p.pin)) return { ok: false, error: 'pin' };
+    if (p.a === 'check') return { ok: true, open: this.pinOff() };
+    const res = { ok: true, ...this.getTally() };
+    if (devOk(p.device) && p.mine === '1') res.mine = this.mine(p.device);
+    return res;
+  }
+
+  vote(b, ip) {
+    if (!this.pinOk(b.pin)) return { ok: false, error: 'pin' };
+    const dev = b.device, cat = String(b.cat || ''), opt = String(b.opt || '');
+    if (!devOk(dev)) return { ok: false, error: 'device' };
+    if (!isOpt(cat, opt)) return { ok: false, error: 'option' };
+    if (Date.now() >= this.closesAt()) return { ok: false, error: 'closed' };
+    const prev = this.sql.exec('SELECT opt FROM votes WHERE device = ? AND cat = ?', dev, cat).toArray()[0];
+    if (prev) {
+      /* Already voted here: a retry of the same vote counts as success, a different pick is refused. */
+      const r = { ...this.getTally(), ok: prev.opt === opt, duplicate: true, pick: prev.opt, mine: this.mine(dev) };
+      if (!r.ok) r.error = 'already_voted';
+      return r;
+    }
+    this.sql.exec('INSERT INTO votes (device, cat, opt, t, fp, ua, ip, src) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
+      dev, cat, opt, Date.now(), String(b.fp || '').slice(0, 16), String(b.ua || '').slice(0, 160), ip || '', 'live');
+    this.changed();
+    return { ...this.getTally(), ok: true, pick: opt, mine: this.mine(dev) };
+  }
+
+  saveAbout(b) {
+    if (!this.pinOk(b.pin)) return { ok: false, error: 'pin' };
+    if (!devOk(b.device)) return { ok: false, error: 'device' };
+    const city = String(b.city || '').replace(/\s+/g, ' ').trim().slice(0, 40);
+    if (city && !/^[\p{L}\p{M} .,'()-]+$/u.test(city)) return { ok: false, error: 'city' };
+    const age = String(b.age === undefined || b.age === null ? '' : b.age).trim();
+    if (age && !(/^\d{1,3}$/.test(age) && +age >= 10 && +age <= 100)) return { ok: false, error: 'age' };
+    if (!city && !age) return { ok: false, error: 'empty' };
+    const voted = Object.keys(this.mine(b.device)).length;
+    this.sql.exec(`INSERT INTO voters (device, city, age, voted, t, src) VALUES (?, ?, ?, ?, ?, 'live')
+      ON CONFLICT(device) DO UPDATE SET city = excluded.city, age = excluded.age, voted = excluded.voted, t = excluded.t, src = 'live'`,
+      b.device, city, age, voted, Date.now());
+    return { ok: true };
+  }
+
+  /* ---------- owner tools ---------- */
+  stats() {
+    const t = this.getTally();
+    const live = this.sql.exec("SELECT COUNT(*) AS n FROM votes WHERE src = 'live'").one().n;
+    const voters = this.sql.exec('SELECT COUNT(*) AS n FROM voters').one().n;
+    return { ok: true, total: t.total, devices: t.voters, liveVotes: live, importedVotes: t.total - live, cityAgeAnswers: voters, counts: t.counts };
+  }
+  exportCsv(what) {
+    let rows;
+    if (what === 'voters') {
+      rows = [['Time (IST)', 'Device', 'City', 'Age', 'Categories voted', 'Source']];
+      for (const r of this.sql.exec('SELECT * FROM voters ORDER BY t').toArray()) rows.push([ist(r.t), r.device, r.city, r.age, r.voted, r.src]);
+    } else {
+      rows = [['Time (IST)', 'Device', 'Category', 'Option', 'Browser check', 'Network check', 'Source', 'Browser']];
+      for (const r of this.sql.exec('SELECT * FROM votes ORDER BY t').toArray()) rows.push([ist(r.t), r.device, r.cat, r.opt, r.fp, r.ip, r.src, r.ua]);
+    }
+    return new Response(rows.map((r) => r.map(csvCell).join(',')).join('\n') + '\n', { headers: { 'Content-Type': 'text/csv; charset=utf-8', 'Cache-Control': 'no-store' } });
+  }
+  /* Copies votes from the old Google Sheet. Safe to run more than once: a device's existing vote is never replaced. */
+  importRows(body) {
+    const parseT = (s) => { const t = Date.parse(String(s || '').replace(' ', 'T') + '+05:30'); return isNaN(t) ? Date.now() : t; };
+    let votes = 0, skipped = 0, voters = 0;
+    for (const r of (body && body.votes) || []) {
+      const [time, dev, cat, opt, fp, ua] = r || [];
+      if (!devOk(dev) || !isOpt(cat, opt)) { skipped++; continue; }
+      const c = this.sql.exec(`INSERT INTO votes (device, cat, opt, t, fp, ua, ip, src) VALUES (?, ?, ?, ?, ?, ?, '', 'sheet')
+        ON CONFLICT(device, cat) DO NOTHING`, dev, cat, opt, parseT(time), String(fp || '').slice(0, 16), String(ua || '').slice(0, 160));
+      if (c.rowsWritten > 0) votes++; else skipped++;
+    }
+    for (const r of (body && body.voters) || []) {
+      const [time, dev, city, age, voted] = r || [];
+      if (!devOk(dev)) continue;
+      const c = this.sql.exec(`INSERT INTO voters (device, city, age, voted, t, src) VALUES (?, ?, ?, ?, ?, 'sheet') ON CONFLICT(device) DO NOTHING`,
+        dev, String(city || '').slice(0, 40), String(age || '').slice(0, 3), +voted || 0, parseT(time));
+      if (c.rowsWritten > 0) voters++;
+    }
+    if (votes) this.changed();
+    return { ok: true, importedVotes: votes, skippedVotes: skipped, importedVoters: voters, total: this.getTally().total };
+  }
+}

@@ -1,0 +1,184 @@
+/* Voting rules for the Cloudflare server: node backend/awards-worker/test/worker.test.mjs */
+import assert from 'node:assert';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import url from 'node:url';
+import { OPTIONS, Poll, worker, makePoll, fakeSocket, call } from './harness.mjs';
+
+const here = path.dirname(url.fileURLToPath(import.meta.url));
+let pass = 0;
+const t = async (name, fn) => { await fn(); pass++; console.log('ok  ' + name); };
+const dev = (i) => 'v26-' + String(i).padStart(4, '0') + '-aaaa-bbbb-cccc-0123456789ab';
+const P = '0000';
+const sum = (counts) => Object.values(counts).reduce((a, m) => a + Object.values(m).reduce((x, y) => x + y, 0), 0);
+
+await t('categories and options match the poll page and the old server exactly', async () => {
+  const html = fs.readFileSync(path.join(here, '..', '..', '..', 'drafts', 'awards-poll', 'index.html'), 'utf8');
+  const page = {};
+  for (const m of html.matchAll(/\{id:'([\w-]+)', slug:[^\n]*\n[^\n]*\n\s*o:\[(.*?)\]\},?\n/g)) page[m[1]] = [...m[2].matchAll(/\['([\w-]+)','/g)].map((x) => x[1]);
+  assert.deepStrictEqual(OPTIONS, page);
+  const gs = fs.readFileSync(path.join(here, '..', '..', 'awards', 'Code.gs'), 'utf8');
+  const old = JSON.parse(gs.match(/var OPTIONS = (\{[\s\S]*?\});/)[1].replace(/'/g, '"'));
+  assert.deepStrictEqual(OPTIONS, old);
+});
+
+await t('PIN: wrong or missing is refused everywhere; default 0000; "off" opens it', async () => {
+  const { poll } = makePoll();
+  assert.strictEqual((await call(poll, 'GET', '/?a=check&pin=1234')).body.ok, false);
+  assert.deepStrictEqual((await call(poll, 'GET', '/?a=check&pin=0000')).body, { ok: true, open: false });
+  assert.strictEqual((await call(poll, 'GET', '/?pin=9')).body.error, 'pin');
+  assert.strictEqual((await call(poll, 'POST', '/', { pin: '1', device: dev(1), cat: 'movie', opt: 'dc' })).body.error, 'pin');
+  assert.strictEqual((await call(poll, 'GET', '/ws?pin=1', undefined, { Upgrade: 'websocket' })).status, 403);
+  const open = makePoll({ PIN: 'off' }).poll;
+  assert.deepStrictEqual((await call(open, 'GET', '/?a=check')).body, { ok: true, open: true });
+  assert.strictEqual((await call(open, 'POST', '/', { device: dev(1), cat: 'movie', opt: 'dc' })).body.ok, true);
+  const custom = makePoll({ PIN: '4821' }).poll;
+  assert.strictEqual((await call(custom, 'GET', '/?a=check&pin=0000')).body.ok, false);
+  assert.strictEqual((await call(custom, 'GET', '/?a=check&pin=4821')).body.ok, true);
+});
+
+await t('bad input is refused and nothing is stored', async () => {
+  const { poll } = makePoll();
+  for (const [b, err] of [[{ pin: P, device: 'short', cat: 'movie', opt: 'dc' }, 'device'], [{ pin: P, device: dev(1), cat: 'movie', opt: 'nope' }, 'option'],
+    [{ pin: P, device: dev(1), cat: 'constructor', opt: 'dc' }, 'option'], [{ pin: P, device: dev(1), cat: '__proto__', opt: 'dc' }, 'option'], ['not json', 'bad_request']]) {
+    assert.strictEqual((await call(poll, 'POST', '/', b)).body.error, err);
+  }
+  assert.strictEqual((await call(poll, 'GET', '/?pin=0000')).body.total, 0);
+  assert.strictEqual((await call(poll, 'GET', '/nope?pin=0000')).status, 404);
+});
+
+await t('10 devices vote: total exactly 10; the 11th makes 11', async () => {
+  const { poll } = makePoll();
+  const o = OPTIONS.movie;
+  for (let i = 0; i < 10; i++) assert.strictEqual((await call(poll, 'POST', '/', { pin: P, device: dev(i), cat: 'movie', opt: o[i % 5] })).body.ok, true);
+  let r = (await call(poll, 'GET', '/?pin=0000')).body;
+  assert.strictEqual(sum(r.counts), 10); assert.strictEqual(r.voters, 10); assert.strictEqual(r.total, 10);
+  const r11 = (await call(poll, 'POST', '/', { pin: P, device: dev(10), cat: 'movie', opt: 'dc' })).body;
+  assert.strictEqual(r11.counts.movie.dc, 3); assert.strictEqual(r11.total, 11);
+  r = (await call(poll, 'GET', '/?pin=0000')).body;
+  assert.strictEqual(r.total, 11); assert.ok(r.at >= r11.at);
+});
+
+await t('same device cannot vote twice in a category; first vote stands; retries are not double-counted', async () => {
+  const { poll, db } = makePoll();
+  await call(poll, 'POST', '/', { pin: P, device: dev(1), cat: 'actor', opt: 'suriya' });
+  const again = (await call(poll, 'POST', '/', { pin: P, device: dev(1), cat: 'actor', opt: 'soori' })).body;
+  assert.strictEqual(again.ok, false); assert.strictEqual(again.error, 'already_voted'); assert.strictEqual(again.pick, 'suriya');
+  const retry = (await call(poll, 'POST', '/', { pin: P, device: dev(1), cat: 'actor', opt: 'suriya' })).body;
+  assert.strictEqual(retry.ok, true); assert.strictEqual(retry.duplicate, true);
+  assert.deepStrictEqual(retry.counts.actor, { suriya: 1 });
+  assert.strictEqual(db.prepare('SELECT COUNT(*) n FROM votes').get().n, 1);
+  assert.throws(() => db.prepare("INSERT INTO votes (device, cat, opt, t) VALUES (?, 'actor', 'soori', 1)").run(dev(1)), /UNIQUE|PRIMARY/, 'the database itself refuses a second row');
+});
+
+await t('one device votes once in every category; "mine" restores them after a refresh', async () => {
+  const { poll } = makePoll();
+  for (const c of Object.keys(OPTIONS)) assert.strictEqual((await call(poll, 'POST', '/', { pin: P, device: dev(3), cat: c, opt: OPTIONS[c][0] })).body.ok, true);
+  const r = (await call(poll, 'GET', '/?pin=0000&device=' + dev(3) + '&mine=1')).body;
+  assert.strictEqual(r.total, 11); assert.strictEqual(r.voters, 1); assert.strictEqual(Object.keys(r.mine).length, 11);
+  assert.deepStrictEqual((await call(poll, 'GET', '/?pin=0000&device=' + dev(4) + '&mine=1')).body.mine, {});
+});
+
+await t('no votes after the closing time', async () => {
+  const { poll } = makePoll({ CLOSES_AT: '2020-01-01T00:00:00+05:30' });
+  assert.strictEqual((await call(poll, 'POST', '/', { pin: P, device: dev(1), cat: 'movie', opt: 'dc' })).body.error, 'closed');
+});
+
+await t('5,000 votes from 600 devices (burst, all at once): counts equal stored rows, nothing lost or doubled', async () => {
+  const { poll, db } = makePoll();
+  const cats = Object.keys(OPTIONS);
+  const jobs = [];
+  for (let i = 0; i < 5000; i++) {
+    const c = cats[(i * 7) % cats.length];
+    jobs.push(call(poll, 'POST', '/', { pin: P, device: dev(i % 600), cat: c, opt: OPTIONS[c][i % OPTIONS[c].length] }));
+  }
+  const res = await Promise.all(jobs);
+  const accepted = res.filter((r) => r.body.ok && !r.body.duplicate).length;
+  const rows = db.prepare('SELECT COUNT(*) n FROM votes').get().n;
+  const r = (await call(poll, 'GET', '/?pin=0000')).body;
+  assert.strictEqual(rows, accepted); assert.strictEqual(r.total, rows); assert.strictEqual(sum(r.counts), rows); assert.strictEqual(r.voters, 600);
+});
+
+await t('votes survive a restart (counts come from storage, not memory)', async () => {
+  const file = path.join(os.tmpdir(), 'vaagai-poll-' + Date.now() + '.db');
+  const a = makePoll({}, file);
+  for (let i = 0; i < 7; i++) await call(a.poll, 'POST', '/', { pin: P, device: dev(i), cat: 'song', opt: 'radhimaa' });
+  a.db.close();
+  const b = makePoll({}, file);
+  assert.deepStrictEqual((await call(b.poll, 'GET', '/?pin=0000')).body.counts, { song: { radhimaa: 7 } });
+  b.db.close(); fs.unlinkSync(file);
+});
+
+await t('live push: every open screen gets the new counts the moment a vote is saved', async () => {
+  const { poll } = makePoll();
+  const s1 = fakeSocket(), s2 = fakeSocket();
+  poll.attach(s1); poll.attach(s2);
+  assert.strictEqual(s1.got[0].type, 'tally'); assert.strictEqual(s1.got[0].total, 0);
+  await call(poll, 'POST', '/', { pin: P, device: dev(1), cat: 'movie', opt: 'dc' });
+  assert.strictEqual(s1.got.at(-1).total, 1); assert.strictEqual(s2.got.at(-1).counts.movie.dc, 1);
+  s2.close();
+  await call(poll, 'POST', '/', { pin: P, device: dev(2), cat: 'movie', opt: 'dc' });
+  assert.strictEqual(s1.got.at(-1).total, 2, 'a closed screen does not break the others');
+  const before = s1.got.length;
+  await call(poll, 'POST', '/', { pin: P, device: dev(2), cat: 'movie', opt: 'blast' });
+  assert.strictEqual(s1.got.length, before, 'a refused vote pushes nothing');
+});
+
+await t('city and age: optional, checked, one row per device, latest answer wins', async () => {
+  const { poll, db } = makePoll();
+  await call(poll, 'POST', '/', { pin: P, device: dev(1), cat: 'movie', opt: 'dc' });
+  await call(poll, 'POST', '/', { pin: P, device: dev(1), cat: 'song', opt: 'radhimaa' });
+  assert.strictEqual((await call(poll, 'POST', '/', { kind: 'about', pin: P, device: dev(1), city: 'Madurai', age: '27' })).body.ok, true);
+  assert.deepStrictEqual({ ...db.prepare('SELECT city, age, voted FROM voters').get() }, { city: 'Madurai', age: '27', voted: 2 });
+  await call(poll, 'POST', '/', { kind: 'about', pin: P, device: dev(1), city: ' Tiruchirappalli ', age: '' });
+  assert.deepStrictEqual({ ...db.prepare('SELECT COUNT(*) n, city, age FROM voters').get() }, { n: 1, city: 'Tiruchirappalli', age: '' });
+  assert.strictEqual((await call(poll, 'POST', '/', { kind: 'about', pin: P, device: dev(2), city: 'மதுரை' })).body.ok, true);
+  for (const [b, err] of [[{ city: '=HYPERLINK("x")' }, 'city'], [{ age: '7' }, 'age'], [{ age: 'abc' }, 'age'], [{}, 'empty']]) {
+    assert.strictEqual((await call(poll, 'POST', '/', { kind: 'about', pin: P, device: dev(3), ...b })).body.error, err);
+  }
+  assert.strictEqual((await call(poll, 'GET', '/?pin=0000')).body.total, 2, 'vote counts untouched');
+});
+
+await t('owner tools need the admin key; import from the Google Sheet is safe to repeat', async () => {
+  const { poll } = makePoll({ ADMIN_KEY: 'k-123456789' });
+  assert.strictEqual((await call(poll, 'GET', '/admin/stats?key=wrong')).status, 403);
+  assert.strictEqual((await call(poll, 'GET', '/export.csv')).status, 403);
+  assert.strictEqual((await makePoll().poll.fetch(new Request('https://x/admin/stats?key='))).status, 403, 'no key configured = locked');
+  await call(poll, 'POST', '/', { pin: P, device: dev(1), cat: 'movie', opt: 'blast' });
+  const sheet = {
+    votes: [['2026-11-30 23:40:00', dev(1), 'movie', 'dc', 'abc', 'UA'], ['2026-11-30 23:41:00', dev(2), 'movie', 'dc', '', ''],
+            ['2026-11-30 23:41:00', dev(2), 'song', 'radhimaa', '', ''], ['x', 'bad', 'movie', 'dc'], ['x', dev(3), 'movie', 'gone']],
+    voters: [['2026-11-30 23:42:00', dev(2), 'Chennai', '30', '2']],
+  };
+  const r1 = (await call(poll, 'POST', '/admin/import?key=k-123456789', sheet)).body;
+  assert.deepStrictEqual([r1.importedVotes, r1.skippedVotes, r1.importedVoters, r1.total], [2, 3, 1, 3], 'existing live vote kept; bad rows skipped');
+  const r2 = (await call(poll, 'POST', '/admin/import?key=k-123456789', sheet)).body;
+  assert.deepStrictEqual([r2.importedVotes, r2.total], [0, 3], 'running the import again changes nothing');
+  assert.strictEqual((await call(poll, 'POST', '/', { pin: P, device: dev(2), cat: 'movie', opt: 'blast' })).body.error, 'already_voted', 'imported votes lock the device');
+  const st = (await call(poll, 'GET', '/admin/stats?key=k-123456789')).body;
+  assert.deepStrictEqual([st.total, st.liveVotes, st.importedVotes, st.devices, st.cityAgeAnswers], [3, 1, 2, 2, 1]);
+  const csv = (await call(poll, 'GET', '/export.csv?key=k-123456789')).body;
+  assert.ok(csv.startsWith('Time (IST),Device,Category,Option')); assert.strictEqual(csv.trim().split('\n').length, 4);
+  assert.ok((await call(poll, 'GET', '/export.csv?key=k-123456789&what=voters')).body.includes('Chennai'));
+});
+
+await t('export escapes spreadsheet formulas', async () => {
+  const { poll } = makePoll({ ADMIN_KEY: 'k-123456789' });
+  await call(poll, 'POST', '/', { pin: P, device: dev(1), cat: 'movie', opt: 'dc', ua: '=HYPERLINK("http://x")' });
+  const csv = (await call(poll, 'GET', '/export.csv?key=k-123456789')).body;
+  assert.ok(csv.includes(`"'=HYPERLINK(""http://x"")"`));
+});
+
+await t('Worker: CORS only for vaagaimedia.in (and local testing); preflight answered', async () => {
+  const { poll } = makePoll();
+  const env = { POLL: { idFromName: () => 'id', get: () => ({ fetch: (req) => poll.fetch(req) }) } };
+  const site = await worker.fetch(new Request('https://w.dev/?a=check&pin=0000', { headers: { Origin: 'https://vaagaimedia.in' } }), env);
+  assert.strictEqual(site.headers.get('Access-Control-Allow-Origin'), 'https://vaagaimedia.in');
+  const other = await worker.fetch(new Request('https://w.dev/?a=check&pin=0000', { headers: { Origin: 'https://evil.example' } }), env);
+  assert.strictEqual(other.headers.get('Access-Control-Allow-Origin'), 'https://vaagaimedia.in');
+  const pre = await worker.fetch(new Request('https://w.dev/', { method: 'OPTIONS', headers: { Origin: 'http://localhost:8791' } }), env);
+  assert.strictEqual(pre.status, 204); assert.strictEqual(pre.headers.get('Access-Control-Allow-Origin'), 'http://localhost:8791');
+});
+
+console.log('\n' + pass + ' Cloudflare server checks passed');

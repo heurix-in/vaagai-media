@@ -6,3 +6,7 @@ data/*.tmp
 dist/
 public/fonts/*.woff2
 shots/
+
+backend/awards-worker/test/.index.test.mjs
+backend/awards-worker/deploy.log
+backend/awards-worker/.wrangler/
