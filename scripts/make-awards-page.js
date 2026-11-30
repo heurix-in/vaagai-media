@@ -54,5 +54,25 @@ html = html.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<link rel
 
 fs.mkdirSync(out, { recursive: true });
 fs.writeFileSync(path.join(out, 'index.html'), html);
+
+/* owner dashboard (private, not linked): same categories, names and photos as the poll */
+{
+  const draft = fs.readFileSync(path.join(draftDir, 'index.html'), 'utf8');
+  const qs = /const QS = (\[[\s\S]*?\n\])\.map\(/.exec(draft);
+  const logo = /const LOGO = ('[^']*');/.exec(draft);
+  if (!qs || !logo) throw new Error('could not read categories or logo from the draft');
+  const list = new Function('return ' + qs[1])();
+  const cats = list.map((q) => ({ id: q.id, t: q.t, sec: q.sec, opts: q.o.map(([id, name, sub, mark]) => ({ id, name, sub: sub || '', mark: mark || '', photo: files[q.id + '/' + id] ? '../' + files[q.id + '/' + id] : '' })) }));
+  let owner = fs.readFileSync(path.join(draftDir, 'owner.html'), 'utf8');
+  for (const [mk, val] of [["const API = '' /*@API*/;", 'const API = ' + JSON.stringify(api.replace(/\/exec$/, '').replace(/\/$/, '')) + ';'],
+                           ['const CATS = [] /*@CATS*/;', 'const CATS = ' + JSON.stringify(cats) + ';'],
+                           ["const LOGO_SRC = '' /*@LOGO*/;", 'const LOGO_SRC = ' + logo[1] + ';']]) {
+    if (!owner.includes(mk)) throw new Error('marker missing in owner.html: ' + mk);
+    owner = owner.replace(mk, () => val);
+  }
+  fs.mkdirSync(path.join(out, 'owner'), { recursive: true });
+  fs.writeFileSync(path.join(out, 'owner', 'index.html'), owner);
+  console.log('Wrote owner dashboard (' + cats.length + ' categories).');
+}
 fs.copyFileSync(path.join(draftDir, 'thumb.png'), path.join(out, 'thumb.png'));
 console.log('Wrote ' + path.relative(ROOT, out) + '/index.html (' + Math.round(html.length / 1024) + ' KB) and ' + Object.keys(files).length + ' photos. API: ' + api);

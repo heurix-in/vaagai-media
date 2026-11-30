@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Vaagai Awards 2026 · Owner dashboard</title>
+<link rel="icon" href="../../img/vaagai-logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Caveat:wght@700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0d0d12;--muted:#6b6b78;--line:#e9e9ef;--soft:#f4f4f7;--mag:#d10069;--mag-50:#ffe4f1;--teal:#0e9f8a;--teal-50:#dcf5ef;--blue:#2f6bff;--blue-50:#e4ecff}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:linear-gradient(180deg,#fff 0%,#fbf7fa 100%);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque",Inter,sans-serif;margin:0;letter-spacing:-.015em}
+button,input{font:inherit;color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:16px}
+header{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:18px;background:#fff;border:1px solid var(--line);box-shadow:0 10px 30px -24px rgba(13,13,18,.4);position:sticky;top:10px;z-index:5}
+header img{height:38px}
+header h1{font-size:18px}
+header h1 span{color:var(--muted);font-weight:700}
+.pill{margin-left:auto;display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;background:var(--ink);color:#fff;font-size:12.5px;font-weight:600;white-space:nowrap}
+.pill::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:#9a9aa6}
+.pill.live::before{background:#2fe0c2;box-shadow:0 0 0 0 rgba(47,224,194,.7);animation:pulse 1.8s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(47,224,194,0)}}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px}
+.gate{max-width:420px;margin:12vh auto;text-align:center}
+.gate .hand{font-family:Caveat,cursive;color:var(--mag);font-size:24px}
+.gate input{width:100%;margin:14px 0 8px;padding:12px 14px;border-radius:14px;border:1.5px solid var(--line);font-size:16px;outline:none}
+.gate input:focus{border-color:var(--mag);box-shadow:0 0 0 4px var(--mag-50)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--mag);color:#fff;font-weight:600;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.btn.ghost:hover{border-color:var(--ink)}
+.err{color:#c0003a;font-size:13px;min-height:1.2em;margin:6px 0 0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:16px 0}
+.stat b{display:block;font:800 30px/1.05 "Bricolage Grotesque",Inter,sans-serif;font-variant-numeric:tabular-nums}
+.stat span{color:var(--muted);font-size:12.5px;font-weight:600}
+.stat.dark{background:var(--ink);color:#fff;border-color:var(--ink)}
+.stat.dark span{color:#c9c9d3}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:6px 0 16px}
+.row .note{color:var(--muted);font-size:13px}
+h2.sec{font-size:20px;margin:22px 2px 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px}
+.cat h3{font-size:16px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.cat h3 small{font:600 12.5px Inter,sans-serif;color:var(--muted);white-space:nowrap}
+.opt{position:relative;display:flex;align-items:center;gap:10px;margin-top:8px;padding:6px 10px 6px 6px;border-radius:14px;background:var(--soft);overflow:hidden}
+.opt i{position:absolute;inset:0 auto 0 0;width:0;background:var(--blue-50);transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.opt.lead i{background:var(--mag-50)}
+.opt>*:not(i){position:relative}
+.av{width:34px;height:34px;border-radius:50%;object-fit:cover;flex:none;background:#fff;display:grid;place-items:center;font-weight:700;font-size:12px;color:var(--muted)}
+.opt .nm{flex:1;font-weight:600;font-size:14px;line-height:1.2}
+.opt .nm small{display:block;font-weight:500;color:var(--muted);font-size:12px}
+.opt .n{font-variant-numeric:tabular-nums;font-weight:700;font-size:14px;text-align:right;white-space:nowrap}
+.opt .n small{display:block;font-weight:600;color:var(--muted);font-size:11.5px}
+.opt.lead .nm::after{content:"leading";margin-left:6px;font-size:10.5px;font-weight:700;color:var(--mag);text-transform:uppercase;letter-spacing:.06em}
+.bump{animation:bump .6s}
+@keyframes bump{30%{transform:scale(1.04);background:var(--teal-50)}}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bars .b{display:grid;grid-template-columns:110px 1fr 36px;gap:8px;align-items:center;margin:6px 0;font-size:13.5px}
+.bars .b span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.bars .track{height:10px;border-radius:99px;background:var(--soft);overflow:hidden}
+.bars .track i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--mag),#ff5aa8);transition:width .8s}
+.bars.teal .track i{background:linear-gradient(90deg,var(--teal),#2fe0c2)}
+.bars .b span:last-child{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+.empty{color:var(--muted);font-size:13.5px;padding:6px 0}
+.feed div{display:flex;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
+.feed div:last-child{border-bottom:0}
+.feed time{color:var(--muted);min-width:70px;font-variant-numeric:tabular-nums}
+.feed .tag{margin-left:auto;font-size:11px;color:var(--muted)}
+footer{color:var(--muted);font-size:12.5px;text-align:center;padding:22px 0 30px}
+footer button{background:none;border:0;color:var(--mag);font-weight:600;cursor:pointer;text-decoration:underline}
+@media(max-width:700px){.two{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.stat b{font-size:26px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <header><img id="logo" alt="Vaagai"><h1>Vaagai Awards <span>· Owner</span></h1><span class="pill" id="pill">Connecting…</span></header>
+
+ <form class="card gate" id="gate" hidden autocomplete="off">
+  <span class="hand">owners only</span>
+  <h2>Enter your owner key</h2>
+  <p style="color:var(--muted);font-size:14px;margin:6px 0 0">It's saved on this device only, so you enter it once.</p>
+  <input id="key" type="password" autocomplete="off" aria-label="Owner key" placeholder="v26admin-…">
+  <button class="btn" type="submit" id="go">Open dashboard</button>
+  <p class="err" id="err" role="alert"></p>
+ </form>
+
+ <main id="dash" hidden>
+  <div class="stats">
+   <div class="card stat dark"><b id="sTotal">0</b><span>votes counted</span></div>
+   <div class="card stat"><b id="sDev">0</b><span>people (devices) voted</span></div>
+   <div class="card stat"><b id="sHour">0</b><span>votes in the last hour</span></div>
+   <div class="card stat"><b id="sAns">0</b><span>gave city or age</span></div>
+   <div class="card stat"><b id="sPin">–</b><span id="sPinL">PIN</span></div>
+  </div>
+  <div class="row">
+   <button class="btn" type="button" id="dlVotes">⬇ All votes (CSV)</button>
+   <button class="btn ghost" type="button" id="dlVoters">⬇ City &amp; age (CSV)</button>
+   <span class="note" id="upd"></span>
+  </div>
+
+  <h2 class="sec">Results by category</h2>
+  <div class="grid" id="cats"></div>
+
+  <div class="two">
+   <div><h2 class="sec">Top cities</h2><div class="card bars" id="cities"></div></div>
+   <div><h2 class="sec">Age groups</h2><div class="card bars teal" id="ages"></div></div>
+  </div>
+
+  <h2 class="sec">Latest votes</h2>
+  <div class="card feed" id="feed"></div>
+ </main>
+ <footer>Private page · not linked from the site · <button type="button" id="forget" hidden>Forget the key on this device</button></footer>
+</div>
+<script>
+{
+const API = '' /*@API*/;
+const CATS = [] /*@CATS*/;
+const LOGO_SRC = '' /*@LOGO*/;
+const KK = 'vaagai26:ownerKey';
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = n => Number(n || 0).toLocaleString('en-IN');
+const ini = n => String(n || '?').split(/\s+/).filter(Boolean).map(w => w[0]).join('').slice(0, 2).toUpperCase();
+const LS = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }, del(k) { try { localStorage.removeItem(k); } catch (e) {} } };
+let KEY = '', last = null, ws = null, wsTry = 0, sumT = null, pollT = null;
+$('#logo').src = LOGO_SRC;
+
+async function getSummary() {
+  const r = await fetch(API + '/admin/summary?key=' + encodeURIComponent(KEY) + '&t=' + Date.now(), {cache: 'no-store'});
+  if (r.status === 403) throw Object.assign(new Error('key'), {code: 'key'});
+  if (!r.ok) throw new Error('http ' + r.status);
+  return r.json();
+}
+function catName(id) { const c = CATS.find(x => x.id === id); return c ? c.t : id; }
+function optName(cid, oid) { const c = CATS.find(x => x.id === cid); const o = c && c.opts.find(x => x.id === oid); return o ? o.name : oid; }
+function ago(t) {
+  const s = Math.max(0, (Date.now() - t) / 1000);
+  if (s < 60) return 'just now'; if (s < 3600) return Math.floor(s / 60) + ' min ago';
+  if (s < 86400) return Math.floor(s / 3600) + ' h ago';
+  return new Date(t).toLocaleDateString('en-IN', {day: 'numeric', month: 'short'});
+}
+function drawCats(counts, bumped) {
+  const box = $('#cats');
+  if (!box.children.length) {
+    box.innerHTML = CATS.map(c => '<div class="card cat" data-c="' + c.id + '"><h3>' + esc(c.t) + '<small data-t>0 votes</small></h3>' +
+      c.opts.map(o => '<div class="opt" data-o="' + o.id + '"><i></i>' + (o.photo ? '<img class="av" src="' + esc(o.photo) + '" alt="" loading="lazy">' : '<span class="av">' + esc(o.mark || ini(o.name)) + '</span>') +
+        '<span class="nm">' + esc(o.name) + (o.sub ? '<small>' + esc(o.sub) + '</small>' : '') + '</span><span class="n"><span data-n>0</span><small data-p>0%</small></span></div>').join('') + '</div>').join('');
+  }
+  CATS.forEach(c => {
+    const m = counts[c.id] || {}, tot = c.opts.reduce((a, o) => a + (m[o.id] || 0), 0), max = Math.max(0, ...c.opts.map(o => m[o.id] || 0));
+    const card = box.querySelector('[data-c="' + c.id + '"]');
+    card.querySelector('[data-t]').textContent = fmt(tot) + (tot === 1 ? ' vote' : ' votes');
+    c.opts.forEach(o => {
+      const n = m[o.id] || 0, row = card.querySelector('[data-o="' + o.id + '"]'), pct = tot ? Math.round(n / tot * 100) : 0;
+      const old = +row.querySelector('[data-n]').textContent.replace(/,/g, '');
+      row.querySelector('[data-n]').textContent = fmt(n);
+      row.querySelector('[data-p]').textContent = pct + '%';
+      row.querySelector('i').style.width = pct + '%';
+      row.classList.toggle('lead', n > 0 && n === max);
+      if (bumped && n > old) { row.classList.remove('bump'); void row.offsetWidth; row.classList.add('bump'); }
+    });
+  });
+}
+function bars(el, rows, emptyText) {
+  const max = Math.max(1, ...rows.map(r => r[1]));
+  el.innerHTML = rows.length ? rows.map(([k, n]) => '<div class="b"><span title="' + esc(k) + '">' + esc(k) + '</span><span class="track"><i style="width:' + Math.round(n / max * 100) + '%"></i></span><span>' + fmt(n) + '</span></div>').join('')
+                             : '<div class="empty">' + emptyText + '</div>';
+}
+function render(s, bumped) {
+  last = s;
+  $('#sTotal').textContent = fmt(s.total); $('#sDev').textContent = fmt(s.devices); $('#sHour').textContent = fmt(s.lastHour);
+  $('#sAns').textContent = fmt(s.cityAgeAnswers);
+  $('#sPin').textContent = s.pin === 'off' ? 'Open' : 'On'; $('#sPinL').textContent = s.pin === 'off' ? 'no PIN needed' : 'PIN required';
+  drawCats(s.counts || {}, bumped);
+  bars($('#cities'), (s.cities || []).slice(0, 15), 'No city answers yet.');
+  bars($('#ages'), (s.ages || []).filter(a => a[1] > 0), 'No age answers yet.');
+  $('#feed').innerHTML = (s.recent || []).length ? s.recent.map(([t, c, o, src]) => '<div><time>' + ago(t) + '</time><span><b>' + esc(optName(c, o)) + '</b> · ' + esc(catName(c)) + '</span>' + (src === 'sheet' ? '<span class="tag">copied from Sheet</span>' : '') + '</div>').join('')
+                                                 : '<div class="empty">No votes yet.</div>';
+  $('#upd').textContent = 'Updated ' + new Date().toLocaleTimeString('en-IN', {hour: 'numeric', minute: '2-digit', second: '2-digit'});
+}
+async function refresh(bumped) {
+  try { render(await getSummary(), bumped); } catch (e) { if (e.code === 'key') return showGate('That key was not accepted. Enter it again.'); }
+}
+function soon() { clearTimeout(sumT); sumT = setTimeout(() => refresh(false), 2500); }
+function connect() {
+  let u; try { u = new URL(API); } catch (e) { return; }
+  u.protocol = u.protocol === 'https:' ? 'wss:' : 'ws:'; u.pathname = '/ws'; u.search = '?key=' + encodeURIComponent(KEY);
+  try { ws = new WebSocket(u.href); } catch (e) { return; }
+  ws.onopen = () => { wsTry = 0; $('#pill').textContent = 'Live'; $('#pill').classList.add('live'); };
+  ws.onmessage = ev => {
+    let m; try { m = JSON.parse(ev.data); } catch (e) { return; }
+    if (m.type !== 'tally' || !last) return;
+    const grew = m.total > last.total;
+    last = {...last, counts: m.counts, total: m.total, devices: m.voters};
+    $('#sTotal').textContent = fmt(m.total); $('#sDev').textContent = fmt(m.voters);
+    drawCats(m.counts || {}, grew);
+    if (grew) soon();
+  };
+  ws.onclose = () => { $('#pill').textContent = 'Reconnecting…'; $('#pill').classList.remove('live'); ws = null; setTimeout(connect, Math.min(30000, 1000 * Math.pow(2, wsTry++))); };
+  ws.onerror = () => { try { ws.close(); } catch (e) {} };
+  setInterval(() => { try { ws && ws.readyState === 1 && ws.send('ping'); } catch (e) {} }, 45000);
+}
+async function download(what) {
+  const btn = what === 'voters' ? $('#dlVoters') : $('#dlVotes'), label = btn.textContent;
+  btn.disabled = true; btn.textContent = 'Preparing…';
+  try {
+    const r = await fetch(API + '/export.csv?key=' + encodeURIComponent(KEY) + (what === 'voters' ? '&what=voters' : ''), {cache: 'no-store'});
+    if (!r.ok) throw new Error();
+    const blob = await r.blob(), a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'vaagai-awards-' + (what === 'voters' ? 'city-age' : 'votes') + '-' + new Date().toISOString().slice(0, 10) + '.csv';
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  } catch (e) { alertMsg('Download failed. Please try again.'); }
+  finally { btn.disabled = false; btn.textContent = label; }
+}
+function alertMsg(m) { $('#upd').textContent = m; }
+function showGate(msg) {
+  LS.del(KK); KEY = ''; $('#dash').hidden = true; $('#forget').hidden = true; $('#gate').hidden = false;
+  $('#err').textContent = msg || ''; $('#pill').textContent = 'Locked'; $('#pill').classList.remove('live');
+  setTimeout(() => $('#key').focus(), 50);
+}
+async function open(k) {
+  KEY = k;
+  try {
+    const s = await getSummary();
+    LS.set(KK, k); $('#gate').hidden = true; $('#dash').hidden = false; $('#forget').hidden = false;
+    render(s, false); connect();
+    clearInterval(pollT); pollT = setInterval(() => { if (!document.hidden) refresh(false); }, 30000);
+    return true;
+  } catch (e) {
+    showGate(e.code === 'key' ? 'That key is not right.' : 'Could not reach the voting server. Check your internet.');
+    return false;
+  }
+}
+$('#gate').addEventListener('submit', async e => {
+  e.preventDefault(); const k = $('#key').value.trim(); if (!k) return;
+  $('#go').disabled = true; $('#go').textContent = 'Checking…';
+  await open(k);
+  $('#go').disabled = false; $('#go').textContent = 'Open dashboard';
+});
+$('#dlVotes').addEventListener('click', () => download('votes'));
+$('#dlVoters').addEventListener('click', () => download('voters'));
+$('#forget').addEventListener('click', () => { if (ws) { ws.onclose = null; ws.close(); } showGate('Key removed from this device.'); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden && KEY) refresh(false); });
+const saved = LS.get(KK);
+if (saved) open(saved); else showGate();
+}
+</script>
+</body>
+</html>

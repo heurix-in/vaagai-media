@@ -37,7 +37,7 @@ const server = http.createServer(async (req, res) => {
 
 server.on('upgrade', (req, socket) => {
   const u = new URL(req.url, 'http://x');
-  if (u.pathname !== '/ws' || !poll.pinOk(u.searchParams.get('pin'))) { socket.end('HTTP/1.1 403 Forbidden\r\n\r\n'); return; }
+  if (u.pathname !== '/ws' || !(poll.pinOk(u.searchParams.get('pin')) || poll.adminOk(u.searchParams.get('key')))) { socket.end('HTTP/1.1 403 Forbidden\r\n\r\n'); return; }
   const accept = crypto.createHash('sha1').update(req.headers['sec-websocket-key'] + '258EAFA5-E914-47DA-95CA-C5AB0DC85B11').digest('base64');
   socket.write('HTTP/1.1 101 Switching Protocols\r\nUpgrade: websocket\r\nConnection: Upgrade\r\nSec-WebSocket-Accept: ' + accept + '\r\n\r\n');
   const ws = { closed: false, send(m) { if (this.closed) throw new Error('closed'); socket.write(wsFrame(m)); }, close() { this.closed = true; socket.end(); } };

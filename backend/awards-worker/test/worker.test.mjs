@@ -182,4 +182,20 @@ await t('Worker: CORS only for vaagaimedia.in (and local testing); preflight ans
   assert.strictEqual(pre.status, 204); assert.strictEqual(pre.headers.get('Access-Control-Allow-Origin'), 'http://localhost:8791');
 });
 
+await t('owner summary: totals, cities (merged regardless of case), age groups, latest votes; owner can open live updates', async () => {
+  const { poll } = makePoll({ ADMIN_KEY: 'k-123456789' });
+  for (let i = 0; i < 4; i++) await call(poll, 'POST', '/', { pin: P, device: dev(i), cat: 'movie', opt: i < 3 ? 'dc' : 'blast' });
+  await call(poll, 'POST', '/', { kind: 'about', pin: P, device: dev(0), city: 'Madurai', age: '17' });
+  await call(poll, 'POST', '/', { kind: 'about', pin: P, device: dev(1), city: 'madurai ', age: '22' });
+  await call(poll, 'POST', '/', { kind: 'about', pin: P, device: dev(2), city: 'Chennai', age: '' });
+  assert.strictEqual((await call(poll, 'GET', '/admin/summary?key=nope')).status, 403);
+  const s = (await call(poll, 'GET', '/admin/summary?key=k-123456789')).body;
+  assert.strictEqual(s.total, 4); assert.strictEqual(s.devices, 4); assert.strictEqual(s.cityAgeAnswers, 3);
+  assert.deepStrictEqual(s.cities, [['Madurai', 2], ['Chennai', 1]]);
+  assert.deepStrictEqual(s.ages.filter((a) => a[1]), [['Under 18', 1], ['18–24', 1]]); assert.strictEqual(s.ageAnswers, 2);
+  assert.strictEqual(s.recent.length, 4); assert.strictEqual(s.lastHour, 4); assert.strictEqual(s.pin, 'on');
+  assert.strictEqual((await call(poll, 'GET', '/ws?key=k-123456789')).status, 426, 'owner key accepted for live updates (needs a real WebSocket)');
+  assert.strictEqual((await call(poll, 'GET', '/ws?key=wrong', undefined, { Upgrade: 'websocket' })).status, 403);
+});
+
 console.log('\n' + pass + ' Cloudflare server checks passed');

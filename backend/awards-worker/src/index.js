@@ -10,6 +10,8 @@
  * Owner-only (need ADMIN_KEY):
  *   GET  /export.csv?key=…&what=votes|voters
  *   GET  /admin/stats?key=…
+ *   GET  /admin/summary?key=…           totals, voters, top cities, age groups, latest votes (owner dashboard)
+ *   GET  /ws?key=…                       live updates for the owner dashboard
  *   POST /admin/import?key=…  {votes:[[time, device, cat, opt, fp, ua]], voters:[[time, device, city, age, voted]]}
  *
  * Every vote is one row in a SQLite table whose primary key is (device, category), so a device can
@@ -135,13 +137,14 @@ export class Poll extends DurableObject {
     try {
       if (url.pathname === '/ws') {
         if (req.headers.get('Upgrade') !== 'websocket') return json({ ok: false, error: 'websocket' }, 426);
-        if (!this.pinOk(p.pin)) return json({ ok: false, error: 'pin' }, 403);
+        if (!this.pinOk(p.pin) && !this.adminOk(p.key)) return json({ ok: false, error: 'pin' }, 403);
         const pair = new WebSocketPair();
         this.attach(pair[1]);
         return new Response(null, { status: 101, webSocket: pair[0] });
       }
       if (url.pathname === '/export.csv') return this.adminOk(p.key) ? this.exportCsv(p.what) : json({ ok: false, error: 'key' }, 403);
       if (url.pathname === '/admin/stats') return this.adminOk(p.key) ? json(this.stats()) : json({ ok: false, error: 'key' }, 403);
+      if (url.pathname === '/admin/summary') return this.adminOk(p.key) ? json(this.summary()) : json({ ok: false, error: 'key' }, 403);
       if (url.pathname === '/admin/import' && req.method === 'POST') {
         if (!this.adminOk(p.key)) return json({ ok: false, error: 'key' }, 403);
         return json(this.importRows(await req.json()));
@@ -209,6 +212,27 @@ export class Poll extends DurableObject {
     const live = this.sql.exec("SELECT COUNT(*) AS n FROM votes WHERE src = 'live'").one().n;
     const voters = this.sql.exec('SELECT COUNT(*) AS n FROM voters').one().n;
     return { ok: true, total: t.total, devices: t.voters, liveVotes: live, importedVotes: t.total - live, cityAgeAnswers: voters, counts: t.counts };
+  }
+  summary() {
+    const st = this.stats();
+    const cityRows = this.sql.exec("SELECT city FROM voters WHERE city <> ''").toArray();
+    const byCity = {};
+    for (const r of cityRows) {
+      const k = r.city.trim().toLowerCase().replace(/\s+/g, ' ');
+      const e = byCity[k] || (byCity[k] = { name: r.city.trim(), n: 0 });
+      e.n++;
+    }
+    const cities = Object.values(byCity).sort((a, b) => b.n - a.n || a.name.localeCompare(b.name)).slice(0, 30).map((e) => [e.name, e.n]);
+    const groups = [['Under 18', 10, 17], ['18–24', 18, 24], ['25–34', 25, 34], ['35–44', 35, 44], ['45–54', 45, 54], ['55+', 55, 200]];
+    const ages = groups.map(([label]) => [label, 0]);
+    let ageAnswers = 0;
+    for (const r of this.sql.exec("SELECT age FROM voters WHERE age <> ''").toArray()) {
+      const a = +r.age; const i = groups.findIndex(([, lo, hi]) => a >= lo && a <= hi);
+      if (i >= 0) { ages[i][1]++; ageAnswers++; }
+    }
+    const recent = this.sql.exec('SELECT t, cat, opt, src FROM votes ORDER BY t DESC LIMIT 25').toArray().map((r) => [r.t, r.cat, r.opt, r.src]);
+    const perHour = this.sql.exec('SELECT COUNT(*) AS n FROM votes WHERE t > ?', Date.now() - 36e5).one().n;
+    return { ...st, cities, ages, ageAnswers, recent, lastHour: perHour, pin: this.pinOff() ? 'off' : 'on', closesAt: new Date(this.closesAt()).toISOString(), at: Date.now() };
   }
   exportCsv(what) {
     let rows;
