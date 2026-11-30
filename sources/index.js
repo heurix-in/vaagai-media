@@ -16,9 +16,12 @@ function chain() {
 }
 
 /** Try sources in order until one returns posts. */
-async function fetchFirstWorking(handle, preferred) {
+async function fetchFirstWorking(handle, preferred, { allowSample = true } = {}) {
   const errors = [];
-  const list = chain();
+  // Placeholder posts are only for a brand-new, empty site. Once real posts exist, a failed fetch keeps
+  // them as they are instead of mixing in sample posts.
+  const list = chain().filter((s) => allowSample || s.name !== 'sample');
+  if (preferred === 'sample') preferred = null; // never "stick" to the sample source
   if (preferred && sources[preferred] && list.includes(sources[preferred])) list.sort((a, b) => (a.name === preferred ? -1 : b.name === preferred ? 1 : 0));
   for (const s of list) {
     try {
