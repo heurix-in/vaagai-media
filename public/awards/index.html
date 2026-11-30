@@ -393,10 +393,50 @@ mark{background:linear-gradient(transparent 52%,color-mix(in srgb,var(--ac) 30%,
 .ab-f{display:grid;gap:5px;font-size:12px;font-weight:600;color:var(--muted);letter-spacing:.02em}
 .ab-f input{width:100%;border:1.5px solid var(--line);border-radius:14px;background:#fff;padding:11px 12px;font-size:16px;outline:none;transition:border-color .2s,box-shadow .2s,transform .2s}
 .ab-f input:focus{border-color:var(--mag);box-shadow:0 0 0 4px var(--mag-50);transform:translateY(-1px)}
-.ab-sel{position:relative;display:block}
-.ab-sel select{width:100%;appearance:none;-webkit-appearance:none;border:1.5px solid var(--line);border-radius:14px;background:#fff;padding:11px 36px 11px 12px;font-size:16px;color:var(--ink);outline:none;cursor:pointer;transition:border-color .2s,box-shadow .2s}
-.ab-sel select:focus{border-color:var(--mag);box-shadow:0 0 0 4px var(--mag-50)}
-.ab-sel::after{content:"";position:absolute;right:14px;top:50%;width:8px;height:8px;margin-top:-6px;border-right:2px solid var(--mag);border-bottom:2px solid var(--mag);transform:rotate(45deg);pointer-events:none}
+.ab-pick{width:100%;display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:14px;background:#fff;padding:11px 12px;font-size:16px;line-height:1.25;color:var(--ink);text-align:left;cursor:pointer;transition:border-color .2s,box-shadow .2s,transform .2s}
+.ab-pick:hover{border-color:#cfcfda}
+.ab-pick[aria-expanded=true],.ab-pick:focus-visible{outline:none;border-color:var(--mag);box-shadow:0 0 0 4px var(--mag-50)}
+.ab-pick .v{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500}
+.ab-pick .v.ph{color:#9a9aa6;font-weight:400}
+.ab-pick svg{width:18px;height:18px;flex:none;color:var(--mag);transition:transform .3s cubic-bezier(.3,1.5,.5,1)}
+.ab-pick[aria-expanded=true] svg{transform:rotate(180deg)}
+.ab-pick.got{animation:gotIt .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes gotIt{40%{transform:scale(1.03)}}
+/* district picker panel */
+.dscrim{z-index:70;background:rgba(13,13,18,.32)}
+.dsh{width:min(440px,100%);max-height:min(78vh,640px);display:flex;flex-direction:column;padding:12px 14px 10px;border-radius:26px;background:#fff;box-shadow:0 30px 80px -30px rgba(13,13,18,.45);animation:dIn .32s cubic-bezier(.2,.9,.25,1.08) both}
+@keyframes dIn{from{opacity:0;transform:translateY(16px) scale(.98)}}
+.dsh .grab{display:none;width:42px;height:5px;border-radius:5px;background:#d9d9e2;margin:2px auto 8px;flex:none}
+.dhead{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 4px 10px}
+.dhead h3{font:800 20px/1.1 "Bricolage Grotesque",Inter,sans-serif;letter-spacing:-.01em;margin:0}
+.dx{width:36px;height:36px;border-radius:50%;border:0;background:var(--soft);display:grid;place-items:center;cursor:pointer;flex:none}
+.dx svg{width:16px;height:16px}
+.dsearch{display:flex;align-items:center;gap:8px;padding:0 12px;border-radius:14px;background:#fff;border:1.5px solid var(--line);flex:none;transition:border-color .2s,box-shadow .2s}
+.dsearch:focus-within{border-color:var(--mag);box-shadow:0 0 0 4px var(--mag-50)}
+.dsearch svg{width:18px;height:18px;color:var(--muted);flex:none}
+.dsearch input{flex:1;border:0;outline:none;background:none;padding:11px 0;font-size:16px}
+.dsearch input::-webkit-search-cancel-button{-webkit-appearance:none}
+.dlist{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;margin:8px -6px 0;padding:2px 6px 6px;outline:none}
+.dopt{display:flex;align-items:center;gap:12px;width:100%;padding:11px 10px;border:0;border-radius:14px;background:none;font-size:15.5px;color:var(--ink);text-align:left;cursor:pointer;transition:background .15s;animation:dItem .3s calc(var(--i) * 18ms) ease-out both}
+@keyframes dItem{from{opacity:0;transform:translateY(6px)}}
+.dopt:hover,.dopt.act{background:var(--mag-50)}
+.dopt .lic{width:17px;height:17px;color:#c3c3ce;flex:none;transition:color .15s}
+.dopt:hover .lic,.dopt.act .lic,.dopt[aria-selected=true] .lic{color:var(--mag)}
+.dopt span{flex:1}
+.dopt .tick{width:18px;height:18px;color:var(--mag);opacity:0;transform:scale(.4);transition:opacity .2s,transform .25s cubic-bezier(.3,1.6,.5,1)}
+.dopt[aria-selected=true]{font-weight:700;color:var(--mag)}
+.dopt[aria-selected=true] .tick{opacity:1;transform:none}
+.dopt.other{margin-top:6px;border-top:1px dashed var(--line);border-radius:0 0 14px 14px;padding-top:13px}
+.dopt.other .lic{color:var(--teal)}
+.dempty{padding:12px 10px;color:var(--muted);font-size:14px}
+html.nolock,html.nolock body{overflow:hidden}
+@media (max-width:600px){
+ .dscrim{align-items:flex-end;padding:0}
+ .dsh{width:100%;max-height:82vh;border-radius:26px 26px 0 0;padding:8px 14px calc(10px + env(safe-area-inset-bottom));animation:dUp .36s cubic-bezier(.2,.9,.25,1.04) both}
+ .dsh .grab{display:block}
+ @keyframes dUp{from{transform:translateY(100%)}}
+}
+@media (prefers-reduced-motion:reduce){.dsh,.dopt,.ab-pick.got{animation:none!important}}
 .ab-other{margin-top:10px;animation:abUp .35s ease both}
 .about .err{margin:6px 0 0}
 .ab-acts{display:flex;gap:10px;align-items:center;margin-top:6px}
@@ -473,6 +513,10 @@ body.gated>*:not(nav):not(#gate):not(svg):not(#toast){visibility:hidden}
   <symbol id="c-cloud" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 10.5 3.75 3.75 0 0 1 17.25 18z"/><path d="M9 21l1-2M13 21l1-2"/></symbol>
   <symbol id="c-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9.5L5.5 20v-4H4z"/><path d="M8 9.5h8M8 12.5h5"/></symbol>
  <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.6"/></symbol>
+ <symbol id="i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5l6 6 6-6"/></symbol>
+ <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></symbol>
+ <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3z"/></symbol>
+ <symbol id="i-x2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></symbol>
  <symbol id="i-x" viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 3h3.1l-6.8 7.8L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></symbol>
   <symbol id="i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></symbol>
   <symbol id="i-card" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 10h6M7 14h10" stroke-linecap="round"/><circle cx="17" cy="9.5" r="1.5" fill="currentColor"/></symbol>
@@ -625,6 +669,14 @@ body.gated>*:not(nav):not(#gate):not(svg):not(#toast){visibility:hidden}
   <button class="cta" type="submit" id="gGo">Open the poll</button>
   </div>
  </form>
+</div>
+<div class="scrim dscrim" id="distScrim">
+ <div class="sheet glass dsh" role="dialog" aria-modal="true" aria-labelledby="dpTitle">
+  <span class="grab" aria-hidden="true"></span>
+  <div class="dhead"><h3 id="dpTitle">Choose your district</h3><button type="button" class="dx" id="dpClose" aria-label="Close"><svg><use href="#i-x2"/></svg></button></div>
+  <label class="dsearch"><svg aria-hidden="true"><use href="#i-search"/></svg><input id="dpSearch" type="search" placeholder="Search district…" autocomplete="off" enterkeyhint="done" role="combobox" aria-controls="dpList" aria-expanded="true" aria-label="Search district"></label>
+  <div class="dlist" id="dpList" role="listbox" aria-labelledby="dpTitle" tabindex="-1"></div>
+ </div>
 </div>
 <div id="toast" role="status" aria-live="polite"></div>
 
@@ -1253,12 +1305,13 @@ function aboutCard() {
     '<span class="hand ab-k">one last thing!</span>' +
     '<h3 class="ab-h">Where are you voting from?</h3>' +
     '<p class="ab-p">Both are optional. They help us show how each city voted. We never ask for your name.</p>' +
-    '<div class="ab-row"><label class="ab-f">Your district<span class="ab-sel"><select id="abDist"><option value="">Choose your district</option>' +
-      DISTRICTS.map(c => '<option>' + c + '</option>').join('') + '<option value="__other">Outside Tamil Nadu</option></select></span></label>' +
+    '<div class="ab-row"><div class="ab-f"><span id="abDistL">Your district</span><input type="hidden" id="abDist" value="">' +
+      '<button type="button" class="ab-pick" id="abPick" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="abDistL abPickV">' +
+      '<span class="v ph" id="abPickV">Choose district</span><svg aria-hidden="true"><use href="#i-down"/></svg></button></div>' +
     '<label class="ab-f">Age<input id="abAge" inputmode="numeric" maxlength="3" placeholder="e.g. 27" enterkeyhint="done"></label></div>' +
     '<label class="ab-f ab-other" hidden>Your city or country<input id="abCity" maxlength="40" autocomplete="address-level2" placeholder="e.g. Bengaluru, Dubai, Kuwait" enterkeyhint="next"></label>' +
     '<p class="err" id="abErr" role="alert"></p>' +
-    '<div class="ab-acts"><button type="button" class="cta" data-about="send"><svg aria-hidden="true"><use href="#i-pin"/></svg>Save my city</button>' +
+    '<div class="ab-acts"><button type="button" class="cta" data-about="send"><svg aria-hidden="true"><use href="#i-pin"/></svg>Save my details</button>' +
     '<button type="button" class="ghost" data-about="skip">Skip</button></div></div>';
 }
 function finishAbout(st) {
@@ -1283,7 +1336,7 @@ async function sendAbout(btn) {
     finishAbout({done: true, city, age});
     confetti(box.left + box.width / 2, box.top + box.height / 2);
     toast(city ? 'Saved! Thanks for voting from ' + city + '.' : 'Thanks for telling us!');
-  } catch (e) { btn.disabled = false; btn.lastChild.textContent = 'Save my city'; err('Couldn’t save that. Please try again.'); }
+  } catch (e) { btn.disabled = false; btn.lastChild.textContent = 'Save my details'; err('Couldn’t save that. Please try again.'); }
 }
 $('#poll').addEventListener('click', e => {
   const b = e.target.closest('[data-about]'); if (!b) return;
@@ -1304,13 +1357,59 @@ function pinTag(v, hop) {
     if (v && hop) { card.classList.remove('hop'); void card.offsetWidth; card.classList.add('hop'); }
   }
 }
-$('#poll').addEventListener('change', e => {
-  if (e.target.id !== 'abDist') return;
-  const v = e.target.value, box = document.querySelector('.ab-other');
+function onDistrict(v) {
+  const box = document.querySelector('.ab-other'), lab = $('#abPickV');
+  $('#abDist').value = v;
+  if (lab) { lab.textContent = v === '__other' ? 'Outside Tamil Nadu' : (v || 'Choose district'); lab.classList.toggle('ph', !v); }
   if (box) box.hidden = v !== '__other';
-  if (v === '__other') { pinTag(($('#abCity').value || '').trim(), false); setTimeout(() => $('#abCity').focus(), 30); }
-  else { pinTag(v, true); if (v) $('#abAge').focus(); }
+  if (v === '__other') { pinTag(($('#abCity').value || '').trim(), false); setTimeout(() => $('#abCity').focus(), 60); }
+  else pinTag(v, true);
   $('#abErr').textContent = '';
+}
+
+/* District picker: our own panel instead of the phone's plain dropdown. Slides up from the bottom on phones. */
+const dp = {open: false, act: -1, items: []};
+function dpRender(q) {
+  const list = $('#dpList'), cur = $('#abDist') ? $('#abDist').value : '', s = (q || '').trim().toLowerCase();
+  const hits = DISTRICTS.filter(d => !s || d.toLowerCase().includes(s));
+  dp.items = hits.concat(['__other']);
+  list.innerHTML = (hits.length ? '' : '<div class="dempty">No Tamil Nadu district matches “' + esc(q) + '”. Pick <b>Outside Tamil Nadu</b> to type your city.</div>') +
+    dp.items.map((d, i) => '<button type="button" role="option" class="dopt' + (d === '__other' ? ' other' : '') + '" id="dpo' + i + '" data-v="' + esc(d) + '" aria-selected="' + (d === cur) + '" style="--i:' + Math.min(i, 14) + '">' +
+      '<svg class="lic" aria-hidden="true"><use href="#' + (d === '__other' ? 'i-globe' : 'i-pin') + '"/></svg><span>' + (d === '__other' ? 'Outside Tamil Nadu' : esc(d)) + '</span>' +
+      '<svg class="tick" aria-hidden="true"><use href="#i-check"/></svg></button>').join('');
+  dp.act = -1;
+}
+function dpOpen() {
+  if (dp.open) return;
+  dp.open = true; $('#dpSearch').value = ''; dpRender('');
+  $('#distScrim').classList.add('on'); document.documentElement.classList.add('nolock');
+  const t = $('#abPick'); if (t) t.setAttribute('aria-expanded', 'true');
+  const sel = document.querySelector('#dpList .dopt[aria-selected=true]'); if (sel) sel.scrollIntoView({block: 'center'});
+  if (matchMedia('(pointer:fine)').matches) setTimeout(() => $('#dpSearch').focus(), 60); else $('#dpList').focus();
+}
+function dpClose(back) {
+  if (!dp.open) return;
+  dp.open = false; $('#distScrim').classList.remove('on'); document.documentElement.classList.remove('nolock');
+  const t = $('#abPick'); if (t) { t.setAttribute('aria-expanded', 'false'); if (back) t.focus(); }
+}
+function dpPick(v) { dpClose(false); onDistrict(v); const t = $('#abPick'); if (t && v !== '__other') { t.classList.remove('got'); void t.offsetWidth; t.classList.add('got'); } }
+function dpMove(d) {
+  const n = dp.items.length; if (!n) return;
+  dp.act = (dp.act + d + n) % n;
+  document.querySelectorAll('#dpList .dopt').forEach((b, i) => b.classList.toggle('act', i === dp.act));
+  const el = $('#dpo' + dp.act); if (el) { el.scrollIntoView({block: 'nearest'}); $('#dpSearch').setAttribute('aria-activedescendant', el.id); }
+}
+$('#poll').addEventListener('click', e => { if (e.target.closest('#abPick')) dpOpen(); });
+$('#poll').addEventListener('keydown', e => { if (e.target.id === 'abPick' && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) { e.preventDefault(); dpOpen(); } });
+$('#dpList').addEventListener('click', e => { const b = e.target.closest('.dopt'); if (b) dpPick(b.dataset.v); });
+$('#dpSearch').addEventListener('input', e => dpRender(e.target.value));
+$('#distScrim').addEventListener('click', e => { if (e.target.id === 'distScrim') dpClose(true); });
+$('#dpClose').addEventListener('click', () => dpClose(true));
+$('#distScrim').addEventListener('keydown', e => {
+  if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); dpClose(true); }
+  else if (e.key === 'ArrowDown') { e.preventDefault(); dpMove(1); }
+  else if (e.key === 'ArrowUp') { e.preventDefault(); dpMove(-1); }
+  else if (e.key === 'Enter' && e.target.id === 'dpSearch') { e.preventDefault(); const v = dp.items[dp.act >= 0 ? dp.act : 0]; if (v) dpPick(v); }
 });
 $('#poll').addEventListener('keydown', e => {
   if (e.key !== 'Enter') return;
