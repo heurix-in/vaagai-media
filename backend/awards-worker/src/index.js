@@ -26,7 +26,6 @@ export const OPTIONS = {
   'journalist': ['aravind-gunasekar', 'shabbir-ahmed', 'kannan-jeevanantham', 'savukku-shankar'],
   'content-creator': ['parithabangal', 'kaathadi-club', 'vishnu-popzz', 'vj-siddhu-vlogz'],
   'stressbuster': ['kutty-ak-annna', 'maara', 'raagh-ol'],
-  'weather-blogger': ['tamilnadu-weatherman', 'chennai-rains-comk'],
   'movie': ['baththa', 'mandaadi', 'dc', 'scene', 'blast'],
   'director': ['karthik-subburaj', 'balaji-tharaneetharan', 'arun-matheswaran', 'mathimaran', 'jithu-madhavan'],
   'actor': ['rishikanth', 'sanath', 'suriya', 'soori', 'vijay-sethupathi'],

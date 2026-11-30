@@ -68,21 +68,6 @@
               "image": "stressbuster--raagol.jpg"
             }
           ]
-        },
-        {
-          "id": "weather-blogger",
-          "title": "Favourite Independent Weather Blogger",
-          "type": "choice",
-          "options": [
-            {
-              "name": "Tamilnadu Weatherman",
-              "image": "weather-blogger--tamilnadu-weatherman.jpg"
-            },
-            {
-              "name": "Chennai Rains (COMK)",
-              "image": "weather-blogger--chennai-rains-comk.jpg"
-            }
-          ]
         }
       ]
     },

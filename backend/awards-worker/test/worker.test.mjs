@@ -76,7 +76,8 @@ await t('one device votes once in every category; "mine" restores them after a r
   const { poll } = makePoll();
   for (const c of Object.keys(OPTIONS)) assert.strictEqual((await call(poll, 'POST', '/', { pin: P, device: dev(3), cat: c, opt: OPTIONS[c][0] })).body.ok, true);
   const r = (await call(poll, 'GET', '/?pin=0000&device=' + dev(3) + '&mine=1')).body;
-  assert.strictEqual(r.total, 11); assert.strictEqual(r.voters, 1); assert.strictEqual(Object.keys(r.mine).length, 11);
+  const n = Object.keys(OPTIONS).length;
+  assert.strictEqual(r.total, n); assert.strictEqual(r.voters, 1); assert.strictEqual(Object.keys(r.mine).length, n);
   assert.deepStrictEqual((await call(poll, 'GET', '/?pin=0000&device=' + dev(4) + '&mine=1')).body.mine, {});
 });
 

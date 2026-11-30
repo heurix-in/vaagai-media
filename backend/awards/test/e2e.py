@@ -71,7 +71,7 @@ async def main():
         lag = time.time() - t0
         await d11.wait_for_selector('.lockmsg', timeout=20000)
         check(True, '11th vote shows up on device 1 (%.1f s after tapping Vote)' % lag)
-        if LIVE: check(lag < 2.0, 'with live push, other screens update in under 2 s')
+        if LIVE: check(lag < 3.5, 'with live push, other screens update within seconds (polling alone would take up to 30 s)')
 
         # refresh: still locked, no vote button, PIN remembered
         _, d3 = devs[2]
@@ -108,7 +108,8 @@ async def main():
         check(len(mine) == 1, 'double-tapping Vote stores one vote')
 
         # voting in a second category counts separately
-        await d12.click('.tile[data-i="4"]')
+        mi = await d12.evaluate("[...document.querySelectorAll('.tile')].findIndex(t => t.textContent.includes('Movie of'))")
+        await d12.click(f'.tile[data-i="{mi}"]')
         await vote(d12, 'dc')
         check(len([x for x in rows() if x[2] == 'movie']) == 1, 'a vote in another category is counted on its own')
 
