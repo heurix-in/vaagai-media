@@ -15,7 +15,9 @@
  *   POST /admin/import?key=…  {votes:[[time, device, cat, opt, fp, ua]], voters:[[time, device, city, age, voted]]}
  *
  * Every vote is one row in a SQLite table whose primary key is (device, category), so a device can
- * never have two votes in one category. All requests run one at a time inside the Durable Object, and
+ * never have two votes in one category. A second check stops the same phone voting again from a private
+ * window or after clearing its data: a vote is refused when the same phone fingerprint ("dfp", sent by the
+ * page) has already voted in that category from the same network (IPv6 /64, or the same IPv4 address). All requests run one at a time inside the Durable Object, and
  * the counts are always computed from the stored rows.
  *
  * Settings (Cloudflare dashboard → Worker → Settings → Variables): PIN (default 0000, "off" opens the
@@ -52,6 +54,15 @@ const safeEq = (a, b) => {
   if (!a || !b || a.length !== b.length) return false;
   let x = 0; for (let i = 0; i < a.length; i++) x |= a.charCodeAt(i) ^ b.charCodeAt(i); return x === 0;
 };
+/* The network a vote came from: an IPv6 /64 (one home or phone connection), or the IPv4 address. */
+export function netOf(addr) {
+  addr = String(addr || '').trim().toLowerCase();
+  if (!addr.includes(':')) return addr;
+  const [head, tail] = addr.split('::');
+  const h = head ? head.split(':') : [], t = tail !== undefined && tail ? tail.split(':') : [];
+  const full = tail !== undefined ? [...h, ...Array(Math.max(0, 8 - h.length - t.length)).fill('0'), ...t] : h;
+  return full.slice(0, 4).map((x) => (parseInt(x || '0', 16) || 0).toString(16)).join(':') + '::/64';
+}
 async function sha(s) {
   const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
   return [...new Uint8Array(d)].slice(0, 6).map((b) => b.toString(16).padStart(2, '0')).join('');
@@ -81,6 +92,10 @@ export class Poll extends DurableObject {
     this.sql.exec(`CREATE TABLE IF NOT EXISTS votes (device TEXT NOT NULL, cat TEXT NOT NULL, opt TEXT NOT NULL, t INTEGER NOT NULL,
       fp TEXT, ua TEXT, ip TEXT, src TEXT, PRIMARY KEY (device, cat))`);
     this.sql.exec(`CREATE TABLE IF NOT EXISTS voters (device TEXT PRIMARY KEY, city TEXT, age TEXT, voted INTEGER, t INTEGER, src TEXT)`);
+    for (const col of ['dfp', 'net']) {
+      try { this.sql.exec('SELECT ' + col + ' FROM votes LIMIT 1'); } catch (e) { this.sql.exec('ALTER TABLE votes ADD COLUMN ' + col + ' TEXT'); }
+    }
+    this.sql.exec('CREATE INDEX IF NOT EXISTS votes_phone ON votes (cat, dfp, net)');
     this.tally = null;
     /* Screens send "ping" to keep the connection open; answered without waking the object. */
     if (typeof this.ctx.setWebSocketAutoResponse === 'function' && typeof WebSocketRequestResponsePair === 'function') {
@@ -155,8 +170,9 @@ export class Poll extends DurableObject {
         let b;
         try { b = JSON.parse(await req.text()); } catch (e) { return json({ ok: false, error: 'bad_request' }); }
         if (!b || typeof b !== 'object') return json({ ok: false, error: 'bad_request' });
-        const ip = await sha('vaagai26|' + (req.headers.get('CF-Connecting-IP') || ''));
-        return json(b.kind === 'about' ? this.saveAbout(b) : this.vote(b, ip));
+        const addr = req.headers.get('CF-Connecting-IP') || '';
+        const ip = await sha('vaagai26|' + addr), net = await sha('vaagai26net|' + netOf(addr));
+        return json(b.kind === 'about' ? this.saveAbout(b) : this.vote(b, ip, net));
       }
       return json({ ok: false, error: 'method' }, 405);
     } catch (e) {
@@ -172,7 +188,7 @@ export class Poll extends DurableObject {
     return res;
   }
 
-  vote(b, ip) {
+  vote(b, ip, net) {
     if (!this.pinOk(b.pin)) return { ok: false, error: 'pin' };
     const dev = b.device, cat = String(b.cat || ''), opt = String(b.opt || '');
     if (!devOk(dev)) return { ok: false, error: 'device' };
@@ -185,8 +201,14 @@ export class Poll extends DurableObject {
       if (!r.ok) r.error = 'already_voted';
       return r;
     }
-    this.sql.exec('INSERT INTO votes (device, cat, opt, t, fp, ua, ip, src) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
-      dev, cat, opt, Date.now(), String(b.fp || '').slice(0, 16), String(b.ua || '').slice(0, 160), ip || '', 'live');
+    const dfp = typeof b.dfp === 'string' && /^[a-f0-9]{16,64}$/.test(b.dfp) ? b.dfp : '';
+    if (dfp && net) {
+      /* Same phone, same network, new device ID (private window, cleared data): the first vote stands. */
+      const same = this.sql.exec('SELECT opt FROM votes WHERE cat = ? AND dfp = ? AND net = ? LIMIT 1', cat, dfp, net).toArray()[0];
+      if (same) return { ...this.getTally(), ok: false, error: 'same_phone', pick: same.opt };
+    }
+    this.sql.exec('INSERT INTO votes (device, cat, opt, t, fp, ua, ip, src, dfp, net) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
+      dev, cat, opt, Date.now(), String(b.fp || '').slice(0, 16), String(b.ua || '').slice(0, 160), ip || '', 'live', dfp, net || '');
     this.changed();
     return { ...this.getTally(), ok: true, pick: opt, mine: this.mine(dev) };
   }
@@ -240,8 +262,8 @@ export class Poll extends DurableObject {
       rows = [['Time (IST)', 'Device', 'City', 'Age', 'Categories voted', 'Source']];
       for (const r of this.sql.exec('SELECT * FROM voters ORDER BY t').toArray()) rows.push([ist(r.t), r.device, r.city, r.age, r.voted, r.src]);
     } else {
-      rows = [['Time (IST)', 'Device', 'Category', 'Option', 'Browser check', 'Network check', 'Source', 'Browser']];
-      for (const r of this.sql.exec('SELECT * FROM votes ORDER BY t').toArray()) rows.push([ist(r.t), r.device, r.cat, r.opt, r.fp, r.ip, r.src, r.ua]);
+      rows = [['Time (IST)', 'Device', 'Category', 'Option', 'Browser check', 'Network check', 'Phone check', 'Source', 'Browser']];
+      for (const r of this.sql.exec('SELECT * FROM votes ORDER BY t').toArray()) rows.push([ist(r.t), r.device, r.cat, r.opt, r.fp, r.ip, (r.dfp || '').slice(0, 12), r.src, r.ua]);
     }
     return new Response(rows.map((r) => r.map(csvCell).join(',')).join('\n') + '\n', { headers: { 'Content-Type': 'text/csv; charset=utf-8', 'Cache-Control': 'no-store' } });
   }

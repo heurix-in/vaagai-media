@@ -460,6 +460,15 @@ html.nolock,html.nolock body{overflow:hidden}
 @keyframes pickPop{40%{transform:scale(1.025)}}
 @media (prefers-reduced-motion:reduce){.opt.pend .fill,.opt.pend.mine{animation:none}}
 
+/* private-window notice (shown instead of the Vote button) */
+.privnote{display:flex;gap:12px;align-items:flex-start;margin-top:18px;padding:14px 16px;border-radius:20px;background:var(--mag-50);border:1px solid rgba(209,0,105,.18);animation:abUp .4s ease both}
+.privnote>svg{width:22px;height:22px;flex:none;color:var(--mag);margin-top:2px}
+.privnote b{display:block;font-size:15.5px}
+.privnote span{display:block;color:#6b3550;font-size:13.5px;line-height:1.45;margin-top:2px}
+.pacts{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.pacts .ghost{min-height:40px;padding:8px 14px;font-size:14px}
+.plink{background:none;border:0;padding:6px 2px;font-size:13px;color:var(--muted);text-decoration:underline;cursor:pointer}
+
 /* PIN gate (early access) */
 .gate{z-index:60;background:rgba(255,255,255,.5)}
 body.gated>*:not(nav):not(#gate):not(svg):not(#toast){visibility:hidden}
@@ -810,7 +819,7 @@ function renderVote() {
     '<button type="button" class="opt" role="radio" data-id="' + esc(o.id) + '" aria-checked="' + (pick === o.id) + '">' + avatar(o) +
     '<span class="txt"><b>' + esc(o.name) + '</b>' + (o.sub ? '<span class="sub2">' + esc(o.sub) + '</span>' : (safeHandle(o.handle) ? '<small>@' + esc(o.handle) + '</small>' : '')) + '</span>' +
     '<span class="radio"><svg><use href="#i-check"/></svg></span></button>').join('') + '</div>' +
-    '<button type="button" class="cta" id="voteBtn"></button>';
+    (S.privateBlock ? privateNote() : '<button type="button" class="cta" id="voteBtn"></button>');
   updateVoteBtn();
 }
 function updateVoteBtn() {
@@ -914,7 +923,7 @@ async function vote() {
       S.myDoc = body;
       const c = S.counts[q.id] = S.counts[q.id] || {}; c[pick] = (c[pick] || 0) + 1;
     } else if (S.mode === 'remote') {
-      const body = {pin: PIN, device: DEVICE, cat: q.id, opt: pick, fp: FP, ua: navigator.userAgent};
+      const body = {pin: PIN, device: DEVICE, cat: q.id, opt: pick, fp: FP, dfp: PHONE, ua: navigator.userAgent};
       let res;
       renderPending(q, pick);
       /* The server ignores a repeat of the same vote, so retrying after a dropped connection can't count it twice. */
@@ -924,11 +933,11 @@ async function vote() {
         const err = res && res.error;
         clearPending();
         if (err === 'pin') { S.busy = false; lockOut(); return; }
-        if (err === 'already_voted' && optOf(q, res.pick)) {
+        if ((err === 'already_voted' || err === 'same_phone') && optOf(q, res.pick)) {
           applyTally(res);
           S.mine[q.id] = res.pick; lock[q.id] = res.pick; LS.set(lockKey(), lock);
           S.busy = false; renderCard(); renderRail();
-          toast('This device has already voted in this category.'); return;
+          toast(err === 'same_phone' ? 'This phone has already voted in this category.' : 'This device has already voted in this category.'); return;
         }
         if (err === 'closed') { S.busy = false; toast('Voting has closed.'); refresh(false); renderCard(); return; }
         throw {code: err === 'busy' ? 'busy' : 'server'};
@@ -1417,6 +1426,61 @@ $('#poll').addEventListener('keydown', e => {
   if (e.target.id === 'abAge') { e.preventDefault(); const b = document.querySelector('[data-about=send]'); if (b) sendAbout(b); }
 });
 
+/* ---------- fair voting: one phone, one vote per category ---------- */
+/* A fingerprint of the phone itself (screen, graphics, language, time zone). It stays the same in a private
+   window or after clearing data, so the server can refuse a second vote from the same phone on the same network. */
+let PHONE = '';
+async function phoneId() {
+  const parts = [Math.min(screen.width, screen.height) + 'x' + Math.max(screen.width, screen.height), screen.colorDepth, window.devicePixelRatio,
+    (Intl.DateTimeFormat().resolvedOptions() || {}).timeZone, (navigator.languages || [navigator.language]).join(','),
+    navigator.hardwareConcurrency, navigator.deviceMemory, navigator.maxTouchPoints, navigator.platform];
+  try {
+    const c = document.createElement('canvas'); c.width = 240; c.height = 60;
+    const x = c.getContext('2d'); x.textBaseline = 'top'; x.font = '16px Arial';
+    x.fillStyle = '#d10069'; x.fillRect(2, 2, 100, 20); x.fillStyle = '#0e9f8a'; x.fillText('Vaagai வாகை 2026 ✓', 4, 6);
+    x.strokeStyle = 'rgba(47,107,255,.6)'; x.beginPath(); x.arc(190, 30, 18, 0, Math.PI * 1.6); x.stroke();
+    parts.push(c.toDataURL());
+  } catch (e) {}
+  try {
+    const g = document.createElement('canvas').getContext('webgl');
+    const d = g && g.getExtension('WEBGL_debug_renderer_info');
+    if (g) parts.push(d ? g.getParameter(d.UNMASKED_VENDOR_WEBGL) + '|' + g.getParameter(d.UNMASKED_RENDERER_WEBGL) : String(g.getParameter(g.RENDERER)));
+  } catch (e) {}
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(parts.join('||')));
+  return Array.from(new Uint8Array(buf).slice(0, 16), b => b.toString(16).padStart(2, '0')).join('');
+}
+/* Private / incognito window check (browsers give private windows a small, temporary storage area). */
+async function isPrivateWindow() {
+  const ua = navigator.userAgent;
+  try {
+    if (/Firefox|FxiOS/.test(ua)) {
+      if (navigator.storage && navigator.storage.getDirectory) { try { await navigator.storage.getDirectory(); return false; } catch (e) { return true; } }
+      return false;
+    }
+    if (/Safari/.test(ua) && !/Chrome|Chromium|CriOS|EdgiOS|Edg\//.test(ua)) {
+      if (navigator.storage && navigator.storage.getDirectory) { try { await navigator.storage.getDirectory(); return false; } catch (e) { return /unknown transient reason/i.test(String(e && e.message)); } }
+      return false;
+    }
+    if (navigator.storage && navigator.storage.estimate) {
+      const q = (await navigator.storage.estimate()).quota || 0;
+      const lim = (performance.memory && performance.memory.jsHeapSizeLimit) || 1073741824;
+      return q > 0 && q < lim * 2;
+    }
+  } catch (e) {}
+  return false;
+}
+const NPK = 'vaagai26:notPrivate';
+function privateNote() {
+  return '<div class="privnote" role="note"><svg aria-hidden="true"><use href="#i-lock"/></svg><div>' +
+    '<b>Please vote in your normal browser</b><span>This looks like a private (incognito) window. To keep the awards fair, voting is switched off here. Open vaagaimedia.in/awards in a normal window to vote.</span>' +
+    '<div class="pacts"><button type="button" class="ghost" data-copy="' + esc(SHARE_URL) + '"><svg><use href="#i-link"/></svg>Copy link</button>' +
+    '<button type="button" class="plink" data-notprivate>I’m not in a private window</button></div></div></div>';
+}
+$('#poll').addEventListener('click', e => {
+  if (!e.target.closest('[data-notprivate]')) return;
+  LS.set(NPK, 1); S.privateBlock = false; renderCard();
+});
+
 /* ---------- live site: PIN gate + Vaagai voting server ---------- */
 const API = "https://vaagai-awards.vaagai-entertainment.workers.dev";
 const PINK = 'vaagai26:pin', DEVK = 'vaagai26:deviceId';
@@ -1588,6 +1652,9 @@ async function startRemoteGate() {
   $('#gLogo').src = LOGO;
   document.body.classList.add('gated'); $('#gate').classList.add('on'); $('#gForm').dataset.state = 'loading';
   DEVICE = await deviceId();
+  const late = (ms, v) => new Promise(r => setTimeout(() => r(v), ms));
+  const [phone, priv] = await Promise.all([Promise.race([phoneId().catch(() => ''), late(2500, '')]), Promise.race([isPrivateWindow(), late(2500, false)])]);
+  PHONE = phone; S.privateBlock = !!priv && !LS.get(NPK);
   const saved = LS.get(PINK), p = typeof saved === 'string' && /^\d{4}$/.test(saved) ? saved : '';
   try {
     const r = await api({a: 'check', pin: p, t: Date.now()});

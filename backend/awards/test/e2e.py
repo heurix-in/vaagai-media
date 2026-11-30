@@ -14,8 +14,14 @@ def check(cond, msg):
     ok += 1; print('ok ', msg)
 def rows(): return json.loads(urllib.request.urlopen(API + '/__rows').read())
 
-async def open_dev(b, errs):
-    ctx = await b.new_context(viewport={'width': 420, 'height': 900})
+NEXT = [0]
+async def open_dev(b, errs, same_as=None, private_ok=True):
+    # each simulated phone gets its own screen size, so the phone check sees different phones
+    if same_as is None: NEXT[0] += 1; n = NEXT[0]
+    else: n = same_as
+    ctx = await b.new_context(viewport={'width': 420, 'height': 900}, screen={'width': 360 + n, 'height': 800})
+    ctx.n = n
+    if private_ok: await ctx.add_init_script("try { localStorage.setItem('vaagai26:notPrivate', '1') } catch (e) {}")
     pg = await ctx.new_page()
     pg.on('pageerror', lambda e: errs.append(str(e)))
     await pg.goto(PAGE)
@@ -158,6 +164,19 @@ async def main():
         await d13.click('[data-about=skip]')
         await d13.wait_for_function("!document.querySelector('#about')", timeout=5000)
         check(len(json.loads(urllib.request.urlopen(API + '/__voters').read())) == 1, 'Skip saves nothing')
+
+        # the incognito trick: same phone, new private window -> refused by the server
+        cp, dp = await open_dev(b, errs, same_as=c1.n)
+        await unlock(dp)
+        await dp.click('button.opt[data-id="kannan-jeevanantham"]'); await dp.click('#voteBtn')
+        await dp.wait_for_selector('.lockmsg', timeout=20000)
+        check('already voted' in (await dp.text_content('#toast')) and len([x for x in rows() if x[2] == 'journalist']) == 12,
+              'same phone in a new private window cannot vote again (count unchanged)')
+        cq, dq = await open_dev(b, errs, private_ok=False)
+        await unlock(dq)
+        check(await dq.is_visible('.privnote') and await dq.query_selector('#voteBtn') is None, 'a private window sees "vote in your normal browser" instead of the Vote button')
+        await dq.click('[data-notprivate]')
+        check(await dq.is_visible('#voteBtn'), '"I\'m not in a private window" brings the Vote button back')
 
         # PIN change locks everyone out
         urllib.request.urlopen(API + '/__setpin?pin=5555')

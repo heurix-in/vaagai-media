@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import url from 'node:url';
-import { OPTIONS, Poll, worker, makePoll, fakeSocket, call } from './harness.mjs';
+import { OPTIONS, Poll, worker, makePoll, fakeSocket, call, netOf } from './harness.mjs';
 
 const here = path.dirname(url.fileURLToPath(import.meta.url));
 let pass = 0;
@@ -196,6 +196,45 @@ await t('owner summary: totals, cities (merged regardless of case), age groups, 
   assert.strictEqual(s.recent.length, 4); assert.strictEqual(s.lastHour, 4); assert.strictEqual(s.pin, 'on');
   assert.strictEqual((await call(poll, 'GET', '/ws?key=k-123456789')).status, 426, 'owner key accepted for live updates (needs a real WebSocket)');
   assert.strictEqual((await call(poll, 'GET', '/ws?key=wrong', undefined, { Upgrade: 'websocket' })).status, 403);
+});
+
+await t('same phone on the same network cannot vote again from a private window or with cleared data', async () => {
+  const { poll, db } = makePoll();
+  const phone = 'a'.repeat(32), other = 'b'.repeat(32);
+  const home = { 'CF-Connecting-IP': '2405:201:e01c:9a7b:1111:2222:3333:4444' }, homeToo = { 'CF-Connecting-IP': '2405:201:e01c:9a7b::99' };
+  assert.strictEqual((await call(poll, 'POST', '/', { pin: P, device: dev(1), cat: 'movie', opt: 'dc', dfp: phone }, home)).body.ok, true);
+  const again = (await call(poll, 'POST', '/', { pin: P, device: dev(2), cat: 'movie', opt: 'blast', dfp: phone }, homeToo)).body;
+  assert.strictEqual(again.ok, false); assert.strictEqual(again.error, 'same_phone'); assert.strictEqual(again.pick, 'dc');
+  assert.strictEqual((await call(poll, 'POST', '/', { pin: P, device: dev(2), cat: 'song', opt: 'radhimaa', dfp: phone }, homeToo)).body.ok, true, 'other categories are fine');
+  assert.strictEqual((await call(poll, 'POST', '/', { pin: P, device: dev(3), cat: 'movie', opt: 'blast', dfp: other }, home)).body.ok, true, 'a different phone on the same Wi-Fi can vote');
+  assert.strictEqual((await call(poll, 'POST', '/', { pin: P, device: dev(4), cat: 'movie', opt: 'blast', dfp: phone }, { 'CF-Connecting-IP': '49.36.10.20' })).body.ok, true, 'same phone model on another network can vote');
+  assert.strictEqual((await call(poll, 'POST', '/', { pin: P, device: dev(5), cat: 'movie', opt: 'blast', dfp: phone }, { 'CF-Connecting-IP': '49.36.10.20' })).body.error, 'same_phone');
+  assert.strictEqual(db.prepare("SELECT COUNT(*) n FROM votes WHERE cat = 'movie'").get().n, 3);
+  assert.strictEqual((await call(poll, 'POST', '/', { pin: P, device: dev(6), cat: 'movie', opt: 'blast' }, home)).body.ok, true, 'old pages without a phone check still work');
+});
+
+await t('upgrading the live database (made before the phone check) keeps every vote', async () => {
+  const file = path.join(os.tmpdir(), 'vaagai-old-' + Date.now() + '.db');
+  const { DatabaseSync } = await import('node:sqlite');
+  const old = new DatabaseSync(file);
+  old.exec(`CREATE TABLE votes (device TEXT NOT NULL, cat TEXT NOT NULL, opt TEXT NOT NULL, t INTEGER NOT NULL, fp TEXT, ua TEXT, ip TEXT, src TEXT, PRIMARY KEY (device, cat))`);
+  old.exec(`CREATE TABLE voters (device TEXT PRIMARY KEY, city TEXT, age TEXT, voted INTEGER, t INTEGER, src TEXT)`);
+  for (let i = 0; i < 5; i++) old.prepare("INSERT INTO votes VALUES (?, 'movie', 'dc', 1, '', '', '', 'live')").run(dev(i));
+  old.close();
+  const a = makePoll({}, file);
+  assert.strictEqual((await call(a.poll, 'GET', '/?pin=0000')).body.counts.movie.dc, 5);
+  assert.strictEqual((await call(a.poll, 'POST', '/', { pin: P, device: dev(9), cat: 'movie', opt: 'dc', dfp: 'c'.repeat(32) }, { 'CF-Connecting-IP': '1.2.3.4' })).body.ok, true);
+  a.db.close();
+  const b = makePoll({}, file);
+  assert.strictEqual((await call(b.poll, 'GET', '/?pin=0000')).body.counts.movie.dc, 6, 'a second start after the upgrade is fine too');
+  b.db.close(); fs.unlinkSync(file);
+});
+
+await t('network id: IPv6 grouped by /64, IPv4 kept whole', () => {
+  assert.strictEqual(netOf('2405:201:e01c:9a7b:1111:2222:3333:4444'), netOf('2405:201:e01c:9a7b::1'));
+  assert.notStrictEqual(netOf('2405:201:e01c:9a7b::1'), netOf('2405:201:e01c:9a7c::1'));
+  assert.strictEqual(netOf('::1'), '0:0:0:0::/64');
+  assert.strictEqual(netOf('49.36.10.20'), '49.36.10.20');
 });
 
 console.log('\n' + pass + ' Cloudflare server checks passed');

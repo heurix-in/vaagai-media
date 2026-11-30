@@ -13,7 +13,7 @@ fs.writeFileSync(tmp, src);
 const mod = await import(url.pathToFileURL(tmp).href + '?v=' + Date.now());
 fs.unlinkSync(tmp);
 
-export const { OPTIONS, Poll } = mod;
+export const { OPTIONS, Poll, netOf } = mod;
 export const worker = mod.default;
 
 export function makeSql(db) {
