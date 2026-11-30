@@ -58,10 +58,13 @@ Rules live in **`config/categories.json`**. It's editable and hot-reloaded: save
 
 - Each category has `slug`, `name`, `taName` (the Tamil label), `color`, `weight`, `en` (English keywords) and `ta` (Tamil keywords).
 - `en` keywords match whole words or phrases, case-insensitive, and hashtags count. Start a keyword with `=` to make it case-sensitive (`=US`, `=CM`).
-- `ta` keywords match as substrings, so stems like `அமைச்சர்` also catch suffixed forms.
-- Scoring: `weight × (1 + log2(hits))`. The top score becomes the primary category, and up to 3 more become secondary tags, so a story can also appear on other category pages.
-  Geographic categories (Tamil Nadu, India) have lower weights, so topical ones like Politics or Crime win the primary slot.
-- If nothing matches, the post goes to the `fallback` category (`india`).
+- Start a keyword with `~` to mark it **weak**: an ambiguous everyday word (`~baby`, `~court`, `~minister`, `~tender`). A weak word counts half, and a category needs one full point of evidence to win (one strong word, or two weak ones), so one weak word can never decide a story's category on its own. Put specific words (`dengue`, `bail`, `heavy rain`) as strong and generic ones as weak.
+- `ta` keywords match as substrings, so stems like `அமைச்சர்` also catch suffixed forms (`~` works here too).
+- One mention counts once: if keywords overlap (`CM Joseph Vijay` = `=CM` + `joseph vijay` + `vijay`), only the longest match is counted.
+- Scoring: `weight × (1 + log2(evidence))`. The top score becomes the primary category, and up to 3 more become secondary tags, so a story can also appear on other category pages.
+  Geographic categories (Tamil Nadu, India, World) have lower weights and a `maxEvidence` cap, so a pile of place names can't outrank a real topic like Politics or Crime.
+- If nothing matches, breaking posts (starting with the siren emoji) go to `fallback` (`india`) and plain posts such as quotes and jokes go to `fallbackPlain` (`lifestyle`).
+- **Regression tests:** `npm test` checks `config/classifier-tests.json` (post text -> expected category). When you spot a wrongly categorised post, add it there, fix the keywords, and run the test so it stays fixed.
 - **AI hook:** set `CLASSIFIER=ai` and implement `classifyWithModel()` in `lib/classifiers/ai.js`. It falls back to keywords until you do. No paid service is called by default.
 - To re-run the classifier by hand: `npm run recategorize`.
 

@@ -8,7 +8,8 @@
   "scripts": {
     "start": "node server.js",
     "fetch": "node scripts/fetch-once.js",
-    "recategorize": "node scripts/recategorize.js"
+    "recategorize": "node scripts/recategorize.js",
+    "test": "node scripts/test-classifier.js"
   },
   "engines": { "node": ">=18" },
   "license": "UNLICENSED"

@@ -1,0 +1,161 @@
+{
+  "_note": "Regression tests for the category rules. Each case is a post text and the category it must get. Run: node scripts/test-classifier.js (or npm test). When you spot a wrongly-categorised post, add it here, fix the rules in categories.json, and the test keeps it fixed.",
+  "cases": [
+    {
+      "text": "🚨 Visuals of a baby elephant climbing stairs and reaches the first floor of residential quarters at an Army camp in Assam",
+      "expect": "india"
+    },
+    {
+      "text": "🚨 A 14-year-old boy staying at a private hostel in Tiruvannamalai has alleged that a male hostel warden sexually assaulted him. He was admitted to hospital for treatment.",
+      "expect": "crime"
+    },
+    {
+      "text": "🚨 A 28-year-old man from Odisha was found hanging in a coach of the Chemmozhi Express at Erode. His body was sent to the hospital.",
+      "expect": "crime"
+    },
+    {
+      "text": "🚨 Chennai logged 1,290 dengue cases in September, more than double August's 605, the state health department said",
+      "expect": "health"
+    },
+    {
+      "text": "🚨 TN Health Minister Arunraj stated that the dengue fever vaccine has been introduced in Kadayanallur for the first time",
+      "expect": "health"
+    },
+    {
+      "text": "🚨 Pregnant woman and unborn child died in Coimbatore PHC. Family claims the doctor left the PHC",
+      "expect": "health"
+    },
+    {
+      "text": "🚨 Community baby shower in Royapuram: 103 pregnant women received flowers, fruits and sarees",
+      "expect": "health"
+    },
+    {
+      "text": "🚨 Storage in Tamil Nadu's 90 dams are about 34%, with 63 reservoirs below a quarter full, tightening drinking-water outlook",
+      "expect": "tamil-nadu"
+    },
+    {
+      "text": "🚨 Prolonged power outage on PN Road in Tiruppur has left residents frustrated and upset.",
+      "expect": "tamil-nadu"
+    },
+    {
+      "text": "🚨 B Tech student dies in Ennore sea after being swept away by a giant wave while swimming with friends",
+      "expect": "crime"
+    },
+    {
+      "text": "🚨 Microsoft is DOWN! Employees are unable to send or receive outlook emails worldwide.",
+      "expect": "technology"
+    },
+    {
+      "text": "🚨 Anthropic's AI model Claude submitted a false homicide tip to a Philadelphia police website during testing",
+      "expect": "technology"
+    },
+    {
+      "text": "🚨 𝕏 users can now share up to 20 photos in a single post, ending the platform's decade-long limit of just 4 photos.",
+      "expect": "technology"
+    },
+    {
+      "text": "🚨 Verstappen wins rain-hit GP: Max Verstappen won the chaotic Bahrain Grand Prix",
+      "expect": "sports"
+    },
+    {
+      "text": "🚨 India moves to 4th position at Asian Games 2026 Medal Tally.",
+      "expect": "sports"
+    },
+    {
+      "text": "🚨 Locals welcome CRPF personnel with flower showers as they arrive in Madurai amid the ongoing Karthigai Deepam row",
+      "expect": "tamil-nadu"
+    },
+    {
+      "text": "🚨 Tamil Nadu releases a historic five-volume record documenting Great Trigonometrical Survey stations",
+      "expect": "tamil-nadu"
+    },
+    {
+      "text": "🚨 Heavy rainfall warning issued for the Nilgiris, Coimbatore, Tenkasi, Thoothukudi, Tirunelveli and Kanniyakumari districts",
+      "expect": "weather"
+    },
+    {
+      "text": "🚨 #ChennaiRains UPDATE: One more intense spell to happen across Chennai",
+      "expect": "weather"
+    },
+    {
+      "text": "🚨 Jailer 2 trailer, featuring Superstar Rajinikanth in the lead, crosses 1 Million+ views within 20 minutes",
+      "expect": "cinema"
+    },
+    {
+      "text": "🚨 John Doe, a crime thriller starring Arjun Das, is reportedly planned for a November 13 release.",
+      "expect": "cinema"
+    },
+    {
+      "text": "🚨 Netflix plans to cut around 6% of its workforce, eliminating nearly 1,000 jobs",
+      "expect": "business"
+    },
+    {
+      "text": "🚨 Gold and silver prices are dropping sharply. In India, gold is expected to fall below ₹1 lakh per sovereign",
+      "expect": "business"
+    },
+    {
+      "text": "🚨 Surat businessman gifts ₹1 lakh Diwali bonus to each of his 20 employees",
+      "expect": "business"
+    },
+    {
+      "text": "🚨 Aavin hikes prices of ghee, butter, curd and other products by up to 25% from today. Milk prices unchanged.",
+      "expect": "food"
+    },
+    {
+      "text": "🚨 Roja Biriyani Restaurant introduced BOOST PAROTTA, made using Boost and Milk",
+      "expect": "food"
+    },
+    {
+      "text": "🚨 Zomato warehouse manager in Bangalore told workers to learn Hindi or quit their jobs. He later apologised",
+      "expect": "india"
+    },
+    {
+      "text": "🚨 A horse's hair in United States earned her a Guinness World Record when her tail was measured",
+      "expect": "lifestyle"
+    },
+    {
+      "text": "🚨 Fire breaks out at a private company building near Teynampet Metro, reportedly due to an electrical short circuit.",
+      "expect": "tamil-nadu"
+    },
+    {
+      "text": "🚨 Court grants police 3 days' custody of former DMK minister Anbil Mahesh",
+      "expect": "crime"
+    },
+    {
+      "text": "🚨 ₹100-crore school bribery probe involving Anbil Mahesh intensifies: Police freeze 49 bank accounts",
+      "expect": "crime"
+    },
+    {
+      "text": "🚨 Horrific attack at a school in Anantapur: a 21-year-old armed with a chainsaw stormed in",
+      "expect": "crime"
+    },
+    {
+      "text": "🚨 CM Joseph Vijay expands the free bus travel scheme for women",
+      "expect": "politics"
+    },
+    {
+      "text": "🚨 MK Stalin's day. That's it. That's the tweet.",
+      "expect": "politics"
+    },
+    {
+      "text": "🚨 Rajmohan mocks DMK. Sings, \"Nee Sooriyan, Naan Thaamarai\" song.",
+      "expect": "politics"
+    },
+    {
+      "text": "🚨 Tiger Shroff escaped unhurt after three men on a motorcycle opened fire at his car. Gunshots fired.",
+      "expect": "crime"
+    },
+    {
+      "text": "🚨 Tamil Nadu Government has approved ₹60 crore annually to maintain cleanliness in police stations",
+      "expect": "tamil-nadu"
+    },
+    {
+      "text": "you are allowed to rest without giving up.",
+      "expect": "lifestyle"
+    },
+    {
+      "text": "🚨 Photographer captured a rare red lightning phenomenon above a village in France",
+      "expect": "world"
+    }
+  ]
+}
