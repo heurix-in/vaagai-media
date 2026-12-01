@@ -17,14 +17,14 @@
 
 var OPTIONS = {
   'journalist': ['aravind-gunasekar', 'shabbir-ahmed', 'kannan-jeevanantham', 'savukku-shankar', 'kishore-k-swamy'],
-  'content-creator': ['parithabangal', 'kaathadi-club', 'vishnu-popzz', 'vj-siddhu-vlogz'],
+  'content-creator': ['parithabangal', 'kaathadi-club', 'irfans-view', 'vj-siddhu-vlogz', 'nrfm-vlogs'],
   'stressbuster': ['kutty-ak-annna', 'maara', 'raagh-ol'],
   'movie': ['baththa', 'mandaadi', 'dc', 'scene', 'blast'],
   'director': ['karthik-subburaj', 'balaji-tharaneetharan', 'arun-matheswaran', 'mathimaran', 'jithu-madhavan'],
   'actor': ['rishikanth', 'sanath', 'suriya', 'soori', 'vijay-sethupathi'],
   'actress': ['nazriya', 'preity-mukundhan', 'mamitha-baiju', 'anishma-anilkumar', 'radhika-sarathkumar'],
-  'song': ['chellame-magale', 'raga-of-revenge', 'radhimaa', 'pattampoochi'],
-  'movie-reviewer': ['trendswood', 'prashanth-rangasamy', 'chrissuccess', 'blue-sattai-maaran'],
+  'song': ['chellame-magale', 'raga-of-revenge', 'radhimaa', 'pavazhamalli', 'neelothi'],
+  'movie-reviewer': ['baradwaj-rangan', 'trendswood', 'prashanth-rangasamy', 'chrissuccess', 'blue-sattai-maaran'],
   'tvk-debut': ['outstanding', 'very-good', 'good', 'average', 'disappointing']
 };
 var DEFAULT_CLOSES = '2026-12-31T23:59:00+05:30';

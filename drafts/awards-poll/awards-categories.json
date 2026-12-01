@@ -45,12 +45,16 @@
               "image": "content-creator--kaathadi-club.jpg"
             },
             {
-              "name": "Vishnu Popzz",
-              "image": "content-creator--vishnu-popzz.jpg"
+              "name": "Irfan’s View",
+              "image": "content-creator--irfans-view.jpg"
             },
             {
               "name": "VJ Siddhu Vlogz",
               "image": "content-creator--vj-siddhu-vlogz.jpg"
+            },
+            {
+              "name": "NRFM Vlogs",
+              "image": "content-creator--nrfm-vlogs.jpg"
             }
           ]
         },
@@ -204,8 +208,12 @@
               "image": "song--muthumani.jpg"
             },
             {
-              "name": "Pattampoochi",
-              "image": "song--pattampoochi.jpg"
+              "name": "Pavazhamalli",
+              "image": "song--pavazhamalli.jpg"
+            },
+            {
+              "name": "Neelothi",
+              "image": "song--neelothi.jpg"
             }
           ]
         },
@@ -214,6 +222,10 @@
           "title": "Favourite Movie Reviewer / Influencer",
           "type": "choice",
           "options": [
+            {
+              "name": "Baradwaj Rangan",
+              "image": "movie-reviewer--baradwaj-rangan.jpg"
+            },
             {
               "name": "Trendswood",
               "image": "movie-reviewer--trendswood.jpg"
