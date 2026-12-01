@@ -119,7 +119,7 @@
     },
     {
       "text": "🚨 Court grants police 3 days' custody of former DMK minister Anbil Mahesh",
-      "expect": "crime"
+      "expect": "politics"
     },
     {
       "text": "🚨 ₹100-crore school bribery probe involving Anbil Mahesh intensifies: Police freeze 49 bank accounts",
@@ -168,6 +168,22 @@
     {
       "text": "🚨 Two killed in road accident near Tindivanam, police register case",
       "expect": "infrastructure"
+    },
+    {
+      "text": "🚨 Kishore K Swamy questions why DMK did not make a special NEET exemption for Tamil Nadu a condition for supporting the Centre, says in interview",
+      "expect": "politics"
+    },
+    {
+      "text": "🚨 BJP leaders held a meeting in Chennai; two arrested after clash outside the venue, police say",
+      "expect": "politics"
+    },
+    {
+      "text": "🚨 NEET aspirants in Tamil Nadu protest outside the Education Ministry; police detain several",
+      "expect": "politics"
+    },
+    {
+      "text": "🚨 TVK, PMK and VCK leaders attend the all-party meeting on flood relief",
+      "expect": "politics"
     }
   ]
 }
