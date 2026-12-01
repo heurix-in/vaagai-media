@@ -35,7 +35,7 @@
     },
     {
       "text": "🚨 Prolonged power outage on PN Road in Tiruppur has left residents frustrated and upset.",
-      "expect": "tamil-nadu"
+      "expect": "infrastructure"
     },
     {
       "text": "🚨 B Tech student dies in Ennore sea after being swept away by a giant wave while swimming with friends",
@@ -156,6 +156,18 @@
     {
       "text": "🚨 Photographer captured a rare red lightning phenomenon above a village in France",
       "expect": "world"
+    },
+    {
+      "text": "🚨 Chennai plans a major OMR road upgrade to tackle recurring monsoon floods. The 20-km project will raise the main road and address drainage issues.",
+      "expect": "infrastructure"
+    },
+    {
+      "text": "🚨 Heavy rain lashes Chennai; waterlogging on several roads in Velachery and T Nagar",
+      "expect": "infrastructure"
+    },
+    {
+      "text": "🚨 Two killed in road accident near Tindivanam, police register case",
+      "expect": "infrastructure"
     }
   ]
 }
