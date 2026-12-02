@@ -220,6 +220,22 @@
     {
       "text": "🚨 Madras High Court orders police to register a case filed against the accused, who allegedly cheated several investors",
       "expect": "crime"
+    },
+    {
+      "text": "🚨 TVK functionary Christopher arrested for allegedly sexually harassing a college student near Thuckalay in Kanyakumari",
+      "expect": "crime"
+    },
+    {
+      "text": "🚨 DMK councillor arrested after clash with police outside the station",
+      "expect": "crime"
+    },
+    {
+      "text": "🚨 TVK functionary appointed as district secretary after the party meeting in Chennai",
+      "expect": "politics"
+    },
+    {
+      "text": "🚨 TVK government announces new scheme for farmers; Chief Minister says details soon",
+      "expect": "politics"
     }
   ]
 }
