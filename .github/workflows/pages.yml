@@ -34,6 +34,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      - name: Check category rules (reported, does not block the news update)
+        continue-on-error: true
+        run: node scripts/test-classifier.js
       - name: Fonts (Fontsource, OFL)
         run: bash scripts/fetch-fonts.sh
       - name: Restore previous posts from the live site

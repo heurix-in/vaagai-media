@@ -35,7 +35,7 @@
     },
     {
       "text": "🚨 Prolonged power outage on PN Road in Tiruppur has left residents frustrated and upset.",
-      "expect": "infrastructure"
+      "expect": "energy"
     },
     {
       "text": "🚨 B Tech student dies in Ennore sea after being swept away by a giant wave while swimming with friends",
@@ -87,7 +87,7 @@
     },
     {
       "text": "🚨 Netflix plans to cut around 6% of its workforce, eliminating nearly 1,000 jobs",
-      "expect": "business"
+      "expect": "jobs"
     },
     {
       "text": "🚨 Gold and silver prices are dropping sharply. In India, gold is expected to fall below ₹1 lakh per sovereign",
@@ -111,7 +111,7 @@
     },
     {
       "text": "🚨 A horse's hair in United States earned her a Guinness World Record when her tail was measured",
-      "expect": "lifestyle"
+      "expect": "interesting-viral"
     },
     {
       "text": "🚨 Fire breaks out at a private company building near Teynampet Metro, reportedly due to an electrical short circuit.",
@@ -163,11 +163,11 @@
     },
     {
       "text": "🚨 Heavy rain lashes Chennai; waterlogging on several roads in Velachery and T Nagar",
-      "expect": "infrastructure"
+      "expect": "weather"
     },
     {
       "text": "🚨 Two killed in road accident near Tindivanam, police register case",
-      "expect": "infrastructure"
+      "expect": "crime"
     },
     {
       "text": "🚨 Kishore K Swamy questions why DMK did not make a special NEET exemption for Tamil Nadu a condition for supporting the Centre, says in interview",
@@ -236,6 +236,30 @@
     {
       "text": "🚨 TVK government announces new scheme for farmers; Chief Minister says details soon",
       "expect": "politics"
+    },
+    {
+      "text": "🚨 31-year-old woman from Guduvanchery, who had a love marriage eight years ago, reportedly died by suicide after a dispute",
+      "expect": "crime"
+    },
+    {
+      "text": "🚨 Chennai set to strengthen its AI hub status: US-based cloud giant Vultr plans to invest in Chennai, targeting 100 MW of data centre capacity",
+      "expect": "technology"
+    },
+    {
+      "text": "🚨 Canadian grandmother, aged 61, breaks her own plank world record, holding the position for 5 hours",
+      "expect": "interesting-viral"
+    },
+    {
+      "text": "🚨 Union government extends free ration scheme for five more years",
+      "expect": "india"
+    },
+    {
+      "text": "🚨 CRPF jawan killed in Chhattisgarh Maoist attack",
+      "expect": "defense"
+    },
+    {
+      "text": "🚨 Zomato warehouse manager in Bangalore told workers to learn Hindi or quit their jobs. He later apologised",
+      "expect": "india"
     }
   ]
 }

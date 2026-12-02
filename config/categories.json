@@ -21,7 +21,6 @@
     "tiruchirappalli",
     "salem",
     "tirunelveli",
-    "erode",
     "vellore",
     "thoothukudi",
     "tuticorin",
@@ -56,7 +55,6 @@
     "tnpsc",
     "fort st george",
     "=TN",
-    "=EPS",
     "tenkasi",
     "sathyamangalam",
     "sivakasi",
@@ -78,7 +76,6 @@
     "avadi",
     "tambaram",
     "chennairains",
-    "=GCC",
     "tneb",
     "tangedco",
     "tnstc",
@@ -143,7 +140,6 @@
     "kilpauk",
     "triplicane",
     "thiruvottiyur",
-    "manali",
     "poonamallee",
     "sriperumbudur",
     "ukkadam",
@@ -155,8 +151,8 @@
     "srivilliputhur",
     "rasipuram",
     "deepathoon",
-    "deepam",
-    "karthigai deepam"
+    "karthigai deepam",
+    "greater chennai corporation"
    ],
    "ta": [
     "தமிழ்நாடு",
@@ -232,7 +228,6 @@
     "rajya sabha",
     "parliament",
     "supreme court",
-    "isro",
     "rbi",
     "railways",
     "indian railways",
@@ -273,13 +268,10 @@
     "kochi",
     "mysuru",
     "mangaluru",
-    "indian army",
-    "bsf",
     "yogi adityanath",
     "kejriwal",
     "mamata banerjee",
     "air india",
-    "indigo",
     "vande bharat",
     "bharat"
    ],
@@ -298,7 +290,6 @@
     "நாடாளுமன்ற",
     "மக்களவை",
     "உச்ச நீதிமன்ற",
-    "இஸ்ரோ",
     "ரயில்வே"
    ]
   },
@@ -367,7 +358,6 @@
     "~spanish",
     "italy",
     "~italian",
-    "turkey",
     "south korea",
     "north korea",
     "korea",
@@ -427,7 +417,16 @@
     "~overseas",
     "~nri",
     "~expat",
-    "~expats"
+    "~expats",
+    "turkiye",
+    "istanbul",
+    "ankara",
+    "us congress",
+    "congressman",
+    "congresswoman",
+    "us senate",
+    "capitol hill",
+    "h-1b"
    ],
    "ta": [
     "உலக",
@@ -479,14 +478,10 @@
     "!ADMK",
     "!AIADMK",
     "!BJP",
-    "!Congress",
     "!TVK",
     "!PMK",
     "!VCK",
-    "!NEET",
-    "!=CPI",
     "!=CPM",
-    "!Communist",
     "!IUML",
     "!NTK",
     "politics",
@@ -521,9 +516,6 @@
     "by-election",
     "bypoll",
     "seat sharing",
-    "~resign",
-    "~resigns",
-    "~resignation",
     "sworn in",
     "~scheme",
     "~schemes",
@@ -546,7 +538,6 @@
     "stalin",
     "udhayanidhi",
     "edappadi",
-    "=EPS",
     "annamalai",
     "seeman",
     "joseph vijay",
@@ -593,14 +584,11 @@
     "councillor",
     "councillors",
     "mayor",
-    "speaker",
     "walkout",
     "boycott",
     "no-confidence",
     "cabinet reshuffle",
-    "portfolio",
     "swearing-in",
-    "oath",
     "~vijay",
     "~allegations",
     "~allegation",
@@ -616,9 +604,13 @@
     "jayalalitha",
     "karunanidhi",
     "kalaignar",
-    "periyar",
     "=MGR",
-    "amma"
+    "congress party",
+    "indian national congress",
+    "tncc",
+    "selvaperunthagai",
+    "mutharasan",
+    "neet exemption"
    ],
    "ta": [
     "அரசியல்",
@@ -726,8 +718,6 @@
     "~contract",
     "~tender",
     "~procurement",
-    "~jobs",
-    "layoffs",
     "silver price",
     "silver prices",
     "gold prices",
@@ -741,7 +731,6 @@
     "turnover",
     "valuation",
     "~ceo",
-    "=MSME",
     "msme",
     "shareholders",
     "dividend",
@@ -776,11 +765,31 @@
     "target price",
     "brokerage",
     "~workforce",
-    "~job cuts",
-    "~layoff",
     "~rallied",
     "~fined",
-    "~ccpa"
+    "~ccpa",
+    "consumer price index",
+    "retail inflation",
+    "wholesale inflation",
+    "epfo",
+    "provident fund",
+    "quarterly profit",
+    "net profit",
+    "q1 results",
+    "q2 results",
+    "q3 results",
+    "q4 results",
+    "repo rate",
+    "infosys",
+    "wipro",
+    "hcltech",
+    "hcl tech",
+    "reliance industries",
+    "adani group",
+    "tata group",
+    "petrol prices",
+    "diesel prices",
+    "sebi"
    ],
    "ta": [
     "வணிக",
@@ -804,8 +813,7 @@
     "இறக்குமதி",
     "~நிறுவன",
     "~தொழில்",
-    "ஒப்பந்த",
-    "~வேலைவாய்ப்பு"
+    "ஒப்பந்த"
    ]
   },
   {
@@ -835,8 +843,6 @@
     "~twitter",
     "~elon musk",
     "~musk",
-    "~tesla",
-    "spacex",
     "~apps",
     "~software",
     "~cyber",
@@ -849,12 +855,7 @@
     "~chip",
     "semiconductor",
     "robot",
-    "electric vehicle",
-    "~satellite",
-    "rocket",
-    "isro",
     "=AI",
-    "=EV",
     "~is down",
     "=Meta",
     "𝕏 users",
@@ -881,12 +882,6 @@
     "cybersecurity",
     "gaming console",
     "smartwatch",
-    "chandrayaan",
-    "gaganyaan",
-    "spaceport",
-    "launch vehicle",
-    "nasa",
-    "=ISRO",
     "~claude",
     "deepseek",
     "copilot",
@@ -898,17 +893,12 @@
     "~platform",
     "new feature",
     "new features",
-    "extension",
     "users can now",
     "mobile app",
-    "roadster",
     "app launch",
     "video game",
     "video games",
-    "gta vi",
-    "space station",
-    "astronaut",
-    "astronauts"
+    "gta vi"
    ],
    "ta": [
     "தொழில்நுட்ப",
@@ -925,10 +915,7 @@
     "செயலி",
     "~இணைய",
     "ஸ்மார்ட்போன்",
-    "சைபர்",
-    "ராக்கெட்",
-    "செயற்கைக்கோள்",
-    "மின்சார வாகன"
+    "சைபர்"
    ]
   },
   {
@@ -1125,18 +1112,15 @@
     "bigg boss",
     "~tv show",
     "~entertainment",
-    "johndoe",
     "film review",
     "movie review",
     "~hero of",
     "new song",
-    "~director of",
     "~release date",
     "~show",
     "~netflixindia",
     "~interview video",
     "~galatta",
-    "jailer",
     "arasan",
     "thalapathy",
     "vetrimaaran",
@@ -1145,7 +1129,6 @@
     "cast and crew",
     "cinematographer",
     "screenplay",
-    "climax",
     "lyric video",
     "soundtrack",
     "filmmakers",
@@ -1156,7 +1139,6 @@
     "re-releases",
     "premiere",
     "theatre release",
-    "theatres",
     "multiplex",
     "imdb",
     "national award",
@@ -1166,10 +1148,8 @@
     "oscars",
     "cannes",
     "first single",
-    "~director",
     "~comedy",
     "~entertainer",
-    "~cast",
     "red carpet",
     "singer",
     "singers",
@@ -1184,7 +1164,8 @@
     "debut film",
     "k-drama",
     "k-series",
-    "~actor"
+    "~actor",
+    "jailer 2"
    ],
    "ta": [
     "சினிமா",
@@ -1258,7 +1239,6 @@
     "diabetes",
     "~blood",
     "=WHO",
-    "stroke",
     "tuberculosis",
     "=TB",
     "tumour",
@@ -1280,9 +1260,6 @@
     "primary health centre",
     "primary health center",
     "public health",
-    "health minister",
-    "health department",
-    "health secretary",
     "~illness",
     "~sickness",
     "~infection",
@@ -1344,7 +1321,9 @@
     "~new research",
     "~germs",
     "~bacteria",
-    "~brain"
+    "~brain",
+    "world health organization",
+    "world health organisation"
    ],
    "ta": [
     "உடல்நல",
@@ -1412,7 +1391,6 @@
     "tuition",
     "tuition fees",
     "curriculum",
-    "principal",
     "headmaster",
     "professor",
     "professors",
@@ -1437,7 +1415,8 @@
     "kalvi",
     "study abroad",
     "nirf",
-    "ranking"
+    "neet ug",
+    "neet pg"
    ],
    "ta": [
     "கல்வி",
@@ -1543,7 +1522,6 @@
     "mdma",
     "brown sugar",
     "opium",
-    "=POCSO",
     "pocso",
     "money laundering",
     "~gang",
@@ -1590,7 +1568,6 @@
     "constables",
     "cb-cid",
     "cbcid",
-    "nia",
     "=NIA",
     "~illegal",
     "~illegally",
@@ -1604,7 +1581,6 @@
     "~fire accident",
     "~allegations",
     "~allegation",
-    "probe",
     "summons",
     "summoned",
     "convicted",
@@ -1612,7 +1588,6 @@
     "sentenced",
     "acquitted",
     "imprisonment",
-    "attack",
     "attacked",
     "attacker",
     "attackers",
@@ -1645,17 +1620,31 @@
     "~killing",
     "~injuring",
     "~injured",
-    "~died",
-    "~dies",
-    "~dead",
-    "~deaths",
     "~death toll",
     "~drowned",
     "~electrocution",
     "~electrocuted",
     "~swept away",
     "~collapsed",
-    "found hanging"
+    "found hanging",
+    "idol theft",
+    "idol wing",
+    "idol smuggling",
+    "idols stolen",
+    "chain snatching",
+    "chain-snatching",
+    "chain snatcher",
+    "chain snatchers",
+    "snatched",
+    "road accident",
+    "road accidents",
+    "died by suicide",
+    "dies by suicide",
+    "ended her life",
+    "ended his life",
+    "ends life",
+    "hanged himself",
+    "hanged herself"
    ],
    "ta": [
     "குற்ற",
@@ -1768,13 +1757,44 @@
    "weight": 1.6,
    "color": "#e07a00",
    "en": [
-    "!road",
-    "!roads",
-    "!roadway"
+    "flyover",
+    "flyovers",
+    "overbridge",
+    "underpass",
+    "underpasses",
+    "metro rail",
+    "metro phase",
+    "cmrl",
+    "nhai",
+    "toll plaza",
+    "toll plazas",
+    "toll gate",
+    "smart city",
+    "sewage",
+    "stormwater drain",
+    "stormwater drains",
+    "storm water drain",
+    "desalination",
+    "ring road",
+    "outer ring road",
+    "peripheral ring road",
+    "elevated corridor",
+    "infrastructure",
+    "water supply",
+    "parandur",
+    "expressway"
    ],
    "ta": [
     "சாலை",
-    "சாலைகள்"
+    "சாலைகள்",
+    "மேம்பாலம்",
+    "பாலம்",
+    "சுரங்கப்பாதை",
+    "மெட்ரோ",
+    "நெடுஞ்சாலை",
+    "சுங்கச்சாவடி",
+    "குடிநீர்",
+    "கழிவுநீர்"
    ]
   },
   {
@@ -1800,12 +1820,7 @@
     "~pongal",
     "~christmas",
     "~eid",
-    "~temple",
-    "~culture",
     "~art",
-    "~viral",
-    "~trend",
-    "trending",
     "~beach",
     "~holiday",
     "~relationship",
@@ -1816,13 +1831,6 @@
     "~elephants",
     "~tiger",
     "~wildlife",
-    "guinness",
-    "world record",
-    "viral video",
-    "~meme",
-    "~memes",
-    "influencer",
-    "influencers",
     "vlog",
     "vlogger",
     "astrologer",
@@ -1840,15 +1848,6 @@
     "~pet",
     "puppy",
     "kitten",
-    "adorable",
-    "heartwarming",
-    "heart-warming",
-    "viral post",
-    "netizens",
-    "social media users",
-    "goes viral",
-    "went viral",
-    "funny video",
     "~cute",
     "~couple",
     "newlyweds",
@@ -1870,7 +1869,6 @@
     "~dogs",
     "~cat",
     "~cats",
-    "~reels",
     "~predictions",
     "~travelling",
     "~traveller",
@@ -1892,11 +1890,7 @@
     "~திருவிழா",
     "~தீபாவளி",
     "~பொங்கல்",
-    "~கோவில்",
-    "~கோயில்",
-    "~கலாச்சார",
     "~கலை",
-    "~வைரல்",
     "~கடற்கரை",
     "~விடுமுறை",
     "~குடும்ப",
@@ -2028,12 +2022,2155 @@
     "மதிய உணவு",
     "அம்மா உணவகம்"
    ]
+  },
+  {
+   "slug": "automobile",
+   "name": "Automobile",
+   "weight": 1.5,
+   "taName": "வாகனம்",
+   "fullName": "Automobile",
+   "color": "#c0392b",
+   "en": [
+    "automobile",
+    "automobiles",
+    "automotive",
+    "automaker",
+    "automakers",
+    "carmaker",
+    "carmakers",
+    "two-wheeler",
+    "two-wheelers",
+    "four-wheeler",
+    "four-wheelers",
+    "motorcycle",
+    "motorcycles",
+    "motorbike",
+    "motorbikes",
+    "scooter",
+    "scooters",
+    "electric scooter",
+    "e-scooter",
+    "electric car",
+    "electric cars",
+    "electric vehicle",
+    "electric vehicles",
+    "suv",
+    "suvs",
+    "hatchback",
+    "sedan",
+    "mpv",
+    "ex-showroom",
+    "on-road price",
+    "test drive",
+    "facelift",
+    "airbags",
+    "crash test",
+    "ncap",
+    "bharat ncap",
+    "global ncap",
+    "maruti",
+    "maruti suzuki",
+    "tata motors",
+    "mahindra",
+    "hyundai",
+    "kia",
+    "toyota",
+    "honda cars",
+    "hero motocorp",
+    "bajaj auto",
+    "tvs motor",
+    "royal enfield",
+    "ola electric",
+    "ather",
+    "tesla",
+    "byd",
+    "mg motor",
+    "skoda",
+    "volkswagen",
+    "renault",
+    "nissan",
+    "mercedes-benz",
+    "bmw",
+    "audi",
+    "jaguar land rover",
+    "ferrari",
+    "lamborghini",
+    "porsche",
+    "harley-davidson",
+    "yamaha",
+    "ktm",
+    "vinfast",
+    "roadster",
+    "auto sales",
+    "car sales",
+    "vehicle sales",
+    "vehicle registrations",
+    "siam",
+    "fada",
+    "fadas",
+    "charging station",
+    "charging stations",
+    "ev charging",
+    "driving licence",
+    "driving license",
+    "rto",
+    "=EV",
+    "=EVs",
+    "land rover",
+    "range rover",
+    "thar",
+    "bike taxi",
+    "electric bus",
+    "electric buses"
+   ],
+   "ta": [
+    "ஸ்கூட்டர்",
+    "எஸ்யூவி",
+    "மின்சார வாகன"
+   ]
+  },
+  {
+   "slug": "energy",
+   "name": "Energy",
+   "weight": 1.5,
+   "taName": "எரிசக்தி",
+   "fullName": "Energy & Power",
+   "color": "#f2b705",
+   "en": [
+    "electricity",
+    "electricity bill",
+    "electricity tariff",
+    "power tariff",
+    "power plant",
+    "power plants",
+    "power project",
+    "power station",
+    "power generation",
+    "power demand",
+    "peak demand",
+    "power supply",
+    "power cut",
+    "power cuts",
+    "power outage",
+    "power shutdown",
+    "load shedding",
+    "thermal power",
+    "thermal plant",
+    "hydel",
+    "hydro power",
+    "hydropower",
+    "solar power",
+    "solar energy",
+    "solar panel",
+    "solar panels",
+    "rooftop solar",
+    "solar park",
+    "solar plant",
+    "solar pump",
+    "solar pumps",
+    "wind energy",
+    "wind power",
+    "wind farm",
+    "windmill",
+    "windmills",
+    "wind turbine",
+    "renewable",
+    "renewables",
+    "renewable energy",
+    "green energy",
+    "clean energy",
+    "green hydrogen",
+    "nuclear power",
+    "nuclear plant",
+    "atomic power",
+    "kudankulam",
+    "kalpakkam",
+    "ntpc",
+    "nlc",
+    "neyveli",
+    "coal india",
+    "coal",
+    "ongc",
+    "oil and gas",
+    "natural gas",
+    "lpg",
+    "cng",
+    "gas pipeline",
+    "megawatt",
+    "megawatts",
+    "gigawatt",
+    "kwh",
+    "discom",
+    "discoms",
+    "tnpdcl",
+    "tngecl",
+    "tneb",
+    "tangedco",
+    "substation",
+    "smart meter",
+    "smart meters",
+    "energy storage",
+    "battery storage",
+    "pm surya ghar",
+    "surya ghar",
+    "~=MW",
+    "~=GW"
+   ],
+   "ta": [
+    "மின்சார",
+    "மின்வாரிய",
+    "மின்கட்டண",
+    "மின்தடை",
+    "மின்வெட்டு",
+    "காற்றாலை",
+    "அனல்மின்",
+    "அணுமின்",
+    "கூடங்குளம்"
+   ]
+  },
+  {
+   "slug": "culture-heritage",
+   "name": "Culture & Heritage",
+   "weight": 1.3,
+   "taName": "கலாச்சாரம் & பாரம்பரியம்",
+   "fullName": "Culture & Heritage",
+   "color": "#8e44ad",
+   "en": [
+    "heritage",
+    "heritage site",
+    "heritage sites",
+    "heritage walk",
+    "unesco",
+    "archaeological",
+    "archaeology",
+    "archaeologists",
+    "archaeological survey",
+    "excavation",
+    "excavations",
+    "keezhadi",
+    "keeladi",
+    "adichanallur",
+    "sivagalai",
+    "porunai",
+    "inscription",
+    "inscriptions",
+    "epigraphy",
+    "ancient",
+    "artefacts",
+    "artifacts",
+    "chola",
+    "cholas",
+    "pandya",
+    "pandyas",
+    "pallava",
+    "pallavas",
+    "sangam era",
+    "sangam age",
+    "tamil culture",
+    "tamil heritage",
+    "classical dance",
+    "bharatanatyam",
+    "carnatic",
+    "carnatic music",
+    "kutcheri",
+    "kutcheris",
+    "music season",
+    "margazhi",
+    "thiruvaiyaru",
+    "thyagaraja aradhana",
+    "folk art",
+    "folk arts",
+    "folk dance",
+    "karagattam",
+    "silambam",
+    "jallikattu",
+    "manjuvirattu",
+    "kolam",
+    "handloom",
+    "handlooms",
+    "handicraft",
+    "handicrafts",
+    "kanjivaram",
+    "temple",
+    "temples",
+    "kumbabishekam",
+    "kumbhabhishekam",
+    "consecration",
+    "brahmotsavam",
+    "chithirai festival",
+    "chithirai thiruvizha",
+    "thaipusam",
+    "kumbh mela",
+    "maha kumbh",
+    "mahakumbh",
+    "rath yatra",
+    "ratha yatra",
+    "pilgrims",
+    "pilgrimage",
+    "devotees",
+    "darshan",
+    "sabarimala",
+    "museum",
+    "museums",
+    "monument",
+    "monuments",
+    "manuscript",
+    "manuscripts",
+    "palm leaf",
+    "palm-leaf",
+    "thiruvalluvar",
+    "thirukkural",
+    "tamil language",
+    "classical language",
+    "tamil literature",
+    "sahitya akademi",
+    "book fair",
+    "chennai book fair",
+    "literary",
+    "poet",
+    "poets",
+    "poetry",
+    "culture",
+    "cultural",
+    "gopuram",
+    "deity",
+    "deities",
+    "=ASI"
+   ],
+   "ta": [
+    "கோவில்",
+    "கோயில்",
+    "கலாச்சார",
+    "பாரம்பரிய",
+    "கல்வெட்டு",
+    "தொல்லியல்",
+    "கீழடி",
+    "அகழாய்வு",
+    "கும்பாபிஷேக",
+    "பரதநாட்டிய",
+    "ஜல்லிக்கட்டு",
+    "திருக்குறள்",
+    "திருவள்ளுவர்",
+    "பக்தர்",
+    "தேரோட்ட",
+    "சோழர்",
+    "அருங்காட்சியக"
+   ]
+  },
+  {
+   "slug": "defense",
+   "name": "Defense",
+   "weight": 1.6,
+   "taName": "பாதுகாப்பு",
+   "fullName": "Defense",
+   "color": "#4b5320",
+   "en": [
+    "indian army",
+    "army chief",
+    "indian navy",
+    "indian air force",
+    "air chief marshal",
+    "rafale",
+    "tejas",
+    "sukhoi",
+    "su-30mki",
+    "mig-21",
+    "brahmos",
+    "agni-5",
+    "agni missile",
+    "prithvi missile",
+    "akash missile",
+    "test-fired",
+    "test fired",
+    "test-fires",
+    "drdo",
+    "hindustan aeronautics",
+    "bsf",
+    "~crpf",
+    "itbp",
+    "assam rifles",
+    "agniveer",
+    "agniveers",
+    "agnipath",
+    "martyred",
+    "loc",
+    "line of control",
+    "lac",
+    "line of actual control",
+    "ceasefire violation",
+    "infiltration bid",
+    "surgical strike",
+    "operation sindoor",
+    "ins vikrant",
+    "aircraft carrier",
+    "indian coast guard",
+    "coast guard",
+    "defence minister",
+    "defense minister",
+    "defence ministry",
+    "defense ministry",
+    "defence corridor",
+    "defence exports",
+    "defence production",
+    "defence deal",
+    "rajnath singh",
+    "chief of defence staff",
+    "officers training academy",
+    "dssc",
+    "cantonment",
+    "para commandos",
+    "nsg commandos",
+    "war memorial",
+    "ex-servicemen",
+    "sainik school",
+    "territorial army",
+    "=IAF",
+    "=HAL",
+    "=INS",
+    "=CDS"
+   ],
+   "ta": [
+    "~ராணுவ",
+    "~கடற்படை",
+    "~விமானப்படை",
+    "~ஏவுகணை",
+    "டிஆர்டிஓ",
+    "பிரம்மோஸ்",
+    "அக்னிவீர்",
+    "ரஃபேல்"
+   ]
+  },
+  {
+   "slug": "space",
+   "name": "Space",
+   "weight": 1.7,
+   "taName": "விண்வெளி",
+   "fullName": "Space",
+   "color": "#1b1f5e",
+   "en": [
+    "isro",
+    "chandrayaan",
+    "chandrayaan-3",
+    "chandrayaan-4",
+    "gaganyaan",
+    "aditya-l1",
+    "aditya l1",
+    "mangalyaan",
+    "pslv",
+    "gslv",
+    "lvm3",
+    "sslv",
+    "sriharikota",
+    "satish dhawan space centre",
+    "kulasekarapattinam",
+    "spaceport",
+    "launch vehicle",
+    "astronaut",
+    "astronauts",
+    "cosmonaut",
+    "space station",
+    "international space station",
+    "spacewalk",
+    "space mission",
+    "space agency",
+    "space programme",
+    "space program",
+    "space research",
+    "space sector",
+    "space startup",
+    "spacetech",
+    "moon mission",
+    "lunar",
+    "lunar surface",
+    "moon landing",
+    "mars mission",
+    "mars",
+    "orbiter",
+    "lander",
+    "solar eclipse",
+    "lunar eclipse",
+    "eclipse",
+    "meteor shower",
+    "asteroid",
+    "comet",
+    "black hole",
+    "exoplanet",
+    "telescope",
+    "james webb",
+    "hubble",
+    "nasa",
+    "spacex",
+    "starship",
+    "falcon 9",
+    "blue origin",
+    "roscosmos",
+    "shubhanshu shukla",
+    "sunita williams",
+    "skyroot",
+    "agnikul",
+    "in-space",
+    "supermoon",
+    "blood moon",
+    "solar system",
+    "astronomers",
+    "astronomy",
+    "axiom",
+    "=ISS",
+    "=ESA"
+   ],
+   "ta": [
+    "இஸ்ரோ",
+    "விண்வெளி",
+    "ராக்கெட்",
+    "செயற்கைக்கோள்",
+    "சந்திரயான்",
+    "ககன்யான்",
+    "ஸ்ரீஹரிகோட்டா",
+    "விண்கல",
+    "கிரகண",
+    "நாசா"
+   ]
+  },
+  {
+   "slug": "jobs",
+   "name": "Jobs",
+   "weight": 1.5,
+   "taName": "வேலைவாய்ப்பு",
+   "fullName": "Jobs & Careers",
+   "color": "#7cb342",
+   "en": [
+    "~jobs",
+    "job fair",
+    "job fairs",
+    "job mela",
+    "rozgar mela",
+    "recruitment",
+    "recruitment drive",
+    "recruitment notification",
+    "vacancies",
+    "vacancy",
+    "walk-in interview",
+    "apply online",
+    "last date to apply",
+    "hiring",
+    "campus placement",
+    "campus placements",
+    "placement drive",
+    "placements",
+    "layoffs",
+    "layoff",
+    "laid off",
+    "lay off",
+    "lays off",
+    "job cuts",
+    "job loss",
+    "job losses",
+    "unemployment",
+    "unemployment rate",
+    "employment",
+    "employment exchange",
+    "job seekers",
+    "jobseekers",
+    "job aspirants",
+    "freshers",
+    "internship",
+    "internships",
+    "apprentice",
+    "apprenticeship",
+    "mgnrega",
+    "mnrega",
+    "nrega",
+    "100-day work",
+    "work from home",
+    "return to office",
+    "appointment letters",
+    "government jobs",
+    "govt jobs",
+    "bank jobs",
+    "rrb",
+    "ibps",
+    "tnusrb",
+    "=SSC"
+   ],
+   "ta": [
+    "வேலைவாய்ப்பு",
+    "காலிப்பணியிட",
+    "ஆட்சேர்ப்பு",
+    "பணிநியமன",
+    "வேலையின்மை",
+    "பணிநீக்க"
+   ]
+  },
+  {
+   "slug": "interesting-viral",
+   "name": "Interesting / Viral",
+   "weight": 1.2,
+   "taName": "சுவாரஸ்யம் / வைரல்",
+   "fullName": "Interesting / Viral",
+   "color": "#00b8d9",
+   "en": [
+    "viral video",
+    "viral videos",
+    "viral post",
+    "viral clip",
+    "goes viral",
+    "went viral",
+    "going viral",
+    "gone viral",
+    "netizens",
+    "social media users",
+    "internet users",
+    "internet reacts",
+    "funny video",
+    "hilarious",
+    "meme",
+    "memes",
+    "guinness",
+    "guinness world record",
+    "guinness world records",
+    "asia book of records",
+    "india book of records",
+    "limca book",
+    "bizarre",
+    "weird",
+    "quirky",
+    "heartwarming",
+    "heart-warming",
+    "adorable",
+    "wholesome",
+    "jaw-dropping",
+    "mind-blowing",
+    "trending video",
+    "trending",
+    "influencer",
+    "influencers",
+    "reels",
+    "youtuber",
+    "prank",
+    "wins hearts",
+    "win hearts",
+    "melts hearts",
+    "internet",
+    "anand mahindra",
+    "world record"
+   ],
+   "ta": [
+    "வைரல்",
+    "நெட்டிசன்"
+   ]
   }
  ],
  "fallbackPlain": "lifestyle",
  "rules": [
   {
    "id": "R001",
+   "category": "tamil-nadu",
+   "strength": "strong",
+   "all": [
+    [
+     "erode"
+    ],
+    [
+     "district",
+     "collector",
+     "police",
+     "corporation",
+     "town",
+     "city",
+     "perundurai",
+     "bhavani",
+     "gobichettipalayam",
+     "tamil nadu",
+     "east",
+     "west",
+     "bypoll",
+     "by-election",
+     "MLA"
+    ]
+   ],
+   "note": "Combination: \"erode\" is also an English verb (erode trust). Needs a place context word."
+  },
+  {
+   "id": "R002",
+   "category": "tamil-nadu",
+   "strength": "strong",
+   "all": [
+    [
+     "EPS"
+    ],
+    [
+     "edappadi",
+     "palaniswami",
+     "palanisamy",
+     "AIADMK",
+     "ADMK"
+    ]
+   ],
+   "note": "Combination: EPS also means Employees Pension Scheme (Business). Fires only with Edappadi / AIADMK."
+  },
+  {
+   "id": "R003",
+   "category": "tamil-nadu",
+   "strength": "strong",
+   "all": [
+    [
+     "GCC"
+    ],
+    [
+     "chennai",
+     "corporation",
+     "commissioner",
+     "ward",
+     "wards",
+     "councillor",
+     "councillors",
+     "mayor",
+     "zone",
+     "zonal"
+    ]
+   ],
+   "note": "Combination: GCC also means Gulf Cooperation Council (World). Fires only with Chennai civic words."
+  },
+  {
+   "id": "R004",
+   "category": "tamil-nadu",
+   "strength": "strong",
+   "all": [
+    [
+     "manali"
+    ],
+    [
+     "chennai",
+     "thiruvottiyur",
+     "ennore",
+     "madhavaram",
+     "north chennai",
+     "CPCL",
+     "refinery",
+     "petrochemical",
+     "industrial"
+    ]
+   ],
+   "note": "Combination: Manali is also a Himachal hill station (travel). Fires only with Chennai context."
+  },
+  {
+   "id": "R005",
+   "category": "tamil-nadu",
+   "strength": "strong",
+   "all": [
+    [
+     "deepam"
+    ],
+    [
+     "karthigai",
+     "tiruvannamalai",
+     "thiruvannamalai",
+     "annamalaiyar",
+     "maha",
+     "hill",
+     "hilltop",
+     "lit",
+     "lighting",
+     "thirupparankundram",
+     "thiruparankundram"
+    ]
+   ],
+   "note": "Combination: deepam alone is a common word / name. Needs festival or place context."
+  },
+  {
+   "id": "R006",
+   "category": "india",
+   "strength": "strong",
+   "all": [
+    [
+     "indigo"
+    ],
+    [
+     "flight",
+     "flights",
+     "airline",
+     "airlines",
+     "passengers",
+     "cancelled",
+     "cancellation",
+     "cancellations",
+     "delayed",
+     "DGCA",
+     "pilot",
+     "pilots",
+     "aircraft"
+    ]
+   ],
+   "note": "Combination: indigo is also a colour. Fires only for the airline."
+  },
+  {
+   "id": "R007",
+   "category": "world",
+   "strength": "strong",
+   "all": [
+    [
+     "turkey"
+    ],
+    [
+     "erdogan",
+     "ankara",
+     "istanbul",
+     "turkish",
+     "earthquake",
+     "president",
+     "government",
+     "syria",
+     "NATO"
+    ]
+   ],
+   "note": "Combination: turkey is also the bird / food. Fires only with country context."
+  },
+  {
+   "id": "R008",
+   "category": "world",
+   "strength": "decides",
+   "all": [
+    [
+     "gaza",
+     "israel",
+     "israeli",
+     "hamas",
+     "hezbollah",
+     "ukraine",
+     "ukrainian",
+     "russia",
+     "russian",
+     "kyiv",
+     "iran",
+     "iranian",
+     "syria",
+     "yemen",
+     "houthi",
+     "houthis"
+    ],
+    [
+     "strike",
+     "strikes",
+     "airstrike",
+     "airstrikes",
+     "missile",
+     "missiles",
+     "rockets",
+     "war",
+     "ceasefire",
+     "troops",
+     "killed",
+     "kills",
+     "bombing",
+     "shelling",
+     "drone attack",
+     "raids",
+     "hostages"
+    ]
+   ],
+   "note": "War / conflict abroad is World news, even with crime words like killed / raids"
+  },
+  {
+   "id": "R009",
+   "category": "world",
+   "strength": "strong",
+   "all": [
+    [
+     "visa",
+     "visas"
+    ],
+    [
+     "rules",
+     "policy",
+     "expats",
+     "expat",
+     "work permit",
+     "residency",
+     "gulf",
+     "kuwait",
+     "saudi",
+     "UAE",
+     "US",
+     "H-1B",
+     "fee"
+    ]
+   ],
+   "note": "Visa / expat rules are World news"
+  },
+  {
+   "id": "R010",
+   "category": "politics",
+   "strength": "decides",
+   "all": [
+    [
+     "Congress"
+    ],
+    [
+     "rahul",
+     "rahul gandhi",
+     "sonia",
+     "priyanka",
+     "kharge",
+     "selvaperunthagai",
+     "TNCC",
+     "DMK",
+     "BJP",
+     "AIADMK",
+     "ADMK",
+     "TVK",
+     "MLA",
+     "MLAs",
+     "cadres",
+     "alliance",
+     "seat sharing",
+     "candidate",
+     "tamil nadu",
+     "INDIA bloc"
+    ]
+   ],
+   "note": "Was single-word Decides: \"US Congress\" went to Politics. Now needs an Indian party / leader context."
+  },
+  {
+   "id": "R011",
+   "category": "politics",
+   "strength": "decides",
+   "all": [
+    [
+     "NEET"
+    ],
+    [
+     "exemption",
+     "bill",
+     "resolution",
+     "abolish",
+     "abolition",
+     "scrap",
+     "governor",
+     "assent",
+     "DMK",
+     "AIADMK",
+     "BJP",
+     "stalin",
+     "udhayanidhi",
+     "TVK",
+     "protest"
+    ]
+   ],
+   "note": "Was single-word Decides: every NEET exam / result story went to Politics. Now only the NEET political debate; exam news goes to Education."
+  },
+  {
+   "id": "R012",
+   "category": "politics",
+   "strength": "decides",
+   "all": [
+    [
+     "CPI"
+    ],
+    [
+     "party",
+     "mutharasan",
+     "cadres",
+     "MLA",
+     "MP",
+     "MPs",
+     "candidate",
+     "alliance",
+     "DMK",
+     "leader",
+     "secretary",
+     "state secretary",
+     "functionaries",
+     "comrade"
+    ]
+   ],
+   "note": "Was single-word Decides: \"CPI inflation\" (Consumer Price Index) went to Politics. Now needs party context."
+  },
+  {
+   "id": "R013",
+   "category": "politics",
+   "strength": "decides",
+   "all": [
+    [
+     "Communist"
+    ],
+    [
+     "india",
+     "indian",
+     "kerala",
+     "tamil nadu",
+     "tripura",
+     "west bengal",
+     "marxist",
+     "cadres",
+     "MLA",
+     "MP",
+     "DMK",
+     "alliance"
+    ]
+   ],
+   "note": "Was single-word Decides: China's Communist Party went to Politics. Now needs Indian context."
+  },
+  {
+   "id": "R014",
+   "category": "politics",
+   "strength": "strong",
+   "all": [
+    [
+     "resign",
+     "resigns",
+     "resigned",
+     "resignation",
+     "quits",
+     "quit"
+    ],
+    [
+     "MLA",
+     "MLAs",
+     "MP",
+     "MPs",
+     "minister",
+     "ministers",
+     "chief minister",
+     "mayor",
+     "councillor"
+    ]
+   ],
+   "note": "Merged rows: old rule needed MLA AND MP AND Minister all together, so it almost never fired. Now any one of them."
+  },
+  {
+   "id": "R015",
+   "category": "politics",
+   "strength": "strong",
+   "all": [
+    [
+     "EPS"
+    ],
+    [
+     "edappadi",
+     "palaniswami",
+     "palanisamy",
+     "AIADMK",
+     "ADMK"
+    ]
+   ],
+   "note": "Combination: EPS also means Employees Pension Scheme (Business)."
+  },
+  {
+   "id": "R016",
+   "category": "politics",
+   "strength": "strong",
+   "all": [
+    [
+     "speaker"
+    ],
+    [
+     "assembly",
+     "appavu",
+     "lok sabha",
+     "om birla",
+     "rajya sabha",
+     "house",
+     "legislative",
+     "MLAs",
+     "MPs",
+     "adjourned",
+     "adjourns"
+    ]
+   ],
+   "note": "Combination: avoids Bluetooth speaker / guest speaker."
+  },
+  {
+   "id": "R017",
+   "category": "politics",
+   "strength": "strong",
+   "all": [
+    [
+     "portfolio"
+    ],
+    [
+     "minister",
+     "ministers",
+     "cabinet",
+     "allocated",
+     "allocation",
+     "reshuffle",
+     "governor"
+    ]
+   ],
+   "note": "Combination: avoids investment portfolio (Business)."
+  },
+  {
+   "id": "R018",
+   "category": "politics",
+   "strength": "strong",
+   "all": [
+    [
+     "oath"
+    ],
+    [
+     "minister",
+     "ministers",
+     "chief minister",
+     "MLA",
+     "MLAs",
+     "MP",
+     "MPs",
+     "governor",
+     "cabinet",
+     "sworn",
+     "swearing-in"
+    ]
+   ],
+   "note": "Combination: avoids court oath / affidavit stories."
+  },
+  {
+   "id": "R019",
+   "category": "politics",
+   "strength": "strong",
+   "all": [
+    [
+     "periyar"
+    ],
+    [
+     "ramasamy",
+     "ramasami",
+     "EVR",
+     "dravidian",
+     "ideology",
+     "statue",
+     "thanthai",
+     "self-respect",
+     "dravidar kazhagam",
+     "birth anniversary",
+     "death anniversary",
+     "social justice"
+    ]
+   ],
+   "note": "Combination: avoids Periyar University / Periyar river."
+  },
+  {
+   "id": "R020",
+   "category": "politics",
+   "strength": "strong",
+   "all": [
+    [
+     "amma"
+    ],
+    [
+     "canteen",
+     "canteens",
+     "unavagam",
+     "jayalalithaa",
+     "jayalalitha",
+     "AIADMK",
+     "ADMK",
+     "scheme",
+     "schemes",
+     "clinic",
+     "clinics",
+     "puratchi thalaivi",
+     "memorial"
+    ]
+   ],
+   "note": "Combination: amma (mother) is common in cinema / lifestyle posts."
+  },
+  {
+   "id": "R021",
+   "category": "business",
+   "strength": "strong",
+   "all": [
+    [
+     "CPI"
+    ],
+    [
+     "inflation",
+     "retail inflation",
+     "consumer price",
+     "price index",
+     "prices"
+    ]
+   ],
+   "note": "Added: CPI = Consumer Price Index stories go to Business"
+  },
+  {
+   "id": "R022",
+   "category": "business",
+   "strength": "strong",
+   "all": [
+    [
+     "EPS"
+    ],
+    [
+     "pension",
+     "EPFO",
+     "provident fund",
+     "employees"
+    ]
+   ],
+   "note": "Added: EPS = Employees Pension Scheme"
+  },
+  {
+   "id": "R023",
+   "category": "business",
+   "strength": "strong",
+   "all": [
+    [
+     "petrol",
+     "diesel"
+    ],
+    [
+     "price",
+     "prices",
+     "rate",
+     "rates"
+    ]
+   ],
+   "note": "Fuel price stories"
+  },
+  {
+   "id": "R024",
+   "category": "business",
+   "strength": "strong",
+   "all": [
+    [
+     "diwali",
+     "deepavali",
+     "festive",
+     "festival",
+     "pongal"
+    ],
+    [
+     "sales",
+     "shopping",
+     "discounts",
+     "offers",
+     "sale"
+    ]
+   ],
+   "note": "Added after testing: festive shopping / sales are Business"
+  },
+  {
+   "id": "R025",
+   "category": "technology",
+   "strength": "strong",
+   "all": [
+    [
+     "extension"
+    ],
+    [
+     "browser",
+     "chrome",
+     "firefox",
+     "plugin",
+     "add-on",
+     "add-ons"
+    ]
+   ],
+   "note": "Combination: avoids \"deadline extension\"."
+  },
+  {
+   "id": "R026",
+   "category": "technology",
+   "strength": "strong",
+   "all": [
+    [
+     "google",
+     "gemini",
+     "android",
+     "whatsapp",
+     "instagram",
+     "youtube",
+     "facebook",
+     "apple",
+     "meta",
+     "chatgpt"
+    ],
+    [
+     "update",
+     "feature",
+     "features",
+     "rolls out",
+     "launches",
+     "launched",
+     "app",
+     "users",
+     "outage",
+     "down"
+    ]
+   ],
+   "note": "Added after testing: app updates and outages had only weak clues"
+  },
+  {
+   "id": "R027",
+   "category": "sports",
+   "strength": "strong",
+   "all": [
+    [
+     "ranking",
+     "rankings"
+    ],
+    [
+     "ICC",
+     "ATP",
+     "WTA",
+     "FIFA",
+     "test",
+     "ODI",
+     "T20",
+     "T20I",
+     "batter",
+     "batsman",
+     "bowler",
+     "player",
+     "players"
+    ]
+   ],
+   "note": "Added: sports rankings (moved away from Education)"
+  },
+  {
+   "id": "R028",
+   "category": "cinema",
+   "strength": "strong",
+   "all": [
+    [
+     "director of"
+    ],
+    [
+     "photography",
+     "film",
+     "movie",
+     "films",
+     "movies"
+    ]
+   ],
+   "note": "Was Weak. Combination avoids \"Director of School Education / Public Health\"."
+  },
+  {
+   "id": "R029",
+   "category": "cinema",
+   "strength": "strong",
+   "all": [
+    [
+     "jailer"
+    ],
+    [
+     "rajinikanth",
+     "rajini",
+     "superstar",
+     "nelson",
+     "movie",
+     "film",
+     "sequel",
+     "box office",
+     "trailer",
+     "release",
+     "anirudh"
+    ]
+   ],
+   "note": "Combination: avoids prison jailer in crime stories."
+  },
+  {
+   "id": "R030",
+   "category": "cinema",
+   "strength": "strong",
+   "all": [
+    [
+     "climax"
+    ],
+    [
+     "movie",
+     "film",
+     "scene",
+     "scenes",
+     "director",
+     "twist",
+     "audience",
+     "shooting"
+    ]
+   ],
+   "note": "Combination: avoids \"climax of the match\"."
+  },
+  {
+   "id": "R031",
+   "category": "cinema",
+   "strength": "strong",
+   "all": [
+    [
+     "theatres"
+    ],
+    [
+     "release",
+     "releases",
+     "released",
+     "releasing",
+     "movie",
+     "movies",
+     "film",
+     "films",
+     "screens",
+     "screening",
+     "fans",
+     "box office",
+     "tickets",
+     "ticket",
+     "show",
+     "shows"
+    ]
+   ],
+   "note": "Combination: avoids \"operation theatres\" (Health)."
+  },
+  {
+   "id": "R032",
+   "category": "cinema",
+   "strength": "strong",
+   "all": [
+    [
+     "director"
+    ],
+    [
+     "film",
+     "films",
+     "movie",
+     "movies",
+     "cinema",
+     "actor",
+     "actress",
+     "hero",
+     "heroine",
+     "shooting",
+     "trailer",
+     "teaser",
+     "debut",
+     "release",
+     "first look",
+     "box office",
+     "kollywood"
+    ]
+   ],
+   "note": "Was Weak. Combination avoids CBI director / managing director."
+  },
+  {
+   "id": "R033",
+   "category": "cinema",
+   "strength": "strong",
+   "all": [
+    [
+     "cast"
+    ],
+    [
+     "film",
+     "movie",
+     "series",
+     "web series",
+     "crew",
+     "lead role",
+     "stars",
+     "starring",
+     "ensemble"
+    ]
+   ],
+   "note": "Was Weak. Combination avoids \"cast their votes\"."
+  },
+  {
+   "id": "R034",
+   "category": "health",
+   "strength": "strong",
+   "all": [
+    [
+     "stroke"
+    ],
+    [
+     "brain",
+     "patient",
+     "patients",
+     "hospital",
+     "hospitalised",
+     "hospitalized",
+     "paralysis",
+     "doctors",
+     "blood pressure",
+     "symptoms",
+     "suffered"
+    ]
+   ],
+   "note": "Combination: avoids \"stroke of luck\" / swimming stroke."
+  },
+  {
+   "id": "R035",
+   "category": "health",
+   "strength": "strong",
+   "all": [
+    [
+     "health minister"
+    ],
+    [
+     "tamil nadu"
+    ]
+   ]
+  },
+  {
+   "id": "R036",
+   "category": "health",
+   "strength": "strong",
+   "all": [
+    [
+     "health department"
+    ],
+    [
+     "tamil nadu"
+    ]
+   ]
+  },
+  {
+   "id": "R037",
+   "category": "health",
+   "strength": "strong",
+   "all": [
+    [
+     "health secretary"
+    ],
+    [
+     "tamil nadu"
+    ]
+   ]
+  },
+  {
+   "id": "R038",
+   "category": "education",
+   "strength": "strong",
+   "all": [
+    [
+     "principal"
+    ],
+    [
+     "school",
+     "schools",
+     "college",
+     "students",
+     "student",
+     "teachers",
+     "teacher",
+     "headmaster",
+     "staff"
+    ]
+   ],
+   "note": "Combination: avoids Principal Secretary / principal bench."
+  },
+  {
+   "id": "R039",
+   "category": "education",
+   "strength": "strong",
+   "all": [
+    [
+     "ranking"
+    ],
+    [
+     "nirf",
+     "university",
+     "universities",
+     "college",
+     "colleges",
+     "institute",
+     "institutes",
+     "institution",
+     "institutions",
+     "QS"
+    ]
+   ],
+   "note": "Combination: avoids ICC / sports rankings (see Sports rule)."
+  },
+  {
+   "id": "R040",
+   "category": "education",
+   "strength": "strong",
+   "all": [
+    [
+     "neet"
+    ],
+    [
+     "result",
+     "results",
+     "cut-off",
+     "cutoff",
+     "counselling",
+     "counseling",
+     "admit card",
+     "answer key",
+     "topper",
+     "toppers",
+     "registration",
+     "exam",
+     "score",
+     "scores",
+     "NTA"
+    ]
+   ],
+   "note": "Added: NEET exam news is Education (extra clue)"
+  },
+  {
+   "id": "R041",
+   "category": "crime",
+   "strength": "strong",
+   "all": [
+    [
+     "probe"
+    ],
+    [
+     "police",
+     "CBI",
+     "CB-CID",
+     "cbcid",
+     "inquiry",
+     "ordered",
+     "murder",
+     "death",
+     "accused",
+     "case",
+     "DVAC",
+     "custodial"
+    ]
+   ],
+   "note": "Combination: avoids \"space probe\"."
+  },
+  {
+   "id": "R042",
+   "category": "crime",
+   "strength": "strong",
+   "all": [
+    [
+     "attack"
+    ],
+    [
+     "knife",
+     "sickle",
+     "sickles",
+     "machete",
+     "attacked",
+     "gang",
+     "police",
+     "injured",
+     "weapon",
+     "weapons",
+     "assault",
+     "mob",
+     "acid",
+     "terror",
+     "terrorist",
+     "terrorists",
+     "stone",
+     "stones",
+     "bomb",
+     "militants",
+     "chainsaw",
+     "armed",
+     "stormed",
+     "sword",
+     "axe",
+     "hacked",
+     "gun",
+     "shooting"
+    ]
+   ],
+   "note": "Combination: \"heart attack\" no longer counts as Crime."
+  },
+  {
+   "id": "R043",
+   "category": "crime",
+   "strength": "weak",
+   "all": [
+    [
+     "died"
+    ],
+    [
+     "killed",
+     "abuse",
+     "kill",
+     "kills",
+     "abused",
+     "threaten",
+     "threatened"
+    ]
+   ]
+  },
+  {
+   "id": "R044",
+   "category": "crime",
+   "strength": "weak",
+   "all": [
+    [
+     "dies"
+    ],
+    [
+     "killed",
+     "abuse",
+     "kill",
+     "kills",
+     "abused",
+     "threaten",
+     "threatened"
+    ]
+   ]
+  },
+  {
+   "id": "R045",
+   "category": "crime",
+   "strength": "weak",
+   "all": [
+    [
+     "dead"
+    ],
+    [
+     "killed",
+     "abuse",
+     "kill",
+     "kills",
+     "abused",
+     "threaten",
+     "threatened"
+    ]
+   ]
+  },
+  {
+   "id": "R046",
+   "category": "crime",
+   "strength": "weak",
+   "all": [
+    [
+     "deaths"
+    ],
+    [
+     "killed",
+     "abuse",
+     "kill",
+     "kills",
+     "abused",
+     "threaten",
+     "threatened"
+    ]
+   ]
+  },
+  {
+   "id": "R047",
+   "category": "crime",
+   "strength": "decides",
+   "all": [
+    [
+     "TVK",
+     "DMK",
+     "ADMK",
+     "AIADMK",
+     "BJP",
+     "Congress",
+     "PMK",
+     "VCK",
+     "NTK",
+     "CPI",
+     "CPM",
+     "IUML",
+     "Communist"
+    ],
+    [
+     "functionary",
+     "functionaries",
+     "cadre",
+     "cadres",
+     "worker",
+     "workers",
+     "volunteer",
+     "volunteers",
+     "office-bearer",
+     "office bearer",
+     "councillor",
+     "supporter",
+     "supporters",
+     "youth wing"
+    ],
+    [
+     "murdered",
+     "hacked",
+     "hacked to death",
+     "stabbed",
+     "killed",
+     "attacked",
+     "shot dead",
+     "shot"
+    ]
+   ],
+   "note": "Added: a party person who is murdered / attacked is a crime story (row above only covered arrests)"
+  },
+  {
+   "id": "R048",
+   "category": "crime",
+   "strength": "strong",
+   "all": [
+    [
+     "accident",
+     "accidents",
+     "crash",
+     "crashes",
+     "collision",
+     "collided",
+     "overturns",
+     "overturned",
+     "rams",
+     "rammed"
+    ],
+    [
+     "killed",
+     "dead",
+     "died",
+     "dies",
+     "injured",
+     "lorry",
+     "bus",
+     "car",
+     "bike",
+     "two-wheeler",
+     "van",
+     "crowd"
+    ]
+   ],
+   "note": "Added after testing: road accidents with deaths / injuries are Crime (accident alone stays weak)"
+  },
+  {
+   "id": "R049",
+   "category": "infrastructure",
+   "strength": "decides",
+   "all": [
+    [
+     "road",
+     "roads",
+     "roadway"
+    ],
+    [
+     "pothole",
+     "potholes",
+     "widening",
+     "relaying",
+     "relaid",
+     "re-laying",
+     "resurfacing",
+     "resurfaced",
+     "repair",
+     "repairs",
+     "repaired",
+     "four-lane",
+     "six-lane",
+     "two-lane",
+     "NHAI",
+     "highways department",
+     "road work",
+     "road works",
+     "upgrade",
+     "upgraded",
+     "upgrading",
+     "revamp",
+     "strengthening"
+    ]
+   ],
+   "note": "Was single-word Decides: every road accident / crime on a road went to Infrastructure. Now only road-work stories decide."
+  },
+  {
+   "id": "R050",
+   "category": "infrastructure",
+   "strength": "strong",
+   "all": [
+    [
+     "road",
+     "roads",
+     "roadway"
+    ],
+    [
+     "construction",
+     "constructed",
+     "laid",
+     "laying",
+     "project",
+     "expansion",
+     "bypass",
+     "link road",
+     "damaged",
+     "cave-in",
+     "caved in",
+     "sinkhole",
+     "inaugurated",
+     "inaugurates",
+     "collapse",
+     "collapses",
+     "collapsed",
+     "caves in"
+    ]
+   ],
+   "note": "Road-building stories: a full clue, but does not override Crime for accidents."
+  },
+  {
+   "id": "R051",
+   "category": "infrastructure",
+   "strength": "strong",
+   "all": [
+    [
+     "bridge",
+     "bridges"
+    ],
+    [
+     "construction",
+     "constructed",
+     "inaugurated",
+     "inaugurates",
+     "opened",
+     "new",
+     "built",
+     "span",
+     "crack",
+     "cracks",
+     "damaged",
+     "collapse",
+     "collapses",
+     "collapsed",
+     "pillar",
+     "pillars",
+     "work",
+     "works"
+    ]
+   ],
+   "note": "Added: bridge needs a works context (avoids \"bridge the gap\")"
+  },
+  {
+   "id": "R052",
+   "category": "infrastructure",
+   "strength": "strong",
+   "all": [
+    [
+     "airport"
+    ],
+    [
+     "new",
+     "terminal",
+     "expansion",
+     "greenfield",
+     "runway",
+     "project",
+     "construction",
+     "upgrade",
+     "land acquisition"
+    ]
+   ],
+   "note": "Added: airport projects only (airport smuggling stays Crime)"
+  },
+  {
+   "id": "R053",
+   "category": "infrastructure",
+   "strength": "strong",
+   "all": [
+    [
+     "railway station",
+     "railway stations"
+    ],
+    [
+     "redevelopment",
+     "revamp",
+     "amrit bharat",
+     "upgrade",
+     "upgraded",
+     "construction",
+     "escalator",
+     "escalators",
+     "lift",
+     "new"
+    ]
+   ],
+   "note": "Added: station development only"
+  },
+  {
+   "id": "R054",
+   "category": "infrastructure",
+   "strength": "strong",
+   "all": [
+    [
+     "bus stand",
+     "bus terminus",
+     "bus terminal"
+    ],
+    [
+     "new",
+     "construction",
+     "inaugurated",
+     "opened",
+     "shifted",
+     "shifting",
+     "integrated"
+    ]
+   ],
+   "note": "Added: bus stand projects only"
+  },
+  {
+   "id": "R055",
+   "category": "infrastructure",
+   "strength": "strong",
+   "all": [
+    [
+     "highway",
+     "highways",
+     "national highway"
+    ],
+    [
+     "project",
+     "construction",
+     "widening",
+     "four-lane",
+     "six-lane",
+     "toll",
+     "inaugurated",
+     "laid",
+     "NHAI"
+    ]
+   ],
+   "note": "Added: highway works only (highway accidents stay Crime)"
+  },
+  {
+   "id": "R056",
+   "category": "infrastructure",
+   "strength": "strong",
+   "all": [
+    [
+     "drinking water"
+    ],
+    [
+     "supply",
+     "scheme",
+     "project",
+     "pipeline",
+     "pipelines",
+     "shortage",
+     "tank",
+     "tanks",
+     "connection",
+     "connections",
+     "treatment plant"
+    ]
+   ],
+   "note": "Added: water supply works"
+  },
+  {
+   "id": "R057",
+   "category": "infrastructure",
+   "strength": "strong",
+   "all": [
+    [
+     "drainage"
+    ],
+    [
+     "work",
+     "works",
+     "construction",
+     "project",
+     "underground",
+     "clogged",
+     "overflow"
+    ]
+   ],
+   "note": "Added: drainage works"
+  },
+  {
+   "id": "R058",
+   "category": "infrastructure",
+   "strength": "strong",
+   "all": [
+    [
+     "port",
+     "harbour",
+     "seaport"
+    ],
+    [
+     "expansion",
+     "project",
+     "construction",
+     "terminal",
+     "cargo",
+     "container",
+     "development"
+    ]
+   ],
+   "note": "Added: port projects"
+  },
+  {
+   "id": "R059",
+   "category": "infrastructure",
+   "strength": "strong",
+   "all": [
+    [
+     "metro"
+    ],
+    [
+     "phase",
+     "rail",
+     "station",
+     "stations",
+     "construction",
+     "tunnel",
+     "corridor",
+     "train",
+     "trains",
+     "line"
+    ]
+   ],
+   "note": "Added: metro needs a rail context (avoids \"metro cities\")"
+  },
+  {
+   "id": "R060",
+   "category": "food",
+   "strength": "strong",
+   "all": [
+    [
+     "swiggy",
+     "zomato",
+     "blinkit",
+     "zepto",
+     "instamart"
+    ],
+    [
+     "fee",
+     "fees",
+     "platform fee",
+     "delivery",
+     "orders",
+     "hike",
+     "hikes"
+    ]
+   ],
+   "note": "Added after testing: food-delivery app stories"
+  },
+  {
+   "id": "R061",
+   "category": "food",
+   "strength": "strong",
+   "all": [
+    [
+     "tomato",
+     "tomatoes",
+     "onion",
+     "onions",
+     "vegetable",
+     "vegetables",
+     "rice",
+     "milk",
+     "egg",
+     "eggs",
+     "dal"
+    ],
+    [
+     "price",
+     "prices",
+     "per kg",
+     "rate",
+     "rates",
+     "cost"
+    ]
+   ],
+   "note": "Added after testing: food price stories were only weak clues"
+  },
+  {
+   "id": "R062",
    "category": "tamil-nadu",
    "strength": "decides",
    "all": [
@@ -2048,17 +4185,20 @@
      "auto driver",
      "auto drivers",
      "auto-driver",
-     "auto-drivers"
+     "auto-drivers",
+     "bus",
+     "lorry",
+     "car driver"
     ],
     [
      "tamil nadu",
      "tamilnadu"
     ]
    ],
-   "note": "Autos / auto drivers in a Tamil Nadu story are Tamil Nadu news"
+   "note": "Autos / auto drivers / bus / lorry / car drivers in a Tamil Nadu story are Tamil Nadu news. Plain \"car\" removed so car launches and sales go to Automobile."
   },
   {
-   "id": "R002",
+   "id": "R063",
    "category": "crime",
    "strength": "decides",
    "all": [
@@ -2100,6 +4240,577 @@
     ]
    ],
    "note": "A party person who is arrested is a crime story, e.g. TVK functionary arrested"
+  },
+  {
+   "id": "R064",
+   "category": "automobile",
+   "strength": "strong",
+   "all": [
+    [
+     "launch",
+     "launched",
+     "launches",
+     "unveiled",
+     "unveils",
+     "unveil",
+     "debut",
+     "debuts",
+     "bookings"
+    ],
+    [
+     "car",
+     "cars",
+     "bike",
+     "bikes",
+     "motorcycle",
+     "scooter",
+     "suv",
+     "variant",
+     "edition",
+     "model"
+    ]
+   ],
+   "note": "Vehicle launch stories"
+  },
+  {
+   "id": "R065",
+   "category": "automobile",
+   "strength": "strong",
+   "all": [
+    [
+     "car",
+     "cars"
+    ],
+    [
+     "mileage",
+     "variant",
+     "variants",
+     "engine",
+     "sunroof",
+     "price",
+     "prices",
+     "bookings",
+     "waiting period",
+     "sales",
+     "showroom",
+     "dealership",
+     "dealerships"
+    ]
+   ],
+   "note": "Car business stories (car accidents stay Crime)"
+  },
+  {
+   "id": "R066",
+   "category": "automobile",
+   "strength": "strong",
+   "all": [
+    [
+     "bike",
+     "bikes"
+    ],
+    [
+     "mileage",
+     "engine",
+     "price",
+     "launched",
+     "variant",
+     "cc",
+     "sales"
+    ]
+   ],
+   "note": "Bike business stories"
+  },
+  {
+   "id": "R067",
+   "category": "energy",
+   "strength": "strong",
+   "all": [
+    [
+     "energy"
+    ],
+    [
+     "solar",
+     "renewable",
+     "power",
+     "electricity",
+     "green",
+     "wind",
+     "nuclear",
+     "ministry",
+     "minister",
+     "transition",
+     "capacity",
+     "grid",
+     "storage",
+     "security",
+     "efficiency"
+    ]
+   ],
+   "note": "\"energy\" alone is ambiguous (positive energy, energy drink)"
+  },
+  {
+   "id": "R068",
+   "category": "energy",
+   "strength": "strong",
+   "all": [
+    [
+     "solar"
+    ],
+    [
+     "subsidy",
+     "capacity",
+     "project",
+     "scheme",
+     "rooftop",
+     "installation"
+    ]
+   ],
+   "note": "Solar power, not solar eclipse (Space)"
+  },
+  {
+   "id": "R069",
+   "category": "energy",
+   "strength": "strong",
+   "all": [
+    [
+     "grid"
+    ],
+    [
+     "power",
+     "electricity",
+     "national",
+     "failure",
+     "collapse"
+    ]
+   ],
+   "note": "Power grid"
+  },
+  {
+   "id": "R070",
+   "category": "energy",
+   "strength": "strong",
+   "all": [
+    [
+     "transformer",
+     "transformers"
+    ],
+    [
+     "explosion",
+     "blast",
+     "burst",
+     "fire",
+     "failure",
+     "electricity",
+     "power",
+     "EB",
+     "substation"
+    ]
+   ],
+   "note": "Added after testing: electrical transformer stories (avoids the Transformers movie)"
+  },
+  {
+   "id": "R071",
+   "category": "defense",
+   "strength": "strong",
+   "all": [
+    [
+     "military",
+     "troops",
+     "soldier",
+     "soldiers",
+     "navy",
+     "naval",
+     "air force",
+     "armed forces",
+     "warship",
+     "warships",
+     "frigate",
+     "submarine",
+     "submarines",
+     "missile",
+     "missiles",
+     "fighter jet",
+     "fighter jets",
+     "army",
+     "jawan",
+     "jawans"
+    ],
+    [
+     "india",
+     "indian",
+     "rajnath",
+     "drdo",
+     "jammu",
+     "kashmir",
+     "ladakh",
+     "arunachal",
+     "sikkim",
+     "punjab",
+     "rajasthan",
+     "tamil nadu",
+     "chennai",
+     "coimbatore",
+     "theni",
+     "madurai",
+     "border",
+     "martyred",
+     "regiment",
+     "battalion",
+     "IAF",
+     "INS"
+    ]
+   ],
+   "note": "Generic military words count only with Indian context; foreign wars stay World"
+  },
+  {
+   "id": "R072",
+   "category": "defense",
+   "strength": "strong",
+   "all": [
+    [
+     "defence",
+     "defense"
+    ],
+    [
+     "ministry",
+     "minister",
+     "forces",
+     "services",
+     "exports",
+     "procurement",
+     "corridor",
+     "budget",
+     "deal",
+     "production",
+     "drdo",
+     "psu",
+     "army",
+     "navy",
+     "air force",
+     "military",
+     "personnel",
+     "academy"
+    ]
+   ],
+   "note": "\"defence\" alone also means legal / sports defence"
+  },
+  {
+   "id": "R073",
+   "category": "space",
+   "strength": "strong",
+   "all": [
+    [
+     "rocket",
+     "rockets"
+    ],
+    [
+     "launch",
+     "launched",
+     "launches",
+     "lift off",
+     "liftoff",
+     "lifts off",
+     "isro",
+     "nasa",
+     "spacex",
+     "satellite",
+     "orbit",
+     "mission",
+     "sriharikota",
+     "engine",
+     "stage"
+    ]
+   ],
+   "note": "\"rocket\" alone is also a verb (prices rocket) or war rockets"
+  },
+  {
+   "id": "R074",
+   "category": "space",
+   "strength": "strong",
+   "all": [
+    [
+     "satellite",
+     "satellites"
+    ],
+    [
+     "launch",
+     "launched",
+     "launches",
+     "orbit",
+     "isro",
+     "nasa",
+     "spacex",
+     "rocket",
+     "pslv",
+     "gslv",
+     "communication",
+     "navigation",
+     "earth observation",
+     "deployed",
+     "mission"
+    ]
+   ],
+   "note": "Avoids \"satellite rights\" (Cinema) and \"satellite town\""
+  },
+  {
+   "id": "R075",
+   "category": "space",
+   "strength": "strong",
+   "all": [
+    [
+     "rover"
+    ],
+    [
+     "mars",
+     "moon",
+     "lunar",
+     "pragyan",
+     "nasa",
+     "isro"
+    ]
+   ],
+   "note": "Avoids Land Rover (Automobile)"
+  },
+  {
+   "id": "R076",
+   "category": "space",
+   "strength": "strong",
+   "all": [
+    [
+     "galaxy",
+     "galaxies"
+    ],
+    [
+     "stars",
+     "telescope",
+     "black hole",
+     "milky way",
+     "astronomers"
+    ]
+   ],
+   "note": "Avoids Samsung Galaxy (Technology)"
+  },
+  {
+   "id": "R077",
+   "category": "space",
+   "strength": "strong",
+   "all": [
+    [
+     "orbit"
+    ],
+    [
+     "satellite",
+     "spacecraft",
+     "earth",
+     "moon",
+     "mars",
+     "isro",
+     "nasa"
+    ]
+   ],
+   "note": "Space orbit"
+  },
+  {
+   "id": "R078",
+   "category": "jobs",
+   "strength": "strong",
+   "all": [
+    [
+     "tnpsc",
+     "upsc",
+     "ssc",
+     "rrb",
+     "ibps",
+     "tnusrb",
+     "trb",
+     "mrb",
+     "psc"
+    ],
+    [
+     "notification",
+     "vacancies",
+     "vacancy",
+     "posts",
+     "recruitment",
+     "apply",
+     "application",
+     "jobs"
+    ]
+   ],
+   "note": "Recruitment notices go to Jobs; exam results stay Education"
+  },
+  {
+   "id": "R079",
+   "category": "jobs",
+   "strength": "strong",
+   "all": [
+    [
+     "posts"
+    ],
+    [
+     "vacant",
+     "filled",
+     "filling",
+     "recruitment",
+     "apply",
+     "notification",
+     "vacancies"
+    ]
+   ],
+   "note": "\"posts\" alone also means social media posts"
+  },
+  {
+   "id": "R080",
+   "category": "interesting-viral",
+   "strength": "strong",
+   "all": [
+    [
+     "viral"
+    ],
+    [
+     "video",
+     "videos",
+     "post",
+     "posts",
+     "clip",
+     "clips",
+     "photo",
+     "photos",
+     "reel",
+     "reels",
+     "social media",
+     "internet",
+     "netizens",
+     "instagram",
+     "online"
+    ]
+   ],
+   "note": "\"viral\" alone also means viral fever (Health)"
+  },
+  {
+   "id": "R081",
+   "category": "interesting-viral",
+   "strength": "strong",
+   "all": [
+    [
+     "world record"
+    ],
+    [
+     "guinness",
+     "longest",
+     "largest",
+     "biggest",
+     "tallest",
+     "heaviest",
+     "smallest",
+     "unique",
+     "attempt"
+    ]
+   ],
+   "note": "Record-attempt stories; sports records stay Sports"
+  },
+  {
+   "id": "R082",
+   "category": "crime",
+   "strength": "strong",
+   "all": [
+    [
+     "died",
+     "dies",
+     "dead",
+     "death",
+     "body"
+    ],
+    [
+     "swept away",
+     "drowned",
+     "drowns",
+     "drowning",
+     "washed away"
+    ]
+   ],
+   "note": "Added by Claude: drowning deaths are crime/accident news here"
+  },
+  {
+   "id": "R083",
+   "category": "india",
+   "strength": "decides",
+   "all": [
+    [
+     "union government",
+     "central government",
+     "union cabinet",
+     "union budget"
+    ],
+    [
+     "scheme",
+     "schemes",
+     "ration",
+     "subsidy",
+     "subsidies",
+     "allocation"
+    ]
+   ],
+   "note": "Added by Claude: central-government scheme stories are India news"
+  },
+  {
+   "id": "R084",
+   "category": "jobs",
+   "strength": "strong",
+   "all": [
+    [
+     "jobs",
+     "workforce"
+    ],
+    [
+     "cut",
+     "cuts",
+     "cutting",
+     "eliminate",
+     "eliminating",
+     "eliminates",
+     "slash",
+     "slashes",
+     "axe",
+     "axes",
+     "axing",
+     "trim",
+     "trims",
+     "downsizing",
+     "restructuring"
+    ]
+   ],
+   "note": "Added by Claude: job-cut stories are Jobs news"
+  },
+  {
+   "id": "R085",
+   "category": "defense",
+   "strength": "strong",
+   "all": [
+    [
+     "crpf",
+     "bsf",
+     "itbp",
+     "assam rifles"
+    ],
+    [
+     "jawan",
+     "jawans",
+     "killed",
+     "martyred",
+     "ambush",
+     "maoist",
+     "maoists",
+     "naxal",
+     "naxals",
+     "encounter",
+     "border",
+     "terror",
+     "terrorist",
+     "terrorists"
+    ]
+   ],
+   "note": "Added by Claude: a CRPF/BSF jawan killed or in an operation is Defense (CRPF alone is only a weak clue)"
   }
  ],
  "leadRoles": {

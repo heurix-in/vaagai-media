@@ -85,7 +85,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 
 /* ---------- nav (sticky glass) ---------- */
 .topnav{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.78);-webkit-backdrop-filter:blur(16px) saturate(180%);backdrop-filter:blur(16px) saturate(180%);border-bottom:1px solid var(--line)}
-.nav-in{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;justify-content:center}
+.nav-in{display:flex;flex-wrap:wrap;gap:0 2px;scrollbar-width:none;justify-content:center}
 .nav-in::-webkit-scrollbar{display:none}
 .topnav a{position:relative;padding:13px 11px;font:600 13.5px/1 var(--display);color:var(--ink2);white-space:nowrap}
 .topnav a::after{content:"";position:absolute;left:11px;right:11px;bottom:6px;height:7px;border-radius:2px;background:color-mix(in srgb,var(--c,var(--brand)) 26%,transparent);transform:scaleX(0);transform-origin:left;transition:transform .25s;z-index:-1}
@@ -365,7 +365,7 @@ a:hover>.thumb img,.cc a:hover .thumb img{transform:scale(1.04)}
   .catsecs{grid-template-columns:minmax(0,1fr)}
   .cat-layout,.art-layout{grid-template-columns:1fr}
   .side{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:24px}
-  .nav-in{justify-content:flex-start}
+  .nav-in{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto}
   .mast-l{display:none}
   .mast-in{grid-template-columns:auto 1fr}
   .brand{justify-self:start}

@@ -1,0 +1,995 @@
+{
+ "_comment": "Example headlines and the category each should get. Edited in the Test headlines sheet of config/category-rules.xlsx; run by npm test.",
+ "cases": [
+  {
+   "text": "Chennai Corporation to install 500 new streetlights in Velachery",
+   "expect": "tamil-nadu"
+  },
+  {
+   "text": "Coimbatore collector holds grievance meeting with farmers",
+   "expect": "tamil-nadu"
+  },
+  {
+   "text": "Autos to go off roads in Chennai as drivers strike across Tamil Nadu",
+   "expect": "tamil-nadu"
+  },
+  {
+   "text": "TN to set up 25 new Uzhavar Sandhai markets in Salem and Erode districts",
+   "expect": "tamil-nadu"
+  },
+  {
+   "text": "Tiruppur knitwear exporters seek GST relief from Centre",
+   "expect": "business"
+  },
+  {
+   "text": "Sri Lankan Navy arrests 12 Rameswaram fishermen",
+   "expect": "tamil-nadu",
+   "also": [
+    "crime"
+   ]
+  },
+  {
+   "text": "சென்னையில் இன்று குடிநீர் விநியோகம் நிறுத்தம்",
+   "expect": "infrastructure"
+  },
+  {
+   "text": "Space crunch: Chennai residents struggle for parking",
+   "expect": "tamil-nadu"
+  },
+  {
+   "text": "Kerala landslide: rescue operations continue in Wayanad",
+   "expect": "india"
+  },
+  {
+   "text": "Air India flight from Delhi diverted to Jaipur after technical snag",
+   "expect": "india"
+  },
+  {
+   "text": "Mumbai local train services hit after signal failure",
+   "expect": "india"
+  },
+  {
+   "text": "Union government extends free ration scheme for five more years",
+   "expect": "india",
+   "also": [
+    "food"
+   ]
+  },
+  {
+   "text": "Putin and Zelensky to meet in Turkey for peace talks",
+   "expect": "world"
+  },
+  {
+   "text": "Israel strikes Gaza; 40 killed in overnight raids",
+   "expect": "world"
+  },
+  {
+   "text": "Israeli military pounds Gaza as troops advance into Rafah",
+   "expect": "world"
+  },
+  {
+   "text": "Kuwait announces new visa rules for expats",
+   "expect": "world"
+  },
+  {
+   "text": "Iran fires missiles at Israel, raising fears of wider war",
+   "expect": "world"
+  },
+  {
+   "text": "Trump says US will impose fresh sanctions on Russia",
+   "expect": "world"
+  },
+  {
+   "text": "Hamas releases hostages as Gaza ceasefire holds",
+   "expect": "world"
+  },
+  {
+   "text": "Russian drone attack kills 5 in Kyiv",
+   "expect": "world"
+  },
+  {
+   "text": "Nuclear talks between US and Iran resume in Oman",
+   "expect": "world"
+  },
+  {
+   "text": "US H-1B visa fee hike worries Indian techies",
+   "expect": "world",
+   "also": [
+    "jobs",
+    "technology"
+   ]
+  },
+  {
+   "text": "Saudi Arabia announces new labour laws for expats",
+   "expect": "world",
+   "also": [
+    "jobs"
+   ]
+  },
+  {
+   "text": "DMK announces candidate for Erode East bypoll",
+   "expect": "politics"
+  },
+  {
+   "text": "Vijay's TVK to hold state conference in Madurai",
+   "expect": "politics"
+  },
+  {
+   "text": "Annamalai slams state government over law and order",
+   "expect": "politics"
+  },
+  {
+   "text": "Congress, DMK finalise seat sharing for 2026 polls",
+   "expect": "politics"
+  },
+  {
+   "text": "NEET exemption bill: Stalin writes to President",
+   "expect": "politics"
+  },
+  {
+   "text": "TVK cadres celebrate Vijay birthday with blood donation camp",
+   "expect": "politics"
+  },
+  {
+   "text": "Tamil Nadu cabinet approves new industrial policy",
+   "expect": "politics",
+   "also": [
+    "tamil-nadu",
+    "business"
+   ]
+  },
+  {
+   "text": "Sensex jumps 800 points; Nifty closes above 25,000",
+   "expect": "business"
+  },
+  {
+   "text": "Gold price in Chennai rises by Rs 400 per sovereign",
+   "expect": "business"
+  },
+  {
+   "text": "CPI inflation eases to 3.2% in October",
+   "expect": "business"
+  },
+  {
+   "text": "RBI keeps repo rate unchanged at 5.5%",
+   "expect": "business",
+   "also": [
+    "india"
+   ]
+  },
+  {
+   "text": "Infosys reports 8% rise in quarterly profit",
+   "expect": "business"
+  },
+  {
+   "text": "Petrol, diesel prices unchanged today",
+   "expect": "business",
+   "also": [
+    "energy"
+   ]
+  },
+  {
+   "text": "Crude oil prices fall amid Middle East tensions",
+   "expect": "business",
+   "also": [
+    "energy"
+   ]
+  },
+  {
+   "text": "Wipro Q3 net profit rises 7%",
+   "expect": "business"
+  },
+  {
+   "text": "Adani Group shares surge after SEBI order",
+   "expect": "business"
+  },
+  {
+   "text": "Gold prices rocket to record high",
+   "expect": "business"
+  },
+  {
+   "text": "Diwali sales: Chennai shops see record crowds",
+   "expect": "business",
+   "also": [
+    "lifestyle"
+   ]
+  },
+  {
+   "text": "Defence stocks rally after budget announcement",
+   "expect": "business",
+   "also": [
+    "defense"
+   ]
+  },
+  {
+   "text": "Energy drink brand launches new flavour",
+   "expect": "business",
+   "also": [
+    "food",
+    "lifestyle"
+   ]
+  },
+  {
+   "text": "OpenAI launches new ChatGPT model with voice features",
+   "expect": "technology"
+  },
+  {
+   "text": "Google rolls out Gemini update for Android users",
+   "expect": "technology"
+  },
+  {
+   "text": "WhatsApp down for thousands of users across India",
+   "expect": "technology"
+  },
+  {
+   "text": "Apple launches iPhone 17 in India; price starts at Rs 79,900",
+   "expect": "technology"
+  },
+  {
+   "text": "Samsung Galaxy S26 launched with new AI features",
+   "expect": "technology"
+  },
+  {
+   "text": "ChatGPT down: users report outage worldwide",
+   "expect": "technology"
+  },
+  {
+   "text": "India beat Australia by 6 wickets in second ODI",
+   "expect": "sports"
+  },
+  {
+   "text": "Gukesh wins Tata Steel chess title",
+   "expect": "sports"
+  },
+  {
+   "text": "CSK retain Dhoni for IPL 2027",
+   "expect": "sports"
+  },
+  {
+   "text": "Neeraj Chopra sets national record with 90m throw",
+   "expect": "sports"
+  },
+  {
+   "text": "Chennai to host Asian Hockey Champions Trophy",
+   "expect": "sports"
+  },
+  {
+   "text": "Positive energy at CSK camp ahead of IPL",
+   "expect": "sports"
+  },
+  {
+   "text": "Silambam to be included in Khelo India games",
+   "expect": "sports",
+   "also": [
+    "culture-heritage"
+   ]
+  },
+  {
+   "text": "Rajinikanth's Jailer 2 trailer to release on Pongal",
+   "expect": "cinema"
+  },
+  {
+   "text": "Actor Pugazh's next film goes on floors",
+   "expect": "cinema"
+  },
+  {
+   "text": "Anirudh's new song from Coolie crosses 50M views",
+   "expect": "cinema"
+  },
+  {
+   "text": "Box office: Amaran crosses Rs 300 crore worldwide",
+   "expect": "cinema"
+  },
+  {
+   "text": "Netflix acquires satellite and OTT rights of Vidaamuyarchi",
+   "expect": "cinema"
+  },
+  {
+   "text": "Army of fans throng theatres for Coolie release",
+   "expect": "cinema"
+  },
+  {
+   "text": "Dengue cases rise in Chennai; health department issues advisory",
+   "expect": "health"
+  },
+  {
+   "text": "Govt hospital in Madurai performs first robotic surgery",
+   "expect": "health"
+  },
+  {
+   "text": "WHO warns of new bird flu strain",
+   "expect": "health"
+  },
+  {
+   "text": "Doctors perform rare heart transplant on 12-year-old",
+   "expect": "health"
+  },
+  {
+   "text": "Bus driver suffers heart attack while driving in Coimbatore, passengers safe",
+   "expect": "health"
+  },
+  {
+   "text": "Viral fever cases rise in Coimbatore",
+   "expect": "health"
+  },
+  {
+   "text": "TN Class 12 board exam results to be released on May 8",
+   "expect": "education"
+  },
+  {
+   "text": "Anna University semester exams postponed due to heavy rain",
+   "expect": "education",
+   "also": [
+    "weather"
+   ]
+  },
+  {
+   "text": "NEET UG 2027 registration begins; NTA releases information bulletin",
+   "expect": "education"
+  },
+  {
+   "text": "IIT Madras tops NIRF ranking for seventh year",
+   "expect": "education"
+  },
+  {
+   "text": "Students protest at Anna University over fee hike",
+   "expect": "education"
+  },
+  {
+   "text": "Youth hacked to death in Tirunelveli; three arrested",
+   "expect": "crime"
+  },
+  {
+   "text": "Police seize 50 kg ganja near Chennai Central railway station",
+   "expect": "crime"
+  },
+  {
+   "text": "DMK functionary arrested for assaulting toll plaza staff",
+   "expect": "crime"
+  },
+  {
+   "text": "BJP functionary murdered in Coimbatore",
+   "expect": "crime"
+  },
+  {
+   "text": "Idol theft: ancient Chola bronze idol recovered from US museum",
+   "expect": "crime",
+   "also": [
+    "culture-heritage"
+   ]
+  },
+  {
+   "text": "Chain snatcher held in Tambaram after CCTV chase",
+   "expect": "crime"
+  },
+  {
+   "text": "Two killed in road accident on Chennai-Bengaluru highway",
+   "expect": "crime"
+  },
+  {
+   "text": "Car rams into crowd in Coimbatore; 3 injured",
+   "expect": "crime"
+  },
+  {
+   "text": "Lorry overturns on Salem highway; driver killed",
+   "expect": "crime"
+  },
+  {
+   "text": "Cyber fraud: retired teacher loses Rs 40 lakh to fake trading app",
+   "expect": "crime"
+  },
+  {
+   "text": "Video of murder in broad daylight goes viral; police hunt for accused",
+   "expect": "crime"
+  },
+  {
+   "text": "Defence lawyer seeks bail for accused in murder case",
+   "expect": "crime"
+  },
+  {
+   "text": "Prank video lands YouTuber in police custody",
+   "expect": "crime",
+   "also": [
+    "interesting-viral"
+   ]
+  },
+  {
+   "text": "Heavy rain likely in 12 districts: IMD",
+   "expect": "weather"
+  },
+  {
+   "text": "Cyclone to make landfall near Puducherry tonight",
+   "expect": "weather"
+  },
+  {
+   "text": "Chennai records 40 degrees; heatwave warning issued",
+   "expect": "weather"
+  },
+  {
+   "text": "Potholed roads in Velachery to be relaid before monsoon",
+   "expect": "infrastructure"
+  },
+  {
+   "text": "Kilambakkam bus terminus: new skywalk to open next month",
+   "expect": "infrastructure"
+  },
+  {
+   "text": "Chennai Metro phase 2: tunnel boring completed in Porur",
+   "expect": "infrastructure"
+  },
+  {
+   "text": "Bridge collapses in Bihar, no casualties reported",
+   "expect": "infrastructure"
+  },
+  {
+   "text": "New flyover in Coimbatore opened for traffic",
+   "expect": "infrastructure"
+  },
+  {
+   "text": "Toll fee hike at 25 toll plazas in Tamil Nadu from April 1",
+   "expect": "infrastructure",
+   "also": [
+    "tamil-nadu"
+   ]
+  },
+  {
+   "text": "Today's horoscope: Rasi palan for all zodiac signs",
+   "expect": "lifestyle"
+  },
+  {
+   "text": "Couple ties the knot at underwater wedding in Puducherry",
+   "expect": "lifestyle",
+   "also": [
+    "interesting-viral"
+   ]
+  },
+  {
+   "text": "Ooty sees record tourist footfall during holidays",
+   "expect": "lifestyle",
+   "also": [
+    "tamil-nadu"
+   ]
+  },
+  {
+   "text": "Good morning! Have a wonderful day",
+   "expect": "lifestyle"
+  },
+  {
+   "text": "Five must-try biryani spots in Chennai",
+   "expect": "food"
+  },
+  {
+   "text": "Aavin hikes milk price by Rs 2 per litre",
+   "expect": "food",
+   "also": [
+    "business"
+   ]
+  },
+  {
+   "text": "FSSAI raids: 20 kg stale meat seized from restaurants",
+   "expect": "food",
+   "also": [
+    "crime"
+   ]
+  },
+  {
+   "text": "Swiggy, Zomato hike platform fee again",
+   "expect": "food",
+   "also": [
+    "business"
+   ]
+  },
+  {
+   "text": "Chennai hotel fined for serving cockroach in food",
+   "expect": "food"
+  },
+  {
+   "text": "Tomato prices soar to Rs 100 per kg in Koyambedu",
+   "expect": "food",
+   "also": [
+    "business"
+   ]
+  },
+  {
+   "text": "Maruti Suzuki launches new Dzire facelift at Rs 6.79 lakh",
+   "expect": "automobile"
+  },
+  {
+   "text": "Tata Motors to set up EV plant in Tamil Nadu",
+   "expect": "automobile"
+  },
+  {
+   "text": "Royal Enfield unveils new Himalayan 750",
+   "expect": "automobile"
+  },
+  {
+   "text": "Ola Electric scooter sales drop 30% in November",
+   "expect": "automobile"
+  },
+  {
+   "text": "Hyundai Creta crosses 10 lakh sales milestone",
+   "expect": "automobile"
+  },
+  {
+   "text": "Car sales in Tamil Nadu rise 12% during festive season",
+   "expect": "automobile"
+  },
+  {
+   "text": "Bharat NCAP gives 5-star rating to Mahindra XUV 3XO",
+   "expect": "automobile"
+  },
+  {
+   "text": "Tesla opens first showroom in Mumbai",
+   "expect": "automobile"
+  },
+  {
+   "text": "Driving licence: new RTO rules from January 1",
+   "expect": "automobile"
+  },
+  {
+   "text": "Land Rover Defender gets new variant in India",
+   "expect": "automobile"
+  },
+  {
+   "text": "Mahindra Thar Roxx bookings cross 1 lakh in an hour",
+   "expect": "automobile"
+  },
+  {
+   "text": "Bike taxi services banned in Karnataka",
+   "expect": "automobile",
+   "also": [
+    "india"
+   ]
+  },
+  {
+   "text": "Chennai MTC to induct 500 electric buses",
+   "expect": "automobile",
+   "also": [
+    "tamil-nadu"
+   ]
+  },
+  {
+   "text": "Hyundai to invest Rs 6,000 crore in Chennai plant, create 3,000 jobs",
+   "expect": "automobile",
+   "also": [
+    "business",
+    "jobs"
+   ]
+  },
+  {
+   "text": "Power cut in parts of Chennai tomorrow for maintenance work",
+   "expect": "energy"
+  },
+  {
+   "text": "Kudankulam unit 3 to start power generation by 2027",
+   "expect": "energy"
+  },
+  {
+   "text": "TN signs MoU for 5,000 MW green hydrogen project",
+   "expect": "energy"
+  },
+  {
+   "text": "Electricity tariff hike: TNPDCL proposes 4.8% increase",
+   "expect": "energy"
+  },
+  {
+   "text": "Rooftop solar subsidy under PM Surya Ghar extended",
+   "expect": "energy"
+  },
+  {
+   "text": "Coal India output rises 6% in November",
+   "expect": "energy",
+   "also": [
+    "business"
+   ]
+  },
+  {
+   "text": "LPG cylinder price cut by Rs 50",
+   "expect": "energy",
+   "also": [
+    "business"
+   ]
+  },
+  {
+   "text": "Tamil Nadu electricity board announces power shutdown in Madurai",
+   "expect": "energy"
+  },
+  {
+   "text": "NLC to expand thermal power capacity at Neyveli",
+   "expect": "energy"
+  },
+  {
+   "text": "Wind energy generation hits record in Tamil Nadu",
+   "expect": "energy"
+  },
+  {
+   "text": "Power demand in Tamil Nadu touches all-time high of 20,830 MW",
+   "expect": "energy"
+  },
+  {
+   "text": "Electricity bill shock for Chennai residents",
+   "expect": "energy"
+  },
+  {
+   "text": "Transformer explosion triggers fire in Madurai",
+   "expect": "energy",
+   "also": [
+    "crime"
+   ]
+  },
+  {
+   "text": "மின்கட்டண உயர்வு: பொதுமக்கள் அதிருப்தி",
+   "expect": "energy"
+  },
+  {
+   "text": "Keezhadi excavation unearths 2,600-year-old artefacts",
+   "expect": "culture-heritage"
+  },
+  {
+   "text": "UNESCO adds Maratha military landscapes to World Heritage list",
+   "expect": "culture-heritage"
+  },
+  {
+   "text": "Meenakshi Amman temple kumbabishekam on Feb 5; lakhs of devotees expected",
+   "expect": "culture-heritage"
+  },
+  {
+   "text": "Margazhi music season: 300 kutcheris across Chennai sabhas",
+   "expect": "culture-heritage"
+  },
+  {
+   "text": "Alanganallur jallikattu: 1,000 bulls registered",
+   "expect": "culture-heritage"
+  },
+  {
+   "text": "Thiruvalluvar Day: CM pays floral tribute",
+   "expect": "culture-heritage",
+   "also": [
+    "politics"
+   ]
+  },
+  {
+   "text": "Tirupati temple to introduce new darshan system",
+   "expect": "culture-heritage"
+  },
+  {
+   "text": "Chennai Book Fair to begin on January 8 at YMCA grounds",
+   "expect": "culture-heritage"
+  },
+  {
+   "text": "கீழடியில் 10ஆம் கட்ட அகழாய்வு தொடக்கம்",
+   "expect": "culture-heritage"
+  },
+  {
+   "text": "Adichanallur museum to open for public",
+   "expect": "culture-heritage"
+  },
+  {
+   "text": "Pongal 2027: Jallikattu dates announced",
+   "expect": "culture-heritage"
+  },
+  {
+   "text": "Thaipusam: lakhs of devotees throng Palani temple",
+   "expect": "culture-heritage"
+  },
+  {
+   "text": "Chola-era inscriptions found near Thanjavur",
+   "expect": "culture-heritage"
+  },
+  {
+   "text": "Sabarimala pilgrims rush; special buses operated",
+   "expect": "culture-heritage"
+  },
+  {
+   "text": "Kerala temple festival: elephant runs amok, 2 injured",
+   "expect": "culture-heritage",
+   "also": [
+    "crime",
+    "india"
+   ]
+  },
+  {
+   "text": "பாரம்பரிய கலைகளை காக்க அரசு நடவடிக்கை",
+   "expect": "culture-heritage",
+   "also": [
+    "politics"
+   ]
+  },
+  {
+   "text": "Indian Navy commissions stealth frigate INS Tamal",
+   "expect": "defense"
+  },
+  {
+   "text": "DRDO successfully test-fires Agni-5 missile",
+   "expect": "defense"
+  },
+  {
+   "text": "Rafale jets to be manufactured in India",
+   "expect": "defense"
+  },
+  {
+   "text": "Army jawan from Theni martyred in Kashmir encounter",
+   "expect": "defense"
+  },
+  {
+   "text": "Agniveer recruitment rally in Coimbatore from December 10",
+   "expect": "defense",
+   "also": [
+    "jobs"
+   ]
+  },
+  {
+   "text": "Rajnath Singh reviews defence corridor projects in Tamil Nadu",
+   "expect": "defense"
+  },
+  {
+   "text": "IAF fighter jet crashes in Rajasthan; pilot ejects safely",
+   "expect": "defense"
+  },
+  {
+   "text": "Indian Coast Guard rescues 15 fishermen off Nagapattinam",
+   "expect": "defense"
+  },
+  {
+   "text": "Pakistan violates ceasefire along LoC; Army retaliates",
+   "expect": "defense"
+  },
+  {
+   "text": "India, Russia sign deal for S-400 missile systems",
+   "expect": "defense",
+   "also": [
+    "world"
+   ]
+  },
+  {
+   "text": "Indian Navy evacuates Indians from war-hit Yemen",
+   "expect": "defense",
+   "also": [
+    "world"
+   ]
+  },
+  {
+   "text": "Army rescues 200 tourists stranded in Sikkim snowfall",
+   "expect": "defense"
+  },
+  {
+   "text": "BSF seizes drone carrying heroin near Punjab border",
+   "expect": "defense",
+   "also": [
+    "crime"
+   ]
+  },
+  {
+   "text": "CRPF jawan killed in Chhattisgarh Maoist attack",
+   "expect": "defense",
+   "also": [
+    "crime"
+   ]
+  },
+  {
+   "text": "Navy Day: President reviews Indian Navy fleet in Visakhapatnam",
+   "expect": "defense"
+  },
+  {
+   "text": "Ex-servicemen protest over OROP delay",
+   "expect": "defense",
+   "also": [
+    "politics"
+   ]
+  },
+  {
+   "text": "ISRO to launch PSLV-C62 from Sriharikota on January 12",
+   "expect": "space"
+  },
+  {
+   "text": "Gaganyaan: first uncrewed mission in December",
+   "expect": "space"
+  },
+  {
+   "text": "Shubhanshu Shukla returns to Earth after ISS mission",
+   "expect": "space"
+  },
+  {
+   "text": "NASA's Artemis II to fly astronauts around the Moon",
+   "expect": "space"
+  },
+  {
+   "text": "Kulasekarapattinam spaceport: land acquisition completed",
+   "expect": "space"
+  },
+  {
+   "text": "Supermoon tonight: best time to watch in Chennai",
+   "expect": "space"
+  },
+  {
+   "text": "Solar eclipse 2027: when and where to watch in India",
+   "expect": "space"
+  },
+  {
+   "text": "ISRO chairman offers prayers at Tiruchendur temple before launch",
+   "expect": "space",
+   "also": [
+    "culture-heritage"
+   ]
+  },
+  {
+   "text": "இஸ்ரோவின் ககன்யான் சோதனை வெற்றி",
+   "expect": "space"
+  },
+  {
+   "text": "Chandrayaan-4 to bring back lunar samples by 2028",
+   "expect": "space"
+  },
+  {
+   "text": "Skyroot to launch Vikram-1 rocket from Sriharikota",
+   "expect": "space"
+  },
+  {
+   "text": "Sunita Williams completes 9 months in space",
+   "expect": "space"
+  },
+  {
+   "text": "ISRO's NISAR satellite captures first images",
+   "expect": "space"
+  },
+  {
+   "text": "Asteroid to pass close to Earth this weekend",
+   "expect": "space"
+  },
+  {
+   "text": "Meteor shower visible in Tamil Nadu skies tonight",
+   "expect": "space"
+  },
+  {
+   "text": "Space sector reforms: Centre approves Rs 1,000 crore venture fund",
+   "expect": "space"
+  },
+  {
+   "text": "ஸ்ரீஹரிகோட்டாவில் இருந்து ராக்கெட் ஏவப்பட்டது",
+   "expect": "space"
+  },
+  {
+   "text": "TNPSC Group 4 notification: 3,935 vacancies announced",
+   "expect": "jobs"
+  },
+  {
+   "text": "Rozgar Mela: PM to distribute 51,000 appointment letters",
+   "expect": "jobs"
+  },
+  {
+   "text": "TCS to lay off 12,000 employees",
+   "expect": "jobs"
+  },
+  {
+   "text": "Job fair in Coimbatore on Saturday; 100 companies to participate",
+   "expect": "jobs"
+  },
+  {
+   "text": "Unemployment rate falls to 5.1% in October",
+   "expect": "jobs"
+  },
+  {
+   "text": "RRB NTPC 2026: last date to apply extended",
+   "expect": "jobs"
+  },
+  {
+   "text": "Campus placements: IIT Madras students bag 1,200 offers",
+   "expect": "jobs",
+   "also": [
+    "education"
+   ]
+  },
+  {
+   "text": "Startup layoffs: 5,000 lose jobs in 2026",
+   "expect": "jobs"
+  },
+  {
+   "text": "அரசு வேலைவாய்ப்பு: 2000 காலிப்பணியிடங்கள் அறிவிப்பு",
+   "expect": "jobs"
+  },
+  {
+   "text": "Infosys to hire 20,000 freshers this year",
+   "expect": "jobs"
+  },
+  {
+   "text": "TNUSRB to fill 3,600 police constable posts",
+   "expect": "jobs"
+  },
+  {
+   "text": "Bank jobs: SBI announces 13,000 clerk vacancies",
+   "expect": "jobs"
+  },
+  {
+   "text": "IT layoffs continue as Amazon cuts 14,000 roles",
+   "expect": "jobs"
+  },
+  {
+   "text": "Unemployment among graduates rises in Kerala",
+   "expect": "jobs"
+  },
+  {
+   "text": "Walk-in interview for nurses at Madurai GH",
+   "expect": "jobs",
+   "also": [
+    "health"
+   ]
+  },
+  {
+   "text": "MGNREGA wages hiked by Rs 25 per day",
+   "expect": "jobs"
+  },
+  {
+   "text": "Railway recruitment: 9,000 technician posts, apply online",
+   "expect": "jobs"
+  },
+  {
+   "text": "Viral video: Chennai auto driver's English skills win hearts",
+   "expect": "interesting-viral"
+  },
+  {
+   "text": "Netizens react to man's bizarre wedding invitation",
+   "expect": "interesting-viral"
+  },
+  {
+   "text": "Bengaluru techie's LinkedIn post goes viral",
+   "expect": "interesting-viral"
+  },
+  {
+   "text": "Kerala man sets Guinness World Record for longest dosa",
+   "expect": "interesting-viral"
+  },
+  {
+   "text": "Elephant calf's adorable video melts hearts online",
+   "expect": "interesting-viral"
+  },
+  {
+   "text": "Police constable's dance video goes viral",
+   "expect": "interesting-viral"
+  },
+  {
+   "text": "Man builds working car from scrap; video goes viral",
+   "expect": "interesting-viral"
+  },
+  {
+   "text": "Anand Mahindra shares quirky video of jugaad bike",
+   "expect": "interesting-viral"
+  },
+  {
+   "text": "Girl's dance with grandmother wins hearts online",
+   "expect": "interesting-viral"
+  },
+  {
+   "text": "Man eats 50 idlis in 10 minutes, video goes viral",
+   "expect": "interesting-viral"
+  },
+  {
+   "text": "Bizarre: Snake found inside shoe in Coimbatore home",
+   "expect": "interesting-viral"
+  },
+  {
+   "text": "Netizens slam actor for controversial remark",
+   "expect": "interesting-viral",
+   "also": [
+    "cinema"
+   ]
+  },
+  {
+   "text": "Bharatanatyam dancer performs for 24 hours, enters Guinness world record",
+   "expect": "interesting-viral",
+   "also": [
+    "culture-heritage"
+   ]
+  },
+  {
+   "text": "வைரல் வீடியோ: யானையின் சேட்டை",
+   "expect": "interesting-viral"
+  },
+  {
+   "text": "🚨 Breaking: Massive fire at Ennore warehouse",
+   "expect": "tamil-nadu",
+   "also": [
+    "crime"
+   ]
+  }
+ ]
+}

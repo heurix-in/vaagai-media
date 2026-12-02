@@ -9,7 +9,9 @@
     "start": "node server.js",
     "fetch": "node scripts/fetch-once.js",
     "recategorize": "node scripts/recategorize.js",
-    "test": "node scripts/test-classifier.js && node backend/awards/test/backend.test.js && node backend/awards-worker/test/worker.test.mjs",
+    "test": "node scripts/test-classifier.js && node backend/awards/test/backend.test.js && node backend/awards-worker/test/worker.test.mjs && python3 -W ignore scripts/category-rules.py check",
+    "rules:export": "python3 scripts/category-rules.py export",
+    "rules:import": "python3 scripts/category-rules.py import",
     "awards:page": "node scripts/make-awards-page.js"
   },
   "engines": { "node": ">=18" },

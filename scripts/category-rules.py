@@ -13,6 +13,7 @@ import json, os, sys
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 JSON_PATH = os.path.join(ROOT, 'config', 'categories.json')
 XLSX_PATH = os.path.join(ROOT, 'config', 'category-rules.xlsx')
+TESTS_PATH = os.path.join(ROOT, 'config', 'headline-tests.json')
 
 try:
     import openpyxl
@@ -88,7 +89,7 @@ def export_xlsx():
         ('Exact capitals', 'Yes = the word only matches when written exactly like that, e.g.  ED  (the agency) but not  ed.  Leave No for normal matching.'),
         ('Whole words only', 'Words match whole words: road matches "road" and "Road" but not "roadshow" or "broad". Add the plural or other forms as their own words (road | roads).'),
         ('Language', 'English rows match English text. Tamil rows match Tamil text anywhere inside a word (no word-boundary check) and can only be single words, Strong or Weak.'),
-        ('Other sheets', 'Categories: names, colours and how heavy each category counts (Weight). Lead titles: words such as Singer or Actor that, at the very start of a post, give Cinema an extra clue. Settings: what to do when nothing matches.'),
+        ('Other sheets', 'Categories: names, colours and how heavy each category counts (Weight). Lead titles: words such as Singer or Actor that, at the very start of a post, give Cinema an extra clue. Settings: what to do when nothing matches. Test headlines: example headlines with the category each should get; they are checked against the real classifier before changes go live.'),
         ('Examples', 'Row:  Crime | TVK | functionary | arrested | Decides   means a post with TVK and functionary and arrested is always Crime.   Row:  Politics | DMK | | | Decides   means any post with DMK is Politics (unless a longer Decides row fires).'),
         ('Changing a rule', 'Edit or add rows in the Rules sheet. Choose the category and strength from the drop-downs. Keep one row per rule. Do not rename the "Slug" column in Categories.'),
     ]
@@ -212,6 +213,26 @@ def export_xlsx():
     dv_name.add('B2:B3')
     wsx.freeze_panes = 'A2'
 
+    # ---- Test headlines (checked by `npm test` against the real classifier)
+    wt = wb.create_sheet('Test headlines')
+    header(wt, 1, ['#', 'Headline', 'Expected category', 'Also acceptable (comma separated)'], [6, 90, 22, 30])
+    tests = json.load(open(TESTS_PATH, encoding='utf-8')).get('cases', []) if os.path.exists(TESTS_PATH) else []
+    for i, t in enumerate(tests, 1):
+        vals = [i, t['text'], slug_to_name[t['expect']], ', '.join(slug_to_name[x] for x in t.get('also', []))]
+        for j, v in enumerate(vals, 1):
+            c = wt.cell(row=i + 1, column=j, value=(v or None))
+            c.font = body
+            if j == 2:
+                c.alignment = wrap
+    wt.freeze_panes = 'A2'
+    wt.auto_filter.ref = f'A1:D{len(tests) + 1}'
+    dv_t = DataValidation(type='list', formula1=f'=Categories!$B$2:$B${n+1}', allow_blank=True)
+    wt.add_data_validation(dv_t)
+    dv_t.add(f'C2:C{len(tests) + 500}')
+    wt.cell(row=1, column=6, value='Add your own example headlines here: the headline and the category it should get. "npm test" runs every one of them through the real classifier, so a rule change that breaks one is caught before it goes live.').font = Font(name=FONT, size=9, italic=True, color='555555')
+    wt.column_dimensions['F'].width = 70
+    wt['F1'].alignment = wrap
+
     wb.move_sheet('Rules', offset=-1)  # Read me, Rules, Categories, ...
     wb.save(XLSX_PATH)
     print('wrote', XLSX_PATH, f'({last - 1} rule rows)')
@@ -320,6 +341,46 @@ def read_workbook():
             errors.append(f'Settings: default category for {label} is not in the Categories sheet')
     if not isinstance(sec, (int, float)):
         errors.append('Settings: minimum score must be a number')
+    # example headlines (new sheet 'Test headlines', or the older 'Test results' sheet)
+    tests = None
+    for tname in ('Test headlines', 'Test results'):
+        if tname not in wb.sheetnames:
+            continue
+        wt = wb[tname]
+        hdr = None
+        for r in range(1, min(wt.max_row, 30) + 1):
+            cells = [str(wt.cell(row=r, column=c).value or '').lower() for c in range(1, 9)]
+            if any('headline' in x for x in cells) and any('expected' in x for x in cells):
+                hdr = (r, cells)
+                break
+        if not hdr:
+            continue
+        r0, cells = hdr
+        hc = next(i for i, x in enumerate(cells, 1) if 'headline' in x)
+        ec = next(i for i, x in enumerate(cells, 1) if 'expected' in x)
+        ac = next((i for i, x in enumerate(cells, 1) if 'also' in x), None)
+        tests = []
+        for r in range(r0 + 1, wt.max_row + 1):
+            text, exp = val(wt, r, hc), val(wt, r, ec)
+            if not text:
+                continue
+            if exp not in name_to_slug:
+                errors.append(f'{tname} row {r}: expected category "{exp}" is not in the Categories sheet')
+                continue
+            also = []
+            if ac and val(wt, r, ac):
+                for nm in str(val(wt, r, ac)).split(','):
+                    nm = nm.strip()
+                    if nm and nm not in name_to_slug:
+                        errors.append(f'{tname} row {r}: "{nm}" is not a category')
+                    elif nm:
+                        also.append(name_to_slug[nm])
+            case = {'text': str(text), 'expect': name_to_slug[exp]}
+            if also:
+                case['also'] = also
+            tests.append(case)
+        break
+
     if errors:
         raise SystemExit('Problems found in the workbook:\n  ' + '\n  '.join(errors))
 
@@ -331,14 +392,19 @@ def read_workbook():
     for c in cats:
         if not c['ta']:
             c.pop('ta')
-    return cfg
+    return cfg, tests
 
 
 def import_xlsx():
-    cfg = read_workbook()
+    cfg, tests = read_workbook()
     with open(JSON_PATH, 'w', encoding='utf-8') as f:
         json.dump(cfg, f, ensure_ascii=False, indent=1)
         f.write('\n')
+    if tests is not None:
+        with open(TESTS_PATH, 'w', encoding='utf-8') as f:
+            json.dump({'_comment': 'Example headlines and the category each should get. Edited in the Test headlines sheet of config/category-rules.xlsx; run by npm test.', 'cases': tests}, f, ensure_ascii=False, indent=1)
+            f.write('\n')
+        print('wrote', TESTS_PATH, f'({len(tests)} headlines)')
     print('wrote', JSON_PATH, f"({sum(len(c['en']) + len(c.get('ta', [])) for c in cfg['categories'])} single words, {len(cfg.get('rules', []))} combinations)")
 
 
@@ -357,8 +423,12 @@ def check():
     if not os.path.exists(XLSX_PATH):
         print('config/category-rules.xlsx is missing: run  python3 scripts/category-rules.py export')
         return 1
-    a = canon(read_workbook())
+    cfg_x, tests_x = read_workbook()
+    a = canon(cfg_x)
     b = canon(json.load(open(JSON_PATH, encoding='utf-8')))
+    tj = json.load(open(TESTS_PATH, encoding='utf-8')).get('cases', []) if os.path.exists(TESTS_PATH) else []
+    if tests_x is not None and json.dumps(tests_x, sort_keys=True) != json.dumps(tj, sort_keys=True):
+        a += ' [tests differ]'
     if a != b:
         print('config/category-rules.xlsx and config/categories.json differ. After editing categories.json run  python3 scripts/category-rules.py export;  after editing the workbook run  python3 scripts/category-rules.py import')
         return 1
