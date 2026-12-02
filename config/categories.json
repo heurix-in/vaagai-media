@@ -1,5 +1,5 @@
 {
- "_comment": "Editable keyword rules. Each category: slug, name, taName (Tamil label), weight, color, en (English keywords), ta (Tamil keywords). 'en' keywords match as whole words/phrases (case-insensitive, hashtags included). 'ta' keywords match as substrings (Tamil is agglutinative, so stems like 'அமைச்சர்' also catch 'அமைச்சரின்'). 'weight' multiplies each hit; geographic categories have lower weight so topical ones win as the primary category, while the post still appears on the geographic page as a secondary category. Prefix an English keyword with = to make it case-sensitive (e.g. =US, =CM) so short acronyms do not match ordinary words. Prefix a keyword with ~ to mark it WEAK (ambiguous everyday words such as ~baby, ~court, ~minister): a weak word counts half and can never decide a category by itself; a category needs one full point of evidence (one strong word, or two weak ones). Flags can be combined, e.g. ~=ABC. 'fallback' is the category for breaking posts (starting with the siren emoji) that match nothing; 'fallbackPlain' is used for other posts (quotes, jokes, one-liners) that match nothing. 'maxEvidence' caps how much a geographic category can pile up from many place names. Prefix a keyword with ! to force it: whenever it appears in a post, that post's primary category is this one (e.g. !road puts every road story under Infrastructure).",
+ "_comment": "Editable keyword rules. Each category: slug, name, taName (Tamil label), weight, color, en (English keywords), ta (Tamil keywords). 'en' keywords match as whole words/phrases (case-insensitive, hashtags included). 'ta' keywords match as substrings (Tamil is agglutinative, so stems like 'அமைச்சர்' also catch 'அமைச்சரின்'). 'weight' multiplies each hit; geographic categories have lower weight so topical ones win as the primary category, while the post still appears on the geographic page as a secondary category. Prefix an English keyword with = to make it case-sensitive (e.g. =US, =CM) so short acronyms do not match ordinary words. Prefix a keyword with ~ to mark it WEAK (ambiguous everyday words such as ~baby, ~court, ~minister): a weak word counts half and can never decide a category by itself; a category needs one full point of evidence (one strong word, or two weak ones). Flags can be combined, e.g. ~=ABC. 'fallback' is the category for breaking posts (starting with the siren emoji) that match nothing; 'fallbackPlain' is used for other posts (quotes, jokes, one-liners) that match nothing. 'maxEvidence' caps how much a geographic category can pile up from many place names. Prefix a keyword with ! to force it: whenever it appears in a post, that post's primary category is this one (e.g. !road puts every road story under Infrastructure). 'combos' (bottom of file): when a post contains at least one word from EVERY group in 'all', its primary category is forced to 'category' (e.g. an 'autos' story that also says 'Tamil Nadu' is a Tamil Nadu story). A combo beats single forced (!) words.",
  "fallback": "india",
  "secondaryMinScore": 1,
  "categories": [
@@ -2017,5 +2017,26 @@
    ]
   }
  ],
- "fallbackPlain": "lifestyle"
+ "fallbackPlain": "lifestyle",
+ "combos": [
+  {
+   "note": "autos + Tamil Nadu",
+   "category": "tamil-nadu",
+   "all": [
+    [
+     "autos",
+     "auto rickshaw",
+     "auto rickshaws",
+     "auto-rickshaw",
+     "auto-rickshaws",
+     "autorickshaw",
+     "autorickshaws"
+    ],
+    [
+     "tamil nadu",
+     "tamilnadu"
+    ]
+   ]
+  }
+ ]
 }

@@ -184,6 +184,14 @@
     {
       "text": "🚨 TVK, PMK and VCK leaders attend the all-party meeting on flood relief",
       "expect": "politics"
+    },
+    {
+      "text": "🚨 Autos across Tamil Nadu will face steep fines and permit suspension from Dec 7 if they overcharge commuters. With a six-month window given for digital meters, the Transport Department ordered drivers to display the revised tariff chart until then.",
+      "expect": "tamil-nadu"
+    },
+    {
+      "text": "🚨 Auto-rickshaw drivers in TamilNadu to get digital fare meters, government announces",
+      "expect": "tamil-nadu"
     }
   ]
 }
