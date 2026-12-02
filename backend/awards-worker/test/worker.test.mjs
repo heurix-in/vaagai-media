@@ -23,6 +23,27 @@ await t('categories and options match the poll page and the old server exactly',
   assert.deepStrictEqual(OPTIONS, old);
 });
 
+await t('PIN change: devices that already voted still get in; the PIN switches itself off at the launch time', async () => {
+  const { poll } = makePoll({ PIN: '2027' });
+  assert.strictEqual((await call(poll, 'POST', '/', { pin: '2027', device: dev(1), cat: 'movie', opt: 'dc' })).body.ok, true);
+  /* the PIN changes: this device has no PIN any more, but it has voted */
+  poll.env.PIN = '5555';
+  assert.strictEqual((await call(poll, 'GET', '/?a=check&pin=2027&device=' + dev(2))).body.ok, false, 'a device that never voted needs the new PIN');
+  assert.strictEqual((await call(poll, 'GET', '/?a=check&pin=0000&device=' + dev(1))).body.ok, true, 'a voter gets in');
+  assert.strictEqual((await call(poll, 'GET', '/?pin=&device=' + dev(1) + '&mine=1')).body.mine.movie, 'dc');
+  assert.strictEqual((await call(poll, 'POST', '/', { pin: '', device: dev(1), cat: 'actor', opt: 'suriya' })).body.ok, true, 'a voter can finish the other categories');
+  assert.notStrictEqual((await call(poll, 'GET', '/ws?device=' + dev(1), undefined, { Upgrade: 'websocket' })).status, 403, 'a voter may open the live feed');
+  assert.strictEqual((await call(poll, 'GET', '/ws?device=' + dev(2), undefined, { Upgrade: 'websocket' })).status, 403);
+  assert.strictEqual((await call(poll, 'POST', '/', { pin: '', device: dev(2), cat: 'movie', opt: 'dc' })).body.error, 'pin');
+  assert.strictEqual((await call(poll, 'GET', '/?a=check&pin=0000&device=bad')).body.ok, false, 'a made-up id gets nothing');
+  /* launch time */
+  const before = makePoll({ PIN: '2027', PIN_OFF_AT: new Date(Date.now() + 3600e3).toISOString() }).poll;
+  assert.deepStrictEqual((await call(before, 'GET', '/?a=check&pin=x')).body, { ok: false, error: 'pin' });
+  const after = makePoll({ PIN: '2027', PIN_OFF_AT: new Date(Date.now() - 1000).toISOString() }).poll;
+  assert.deepStrictEqual((await call(after, 'GET', '/?a=check')).body, { ok: true, open: true });
+  assert.strictEqual((await call(after, 'POST', '/', { device: dev(7), cat: 'movie', opt: 'dc' })).body.ok, true);
+});
+
 await t('PIN: wrong or missing is refused everywhere; default 0000; "off" opens it', async () => {
   const { poll } = makePoll();
   assert.strictEqual((await call(poll, 'GET', '/?a=check&pin=1234')).body.ok, false);

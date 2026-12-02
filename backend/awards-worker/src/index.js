@@ -21,7 +21,8 @@
  * the counts are always computed from the stored rows.
  *
  * Settings (Cloudflare dashboard → Worker → Settings → Variables): PIN (default 0000, "off" opens the
- * poll), CLOSES_AT (default 2026-12-24T23:59:00+05:30). Secret: ADMIN_KEY.
+ * poll; it also opens by itself at PIN_OFF_AT, default 3 Dec 2026 5:55 pm IST, "none" disables that; devices that
+ * have already voted always get in), CLOSES_AT (default 2026-12-24T23:59:00+05:30). Secret: ADMIN_KEY.
  */
 
 import { DurableObject } from 'cloudflare:workers';
@@ -39,6 +40,7 @@ export const OPTIONS = {
   'tvk-debut': ['outstanding', 'very-good', 'good', 'average', 'disappointing'],
 };
 const DEFAULT_CLOSES = '2026-12-24T23:59:00+05:30';
+const DEFAULT_PIN_OFF_AT = '2026-12-03T17:55:00+05:30'; // PIN opens up for everyone at 5:55 pm IST on 3 Dec 2026, ahead of the 6 pm launch
 const POLL_NAME = 'vaagai-awards-2026';
 const ORIGINS = ['https://vaagaimedia.in', 'https://www.vaagaimedia.in'];
 const LOCAL = /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
@@ -105,8 +107,12 @@ export class Poll extends DurableObject {
 
   /* ---------- settings ---------- */
   pinSetting() { const p = this.env.PIN; return p === undefined || p === null || String(p).trim() === '' ? '0000' : String(p).trim(); }
-  pinOff() { return this.pinSetting().toLowerCase() === 'off'; }
-  pinOk(p) { return this.pinOff() || String(p || '') === this.pinSetting(); }
+  /* The PIN switches itself off at PIN_OFF_AT (launch time); set the PIN_OFF_AT variable to "none" to disable that. */
+  pinOffAt() { const v = this.env.PIN_OFF_AT === undefined ? DEFAULT_PIN_OFF_AT : String(this.env.PIN_OFF_AT); const t = Date.parse(v); return isNaN(t) ? Infinity : t; }
+  pinOff() { return this.pinSetting().toLowerCase() === 'off' || Date.now() >= this.pinOffAt(); }
+  /* A device that has already voted keeps access when the PIN changes (its random device id is its pass). */
+  hasVoted(device) { return devOk(device) && this.sql.exec('SELECT 1 AS x FROM votes WHERE device = ? LIMIT 1', device).toArray().length > 0; }
+  pinOk(p, device) { return this.pinOff() || String(p || '') === this.pinSetting() || this.hasVoted(device); }
   closesAt() { const t = Date.parse(this.env.CLOSES_AT || DEFAULT_CLOSES); return isNaN(t) ? Date.parse(DEFAULT_CLOSES) : t; }
   adminOk(k) { return safeEq(k, this.env.ADMIN_KEY); }
 
@@ -152,7 +158,7 @@ export class Poll extends DurableObject {
     try {
       if (url.pathname === '/ws') {
         if (req.headers.get('Upgrade') !== 'websocket') return json({ ok: false, error: 'websocket' }, 426);
-        if (!this.pinOk(p.pin) && !this.adminOk(p.key)) return json({ ok: false, error: 'pin' }, 403);
+        if (!this.pinOk(p.pin, p.device) && !this.adminOk(p.key)) return json({ ok: false, error: 'pin' }, 403);
         const pair = new WebSocketPair();
         this.attach(pair[1]);
         return new Response(null, { status: 101, webSocket: pair[0] });
@@ -181,7 +187,7 @@ export class Poll extends DurableObject {
   }
 
   get(p) {
-    if (!this.pinOk(p.pin)) return { ok: false, error: 'pin' };
+    if (!this.pinOk(p.pin, p.device)) return { ok: false, error: 'pin' };
     if (p.a === 'check') return { ok: true, open: this.pinOff() };
     const res = { ok: true, ...this.getTally() };
     if (devOk(p.device) && p.mine === '1') res.mine = this.mine(p.device);
@@ -189,7 +195,7 @@ export class Poll extends DurableObject {
   }
 
   vote(b, ip, net) {
-    if (!this.pinOk(b.pin)) return { ok: false, error: 'pin' };
+    if (!this.pinOk(b.pin, b.device)) return { ok: false, error: 'pin' };
     const dev = b.device, cat = String(b.cat || ''), opt = String(b.opt || '');
     if (!devOk(dev)) return { ok: false, error: 'device' };
     if (!isOpt(cat, opt)) return { ok: false, error: 'option' };
@@ -214,7 +220,7 @@ export class Poll extends DurableObject {
   }
 
   saveAbout(b) {
-    if (!this.pinOk(b.pin)) return { ok: false, error: 'pin' };
+    if (!this.pinOk(b.pin, b.device)) return { ok: false, error: 'pin' };
     if (!devOk(b.device)) return { ok: false, error: 'device' };
     const city = String(b.city || '').replace(/\s+/g, ' ').trim().slice(0, 40);
     if (city && !/^[\p{L}\p{M} .,'()-]+$/u.test(city)) return { ok: false, error: 'city' };

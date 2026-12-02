@@ -38,6 +38,7 @@ export function makePoll(env = {}, file = ':memory:') {
     acceptWebSocket: (ws) => sockets.add(ws),
     getWebSockets: () => [...sockets].filter((s) => !s.closed),
   };
+  if (env.PIN_OFF_AT === undefined) env.PIN_OFF_AT = 'none'; // tests never depend on the real launch time (the same env object is kept: callers change it live)
   const poll = new Poll(ctx, env);
   return { poll, db, sockets, ctx };
 }

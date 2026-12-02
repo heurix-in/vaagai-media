@@ -1578,7 +1578,7 @@ function connectLive() {
   let u;
   try { u = new URL(API); } catch (e) { return; }
   u.protocol = u.protocol === 'https:' ? 'wss:' : 'ws:';
-  u.pathname = '/ws'; u.search = '?pin=' + encodeURIComponent(PIN);
+  u.pathname = '/ws'; u.search = '?pin=' + encodeURIComponent(PIN) + '&device=' + encodeURIComponent(DEVICE || '');
   let ws;
   try { ws = new WebSocket(u.href); } catch (e) { return; }
   live = ws;
@@ -1623,7 +1623,7 @@ function lockOut() {
 async function tryPin(p, saved) {
   const btn = $('#gGo'); btn.disabled = true; btn.textContent = 'Checking…'; $('#gErr').textContent = '';
   try {
-    const r = await api({a: 'check', pin: p, t: Date.now()});
+    const r = await api({a: 'check', pin: p, device: DEVICE, t: Date.now()});
     if (r && r.ok) {
       PIN = p; LS.set(PINK, p);
       openPoll(); return;
@@ -1657,7 +1657,7 @@ async function startRemoteGate() {
   PHONE = phone; S.privateBlock = !!priv && !LS.get(NPK);
   const saved = LS.get(PINK), p = typeof saved === 'string' && /^\d{4}$/.test(saved) ? saved : '';
   try {
-    const r = await api({a: 'check', pin: p, t: Date.now()});
+    const r = await api({a: 'check', pin: p, device: DEVICE, t: Date.now()});
     if (r && r.ok) { PIN = p; openPoll(); return; }
     if (p) { try { localStorage.removeItem(PINK); } catch (e) {} }
     showGate();

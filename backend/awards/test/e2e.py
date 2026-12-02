@@ -28,7 +28,9 @@ async def open_dev(b, errs, same_as=None, private_ok=True):
     return ctx, pg
 
 async def unlock(pg, pin='0000'):
-    await pg.wait_for_selector('#gate.on')
+    await pg.wait_for_function("!document.querySelector('#gate').classList.contains('on') || document.querySelector('#gForm').dataset.state === 'pin'", timeout=15000)
+    if await pg.evaluate("!document.querySelector('#gate').classList.contains('on')"):
+        return  # a device that has already voted gets straight in
     await pg.fill('#gPin', pin)
     if pin == '0000':
         await pg.wait_for_selector('#gate:not(.on)', state='attached', timeout=15000)
@@ -179,9 +181,20 @@ async def main():
         check(await dq.is_visible('#voteBtn'), '"I\'m not in a private window" brings the Vote button back')
 
         # PIN change locks everyone out
+        if LIVE: cx, dx = await open_dev(b, errs); await unlock(dx)
         urllib.request.urlopen(API + '/__setpin?pin=5555')
-        await d1.wait_for_selector('#gate.on', timeout=9000)
-        check('changed' in await d1.text_content('#gErr'), 'when the PIN changes, open pages go back to the PIN screen')
+        if LIVE:
+            # a page that has not voted yet is locked out; a device that already voted keeps its access
+            await dx.wait_for_selector('#gate.on', timeout=9000)
+            check('changed' in await dx.text_content('#gErr'), 'when the PIN changes, open pages go back to the PIN screen')
+            await d1.reload(); await d1.wait_for_selector('.lockmsg', timeout=15000)
+            check(await d1.evaluate("!document.querySelector('#gate').classList.contains('on')"), 'a device that already voted still sees the page after the PIN changes (no PIN asked)')
+            cn, dn = await open_dev(b, errs)
+            await dn.wait_for_function("document.querySelector('#gForm').dataset.state === 'pin'", timeout=15000)
+            check(True, 'a new visitor is asked for the new PIN')
+        else:
+            await d1.wait_for_selector('#gate.on', timeout=9000)
+            check('changed' in await d1.text_content('#gErr'), 'when the PIN changes, open pages go back to the PIN screen')
 
         # PIN switched off: new visitors go straight in, no PIN screen
         urllib.request.urlopen(API + '/__setpin?pin=off')
