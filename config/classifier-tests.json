@@ -260,6 +260,38 @@
     {
       "text": "🚨 Zomato warehouse manager in Bangalore told workers to learn Hindi or quit their jobs. He later apologised",
       "expect": "india"
+    },
+    {
+      "text": "🚨 Four IIT graduates were stunned after discovering that a pani puri seller reportedly earns ₹1.2 lakh monthly profit from one stall. He operates four outlets and owns a house and a Scorpio SUV.",
+      "expect": "business"
+    },
+    {
+      "text": "🚨 A Rs 200 lucky draw coupon wins a 6-year-old boy a Rs 50 lakh Toyota Fortuner in Madhya Pradesh. His grandmother had bought the coupon at a Garba event.",
+      "expect": "india"
+    },
+    {
+      "text": "🚨 A man from Telangana bought a Honda Activa scooter worth ₹1.23 lakh using ₹10 coins",
+      "expect": "india"
+    },
+    {
+      "text": "🚨 Toyota launches new Hyryder SUV variant in India, priced from ₹14 lakh ex-showroom",
+      "expect": "automobile"
+    },
+    {
+      "text": "🚨 Maruti Suzuki reports record car sales in October as festive bookings rise",
+      "expect": "automobile"
+    },
+    {
+      "text": "🚨 Three graduates in Uttar Pradesh learned to make fake ₹100 notes through Instagram reels, police said",
+      "expect": "crime"
+    },
+    {
+      "text": "🚨 Three graduates in Uttar Pradesh learned to make fake ₹100 notes through Instagram reels, deliberately",
+      "expect": "crime"
+    },
+    {
+      "text": "🚨 Instagram story of Influencer Sameeha Mariam aka \"thatpotatoface\".",
+      "expect": "interesting-viral"
     }
   ]
 }
