@@ -250,6 +250,40 @@
       "section": "Politics",
       "questions": [
         {
+          "id": "pollster",
+          "title": "Who is your go-to pollster?",
+          "options": [
+            {
+              "name": "Arungiri",
+              "image": "pollster--arungiri.jpg"
+            },
+            {
+              "name": "Vyasa (AwakeHindu)",
+              "image": "pollster--vyasa.jpg"
+            },
+            {
+              "name": "MacroMatrix",
+              "image": "pollster--macromatrix.jpg"
+            },
+            {
+              "name": "Idam Valam (JVC Screeram, Harish)",
+              "image": "pollster--idam-valam.jpg"
+            },
+            {
+              "name": "Edwin (Siva Talks)",
+              "image": "pollster--edwin.jpg"
+            },
+            {
+              "name": "Axis My India",
+              "image": "pollster--axis-my-india.jpg"
+            },
+            {
+              "name": "Kamakhya Analytics",
+              "image": "pollster--kamakhya-analytics.jpg"
+            }
+          ]
+        },
+        {
           "id": "tvk-debut",
           "title": "How would you rate the TVK government's debut performance?",
           "type": "rating",

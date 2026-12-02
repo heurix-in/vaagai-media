@@ -25,6 +25,7 @@ var OPTIONS = {
   'actress': ['nazriya', 'preity-mukundhan', 'mamitha-baiju', 'anishma-anilkumar', 'radhika-sarathkumar'],
   'song': ['chellame-magale', 'raga-of-revenge', 'radhimaa', 'pavazhamalli', 'neelothi'],
   'movie-reviewer': ['baradwaj-rangan', 'trendswood', 'prashanth-rangasamy', 'chrissuccess', 'blue-sattai-maaran'],
+  'pollster': ['arungiri', 'vyasa', 'macromatrix', 'idam-valam', 'edwin', 'axis-my-india', 'kamakhya-analytics'],
   'tvk-debut': ['outstanding', 'very-good', 'good', 'average', 'disappointing']
 };
 var DEFAULT_CLOSES = '2026-12-31T23:59:00+05:30';
