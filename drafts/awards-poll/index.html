@@ -284,7 +284,15 @@ mark{background:linear-gradient(transparent 52%,color-mix(in srgb,var(--ac) 30%,
 .stat .hand{position:relative;z-index:1;font-size:24px;color:#2fe0c2;transform:rotate(-4deg)}
 .next{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
 .next .cta{margin:0;flex:1 1 220px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
-.next .cta svg{width:18px;height:18px}
+.next .cta svg{width:18px;height:18px;flex:0 0 18px}
+.next .cta{font-size:15px;line-height:1.3;padding:12px 22px;min-height:54px;text-align:center}
+.shares{display:flex;gap:8px;flex:1 1 100%;justify-content:center;align-items:center;flex-wrap:wrap}
+.next .shares .btn-x,.next .shares .btn-ig{min-height:44px;padding:0 13px;font-size:13.5px;gap:6px;flex:0 0 auto}
+@media (max-width:389px){.shares .pre{display:none}}
+.shares .btn-ig{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;background:linear-gradient(45deg,#f9a03c,#d62976 55%,#6a3fd1);color:#fff;font-weight:600;border:0;cursor:pointer;transition:transform .2s}
+.shares .btn-ig:hover{transform:translateY(-2px)}
+.shares .btn-ig svg{width:15px;height:15px}
+.shares .iconbtn{flex:0 0 auto}
 .alldone{flex:1 1 100%;text-align:center;padding:14px;border-radius:18px;background:var(--teal-50);color:#08604f;font-weight:600}
 .alldone .hand{display:block;font-size:26px;color:var(--teal)}
 .pager{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px}
@@ -910,8 +918,9 @@ function nextActs(q, anyI) {
   if (QS.every(votedIn) || (S.cur === QS.length - 1 && votedIn(q))) h += aboutCard();
   if (QS.every(votedIn)) h += '<div class="alldone"><span class="hand">You voted in every category!</span>Thank you for being part of the Vaagai Awards 2026.<br><button class="ballotbtn" type="button" data-ballot><svg><use href="#i-card"/></svg>Get my ballot card</button></div>';
   else if (!isClosed() && anyI >= 0) h += '<button type="button" class="cta" data-go="' + anyI + '">Next: ' + esc(QS[anyI].t) + '<svg><use href="#i-right"/></svg></button>';
-  h += '<a class="btn-x" href="' + esc(xHref(text, catUrl(q))) + '" target="_blank" rel="noopener"><svg><use href="#i-x"/></svg>Post on X</a>';
-  h += '<button type="button" class="iconbtn" data-copy="' + esc(catUrl(q)) + '" aria-label="Copy link to this category" title="Copy link"><svg><use href="#i-link"/></svg></button>';
+  h += '<div class="shares"><a class="btn-x" href="' + esc(xHref(text, catUrl(q))) + '" target="_blank" rel="noopener"><svg><use href="#i-x"/></svg>Post on X</a>';
+  if (o) h += '<button type="button" class="btn-ig" data-story="' + esc(q.id) + '"><svg><use href="#i-ig"/></svg><span><span class="pre">Post on </span>Instagram</span></button>';
+  h += '<button type="button" class="iconbtn" data-copy="' + esc(catUrl(q)) + '" aria-label="Copy link to this category" title="Copy link"><svg><use href="#i-link"/></svg></button></div>';
   return h;
 }
 function countTo(el, to) {
@@ -1148,9 +1157,42 @@ const ACC = {mag: ['#d10069', '#ffe4f1'], teal: ['#0e9f8a', '#dcf5ef'], blue: ['
 const loadImg = src => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; });
 function rrect(x, c, y, w, h, r) { x.beginPath(); x.moveTo(c + r, y); x.arcTo(c + w, y, c + w, y + h, r); x.arcTo(c + w, y + h, c, y + h, r); x.arcTo(c, y + h, c, y, r); x.arcTo(c, y, c + w, y, r); x.closePath(); }
 function fit(x, t, w) { if (x.measureText(t).width <= w) return t; while (t.length > 1 && x.measureText(t + '…').width > w) t = t.slice(0, -1); return t + '…'; }
-async function makeBallot(fmt) {
+async function drawCatBody(x, W, H, q) {
+  const o = optOf(q, S.mine[q.id]); if (!o) return;
+  const [ac, ac50] = ACC[q.ac] || ACC.mag, cx = W / 2;
+  x.textAlign = 'center'; x.textBaseline = 'alphabetic';
+  // category chip
+  x.font = '700 36px Inter, sans-serif'; const cwid = Math.min(W - 120, x.measureText(q.t).width + 90);
+  rrect(x, cx - cwid / 2, 390, cwid, 74, 37); x.fillStyle = '#0d0d12'; x.fill();
+  x.fillStyle = '#fff'; x.fillText(fit(x, q.t, cwid - 60), cx, 438);
+  x.font = '700 64px Caveat, cursive'; x.fillStyle = ac; x.fillText('I voted for', cx, 560);
+  // photo
+  const R = 215, cy = 820, p = safeImg(o.photo), img = p ? await loadImg(p).catch(() => null) : null;
+  x.save(); x.shadowColor = 'rgba(13,13,18,.22)'; x.shadowBlur = 50; x.shadowOffsetY = 20; x.beginPath(); x.arc(cx, cy, R + 14, 0, Math.PI * 2); x.fillStyle = ac; x.fill(); x.restore();
+  x.save(); x.beginPath(); x.arc(cx, cy, R, 0, Math.PI * 2); x.closePath(); x.clip();
+  if (img) x.drawImage(img, cx - R, cy - R, R * 2, R * 2); else { x.fillStyle = ac50; x.fillRect(cx - R, cy - R, R * 2, R * 2); x.fillStyle = ac; x.font = '800 150px "Bricolage Grotesque", Inter, sans-serif'; x.fillText(o.mark || ini(o.name), cx, cy + 50); }
+  x.restore();
+  x.textAlign = 'center';
+  let fs = 84; x.font = '800 ' + fs + 'px "Bricolage Grotesque", Inter, sans-serif';
+  while (x.measureText(o.name).width > W - 140 && fs > 44) { fs -= 4; x.font = '800 ' + fs + 'px "Bricolage Grotesque", Inter, sans-serif'; }
+  x.fillStyle = '#0d0d12'; x.fillText(o.name, cx, 1120);
+  if (o.sub) { x.font = '500 34px Inter, sans-serif'; x.fillStyle = '#6b6b78'; x.fillText(fit(x, o.sub, W - 160), cx, 1168); }
+  // live results
+  const c = S.counts[q.id] || {}, t = tot(q), n = q.opts.length, y0 = 1236, step = Math.min(66, (H - 330 - y0) / n), bh = Math.round(step * .78);
+  x.textAlign = 'left';
+  q.opts.forEach((r, i) => {
+    const by = y0 + i * step, pct = t ? Math.round((c[r.id] || 0) / t * 100) : 0, mine = r.id === o.id, bx = 70, bw = W - 140;
+    rrect(x, bx, by, bw, bh, bh / 2); x.fillStyle = '#f1f1f5'; x.fill();
+    if (pct > 0) { x.save(); rrect(x, bx, by, bw, bh, bh / 2); x.clip(); x.fillStyle = mine ? ac : ac50; x.fillRect(bx, by, Math.max(bh, bw * pct / 100), bh); x.restore(); }
+    x.font = (mine ? '700 ' : '600 ') + Math.round(bh * .46) + 'px Inter, sans-serif'; x.fillStyle = mine && pct > 12 ? '#fff' : '#0d0d12';
+    x.fillText(fit(x, r.name, bw - 190), bx + 26, by + bh * .66);
+    x.textAlign = 'right'; x.fillStyle = '#0d0d12'; x.fillText(pct + '%', bx + bw - 26, by + bh * .66); x.textAlign = 'left';
+  });
+  x.textAlign = 'center'; x.font = '600 30px Inter, sans-serif'; x.fillStyle = '#6b6b78'; x.fillText('Vote at vaagaimedia.in/awards', cx, H - 300); x.textAlign = 'left';
+}
+async function makeBallot(fmt, catQ) {
   try { await Promise.all(['800 72px "Bricolage Grotesque"', '700 30px "Bricolage Grotesque"', '700 52px Caveat', '600 20px Inter', '500 24px Inter'].map(f => document.fonts.load(f))); } catch (e) {}
-  const story = fmt === 'story', W = story ? 1080 : 1600, H = story ? 1920 : 900, c = document.createElement('canvas'); c.width = W; c.height = H;
+  const story = fmt === 'story' || fmt === 'cat', W = story ? 1080 : 1600, H = story ? 1920 : 900, c = document.createElement('canvas'); c.width = W; c.height = H;
   const x = c.getContext('2d');
   x.fillStyle = '#fff'; x.fillRect(0, 0, W, H);
   [[1480, 90, 420, 'rgba(209,0,105,.16)'], [80, 760, 380, 'rgba(14,159,138,.14)'], [1500, 820, 360, 'rgba(47,107,255,.12)']].map(([a, b, r, col]) => [a * W / 1600, b * H / 900, r, col]).forEach(([cx, cy, r, col]) => {
@@ -1167,10 +1209,10 @@ async function makeBallot(fmt) {
   x.save(); x.translate(tx + w1 - 8, ty - 30); x.rotate(-0.012); x.fillStyle = 'rgba(209,0,105,.3)'; x.fillRect(0, 0, w2 + 16, 38); x.restore();
   x.fillStyle = '#0d0d12'; x.fillText('Vaagai Awards 2026', tx, ty);
   x.strokeStyle = '#2f6bff'; x.lineWidth = 6; x.lineCap = 'round'; x.beginPath(); x.moveTo(tx + w3, ty + 18); x.bezierCurveTo(tx + w3 + w4 * .3, ty + 8, tx + w3 + w4 * .6, ty + 26, tx + w3 + w4 + 6, ty + 14); x.stroke();
-  const voted = QS.filter(votedIn);
+  const voted = catQ ? [] : QS.filter(votedIn);
   x.font = '500 22px Inter, sans-serif'; x.fillStyle = '#6b6b78';
-  x.fillText('Voted in ' + voted.length + ' of ' + QS.length + ' categories  ·  ' + TAG, tx + 2, ty + 54);
-  x.save(); x.translate(story ? W - 190 : 1340, story ? 250 : 112); x.rotate(-0.08); x.font = '700 54px Caveat, cursive'; x.fillStyle = '#0e9f8a'; x.textAlign = 'center'; x.fillText('my picks!', 0, 0); x.restore();
+  x.fillText(catQ ? 'My pick  ·  ' + TAG : 'Voted in ' + voted.length + ' of ' + QS.length + ' categories  ·  ' + TAG, tx + 2, ty + 54);
+  x.save(); x.translate(story ? W - 190 : 1340, story ? 250 : 112); x.rotate(-0.08); x.font = '700 54px Caveat, cursive'; x.fillStyle = '#0e9f8a'; x.textAlign = 'center'; x.fillText(catQ ? 'my pick!' : 'my picks!', 0, 0); x.restore();
   x.restore();
   const avs = await Promise.all(voted.map(q => { const o = optOf(q, S.mine[q.id]), p = safeImg(o && o.photo); return p ? loadImg(p).catch(() => null) : null; }));
   const rowsPer = story ? Math.max(voted.length, 1) : Math.max(6, Math.ceil(voted.length / 2));
@@ -1193,7 +1235,8 @@ async function makeBallot(fmt) {
     x.strokeStyle = '#fff'; x.lineWidth = 3.5; x.lineJoin = 'round'; x.beginPath(); x.moveTo(cw - 49, 41); x.lineTo(cw - 42, 48); x.lineTo(cw - 30, 33); x.stroke();
     x.restore();
   });
-  if (!voted.length) { x.font = '700 40px Caveat, cursive'; x.fillStyle = '#6b6b78'; x.fillText('No votes yet — go pick your favourites!', 70, 300); }
+  if (catQ) await drawCatBody(x, W, H, catQ);
+  if (!voted.length && !catQ) { x.font = '700 40px Caveat, cursive'; x.fillStyle = '#6b6b78'; x.fillText('No votes yet — go pick your favourites!', 70, 300); }
   x.save(); x.translate(0, story ? H - 250 : 822); x.rotate(-0.018);
   x.fillStyle = '#d10069'; x.fillRect(-20, -6, W + 40, 92);
   x.fillStyle = '#0d0d12'; x.fillRect(-20, 4, W + 40, 76);
@@ -1208,11 +1251,14 @@ const IG_TIP = 'Tap Share to Instagram and pick Stories. If that is not offered,
 function showPick() { $('#bPick').hidden = false; $('#bView').hidden = true; $('#bSub').hidden = false; $('#bCloseRow').hidden = false; }
 async function openBallot() {
   $('#bScrim').classList.add('on');
+  $('#bTitle').textContent = 'Your ballot card'; $('#bBack').textContent = 'Back'; ballotFmt = 'x'; ballotQ = null;
   showPick();
 }
-async function showBallot(fmt) {
-  ballotFmt = fmt; lastBallot = null;
-  const story = fmt === 'story', n = QS.filter(votedIn).length;
+let ballotQ = null;
+async function showBallot(fmt, q) {
+  ballotFmt = fmt; ballotQ = q || null; lastBallot = null;
+  const story = fmt === 'story' || fmt === 'cat', n = QS.filter(votedIn).length;
+  $('#bTitle').textContent = fmt === 'cat' ? 'Your story card' : 'Your ballot card'; $('#bBack').textContent = fmt === 'cat' ? 'Close' : 'Back';
   $('#bPick').hidden = true; $('#bView').hidden = false; $('#bSub').hidden = true; $('#bCloseRow').hidden = true;
   $('#bPrev').classList.toggle('story', story);
   $('#bPrev').innerHTML = '<span class="ld">drawing your card…</span>';
@@ -1221,22 +1267,22 @@ async function showBallot(fmt) {
   $('#bDl').hidden = !(downloads || S.mode === 'local' || S.mode === 'remote');
   $('#bTip').innerHTML = story ? '<span class="hand">tip:</span>' + IG_TIP : '<span class="hand">tip:</span>save the card first, then attach it to your post on X so your followers see your picks.';
   try {
-    const c = await makeBallot(fmt);
+    const c = await makeBallot(fmt, ballotQ);
     const blob = await new Promise(r => c.toBlob(r, 'image/png'));
-    if (ballotFmt !== fmt) return;
+    if (ballotFmt !== fmt || ballotQ !== (q || null)) return;
     lastBallot = blob;
-    const img = new Image(); img.alt = 'Your Vaagai Awards 2026 ballot card'; img.src = c.toDataURL('image/png');
+    const img = new Image(); img.alt = fmt === 'cat' ? 'Your Vaagai Awards 2026 story card' : 'Your Vaagai Awards 2026 ballot card'; img.src = c.toDataURL('image/png');
     $('#bPrev').replaceChildren(img);
   } catch (e) { $('#bPrev').innerHTML = '<span class="ld">couldn’t draw the card, try again</span>'; }
 }
 $('#ballotBtn').addEventListener('click', openBallot);
 $('#bPick').addEventListener('click', e => { const b = e.target.closest('[data-fmt]'); if (b) showBallot(b.dataset.fmt); });
-$('#bBack').addEventListener('click', showPick);
+$('#bBack').addEventListener('click', () => { if (ballotFmt === 'cat') $('#bScrim').classList.remove('on'); else showPick(); });
 $('#bClose').addEventListener('click', () => $('#bScrim').classList.remove('on'));
 $('#bScrim').addEventListener('click', e => { if (e.target.id === 'bScrim') $('#bScrim').classList.remove('on'); });
 $('#bDl').addEventListener('click', async () => {
   if (!lastBallot) return;
-  const name = ballotFmt === 'story' ? 'vaagai-awards-2026-my-ballot-story.png' : 'vaagai-awards-2026-my-ballot.png';
+  const name = ballotFmt === 'cat' ? 'vaagai-awards-2026-' + ballotQ.slug + '-story.png' : ballotFmt === 'story' ? 'vaagai-awards-2026-my-ballot-story.png' : 'vaagai-awards-2026-my-ballot.png';
   if (downloads) {
     try { await downloads.save({filename: name, data: lastBallot}); toast('Ballot card saved.'); }
     catch (e) { if (e && e.code === 'declined') return; if (e && e.code === 'rate_limited') toast('One moment, then try again.'); else toast('Saving isn’t available here. Long-press the image to save it.'); }
@@ -1246,7 +1292,7 @@ $('#bDl').addEventListener('click', async () => {
 });
 $('#bIg').addEventListener('click', async () => {
   if (!lastBallot) return;
-  const file = new File([lastBallot], 'vaagai-awards-2026-my-ballot-story.png', {type: 'image/png'});
+  const file = new File([lastBallot], ballotFmt === 'cat' ? 'vaagai-awards-2026-' + ballotQ.slug + '-story.png' : 'vaagai-awards-2026-my-ballot-story.png', {type: 'image/png'});
   try {
     if (navigator.canShare && navigator.canShare({files: [file]})) { await navigator.share({files: [file]}); return; }
   } catch (e) { if (e && e.name === 'AbortError') return; }
@@ -1255,11 +1301,12 @@ $('#bIg').addEventListener('click', async () => {
 });
 $('#bCopy').addEventListener('click', async () => {
   if (!lastBallot) return;
-  try { await navigator.clipboard.write([new ClipboardItem({'image/png': lastBallot})]); toast(ballotFmt === 'story' ? 'Card copied. Paste it into your Instagram story!' : 'Card copied. Paste it into your post on X!'); }
+  try { await navigator.clipboard.write([new ClipboardItem({'image/png': lastBallot})]); toast(ballotFmt !== 'x' ? 'Card copied. Paste it into your Instagram story!' : 'Card copied. Paste it into your post on X!'); }
   catch (e) { toast('Copying images isn’t supported here. Use Download instead.'); }
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') { $('#bScrim').classList.remove('on'); $('#dlScrim').classList.remove('on'); } });
-$('#poll').addEventListener('click', e => { const b = e.target.closest('[data-copy]'); if (b) copyText(b.dataset.copy); if (e.target.closest('[data-ballot]')) openBallot(); });
+$('#poll').addEventListener('click', e => { const b = e.target.closest('[data-copy]'); if (b) copyText(b.dataset.copy); if (e.target.closest('[data-ballot]')) openBallot();
+  const st = e.target.closest('[data-story]'); if (st) { const q = QS.find(x => x.id === st.dataset.story); if (q) { $('#bScrim').classList.add('on'); showBallot('cat', q); } } });
 
 /* ---------- data ---------- */
 function applyNoms(list) {
