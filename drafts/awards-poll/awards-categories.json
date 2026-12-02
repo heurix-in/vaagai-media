@@ -59,6 +59,84 @@
           ]
         },
         {
+          "id": "couple-creators",
+          "title": "Favourite Couple Creators",
+          "options": [
+            {
+              "name": "Krish – Aish",
+              "image": "couple-creators--krish-aish.jpg"
+            },
+            {
+              "name": "Abi – Jay (let’s curry it)",
+              "image": "couple-creators--abi-jay.jpg"
+            },
+            {
+              "name": "Sathish – Deepa",
+              "image": "couple-creators--sathish-deepa.jpg"
+            },
+            {
+              "name": "Kriti – Ifthi (Namma Ooru Couple)",
+              "image": "couple-creators--kriti-ifthi.jpg"
+            },
+            {
+              "name": "Shakkthi – Sabari (Vennamava Vennamavan)",
+              "image": "couple-creators--shakkthi-sabari.jpg"
+            }
+          ]
+        },
+        {
+          "id": "women-creators-ig",
+          "title": "Favourite Solo Creator, Women (Instagram)",
+          "options": [
+            {
+              "name": "Legidha (Legu)",
+              "image": "women-creators-ig--legidha.jpg"
+            },
+            {
+              "name": "Sameeha (that potato face)",
+              "image": "women-creators-ig--sameeha.jpg"
+            },
+            {
+              "name": "Manisha (Manichoww)",
+              "image": "women-creators-ig--manisha.jpg"
+            },
+            {
+              "name": "Hazel Shiny",
+              "image": "women-creators-ig--hazel-shiny.jpg"
+            },
+            {
+              "name": "Deepika Venkatachalam",
+              "image": "women-creators-ig--deepika-venkatachalam.jpg"
+            }
+          ]
+        },
+        {
+          "id": "men-creators-ig",
+          "title": "Favourite Solo Creator, Men (Instagram)",
+          "options": [
+            {
+              "name": "Sarath Kumar (It’s Sarath Here)",
+              "image": "men-creators-ig--sarath-kumar.jpg"
+            },
+            {
+              "name": "Kishore (Kishtenics2024)",
+              "image": "men-creators-ig--kishore.jpg"
+            },
+            {
+              "name": "RJ Deepak",
+              "image": "men-creators-ig--rj-deepak.jpg"
+            },
+            {
+              "name": "Mohamed Ashik (abrokecollegekid)",
+              "image": "men-creators-ig--mohamed-ashik.jpg"
+            },
+            {
+              "name": "Veeramani Shanmuganathan",
+              "image": "men-creators-ig--veeramani-shanmuganathan.jpg"
+            }
+          ]
+        },
+        {
           "id": "stressbuster",
           "title": "Stressbuster X Page",
           "type": "choice",

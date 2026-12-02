@@ -18,6 +18,9 @@
 var OPTIONS = {
   'journalist': ['aravind-gunasekar', 'shabbir-ahmed', 'kannan-jeevanantham', 'savukku-shankar', 'kishore-k-swamy'],
   'content-creator': ['parithabangal', 'kaathadi-club', 'irfans-view', 'vj-siddhu-vlogz', 'nrfm-vlogs'],
+  'couple-creators': ['krish-aish', 'abi-jay', 'sathish-deepa', 'kriti-ifthi', 'shakkthi-sabari'],
+  'women-creators-ig': ['legidha', 'sameeha', 'manisha', 'hazel-shiny', 'deepika-venkatachalam'],
+  'men-creators-ig': ['sarath-kumar', 'kishore', 'rj-deepak', 'mohamed-ashik', 'veeramani-shanmuganathan'],
   'stressbuster': ['kutty-ak-annna', 'maara', 'raagh-ol'],
   'movie': ['baththa', 'mandaadi', 'dc', 'scene', 'blast'],
   'director': ['karthik-subburaj', 'balaji-tharaneetharan', 'arun-matheswaran', 'mathimaran', 'jithu-madhavan'],

@@ -337,6 +337,18 @@ mark{background:linear-gradient(transparent 52%,color-mix(in srgb,var(--ac) 30%,
 .bprev{position:relative;margin:4px 0 16px;border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 50px -30px rgba(13,13,18,.45);aspect-ratio:16/9;background:#f6f6f9;display:grid;place-items:center}
 .bprev img{width:100%;height:100%;display:block;object-fit:cover}
 .bprev .ld{font-family:Caveat,cursive;font-size:26px;color:var(--muted)}
+.bpick{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:6px 0 4px}
+.btile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:150px;padding:18px 12px;border-radius:22px;border:1.5px solid var(--line);background:#fff;font:inherit;color:var(--ink);cursor:pointer;text-align:center;transition:transform .2s,box-shadow .2s,border-color .2s}
+.btile:hover{transform:translateY(-3px);border-color:var(--ink);box-shadow:0 18px 30px -22px rgba(13,13,18,.5)}
+.btile .bi{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;color:#fff}
+.btile .bi svg{width:22px;height:22px}
+.btile .bi.x{background:var(--ink)}
+.btile .bi.ig{background:linear-gradient(45deg,#feda75,#fa7e1e 25%,#d62976 55%,#962fbf 80%,#4f5bd5)}
+.btile b{font-size:16px;font-weight:700}
+.btile small{font-size:13px;color:var(--muted)}
+.bprev.story{aspect-ratio:9/16;height:min(46vh,520px);width:auto;max-width:100%;margin-left:auto;margin-right:auto}
+.bacts .btn-ig{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 20px;border-radius:999px;background:linear-gradient(45deg,#f9a03c,#d62976 55%,#6a3fd1);color:#fff;font-weight:600;border:0;font:inherit;font-weight:600;cursor:pointer;flex:1 1 160px}
+.btn-ig svg{width:16px;height:16px}
 .bacts{display:flex;gap:10px;flex-wrap:wrap}
 .bacts .cta{margin:0;flex:1 1 180px;width:auto;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px}
 .bacts .cta svg{width:18px;height:18px}
@@ -526,6 +538,7 @@ body.gated>*:not(nav):not(#gate):not(svg):not(#toast){visibility:hidden}
  <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></symbol>
  <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3z"/></symbol>
  <symbol id="i-x2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+ <symbol id="i-ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></symbol>
  <symbol id="i-x" viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 3h3.1l-6.8 7.8L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></symbol>
   <symbol id="i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></symbol>
   <symbol id="i-card" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 10h6M7 14h10" stroke-linecap="round"/><circle cx="17" cy="9.5" r="1.5" fill="currentColor"/></symbol>
@@ -645,15 +658,23 @@ body.gated>*:not(nav):not(#gate):not(svg):not(#toast){visibility:hidden}
 <div class="scrim" id="bScrim">
  <div class="sheet glass bsheet" role="dialog" aria-modal="true" aria-labelledby="bTitle">
   <h2 id="bTitle">Your ballot card</h2>
-  <p>Your picks on one card, ready to post on X.</p>
-  <div class="bprev" id="bPrev"></div>
-  <div class="bacts">
-   <button class="cta" type="button" id="bDl"><svg><use href="#i-dl"/></svg>Download PNG</button>
-   <a class="btn-x" id="bX" href="#" target="_blank" rel="noopener"><svg><use href="#i-x"/></svg>Post on X</a>
-   <button class="ghost" type="button" id="bCopy"><svg><use href="#i-copy"/></svg>Copy image</button>
-   <button class="ghost" type="button" id="bClose">Close</button>
+  <p id="bSub">Your picks on one card. Where do you want to share it?</p>
+  <div class="bpick" id="bPick">
+   <button class="btile" type="button" data-fmt="x"><span class="bi x"><svg><use href="#i-x"/></svg></span><b>Post on X</b><small>Wide card, 16:9</small></button>
+   <button class="btile" type="button" data-fmt="story"><span class="bi ig"><svg><use href="#i-ig"/></svg></span><b>Instagram story</b><small>Tall card, 9:16</small></button>
   </div>
-  <p class="tip"><span class="hand">tip:</span>save the card first, then attach it to your post on X so your followers see your picks.</p>
+  <div id="bView" hidden>
+   <div class="bprev" id="bPrev"></div>
+   <div class="bacts">
+    <button class="cta" type="button" id="bDl"><svg><use href="#i-dl"/></svg>Download PNG</button>
+    <a class="btn-x" id="bX" href="#" target="_blank" rel="noopener"><svg><use href="#i-x"/></svg>Post on X</a>
+    <button class="btn-ig" type="button" id="bIg"><svg><use href="#i-ig"/></svg>Share to Instagram</button>
+    <button class="ghost" type="button" id="bCopy"><svg><use href="#i-copy"/></svg>Copy image</button>
+    <button class="ghost" type="button" id="bBack">Back</button>
+   </div>
+   <p class="tip" id="bTip"></p>
+  </div>
+  <div class="bacts" id="bCloseRow" style="margin-top:12px"><button class="ghost" type="button" id="bClose">Close</button></div>
  </div>
 </div>
 <div class="scrim" id="dlScrim">
@@ -694,7 +715,7 @@ body.gated>*:not(nav):not(#gate):not(svg):not(#toast){visibility:hidden}
 /* Final Vaagai Awards 2026 categories (from awards.docx), grouped by section. Photos are added per option. */
 const LOGO = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MjAgNDcwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IlZhYWdhaSI+CjxkZWZzPgo8cmFkaWFsR3JhZGllbnQgaWQ9InZyIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgY3g9IjMxMCIgY3k9IjMwMCIgcj0iMzAwIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM5ZTAwNTUiLz48c3RvcCBvZmZzZXQ9Ii4zOCIgc3RvcC1jb2xvcj0iI2QxMDA2OSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZmNmZiMyIvPjwvcmFkaWFsR3JhZGllbnQ+CjxsaW5lYXJHcmFkaWVudCBpZD0idnQiIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIwIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNiMzAwNWQiLz48c3RvcCBvZmZzZXQ9Ii41IiBzdG9wLWNvbG9yPSIjZDEwMDY5Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZTgzMThmIi8+PC9saW5lYXJHcmFkaWVudD4KPHJhZGlhbEdyYWRpZW50IGlkPSJ2cyIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiIGN4PSIzMTAiIGN5PSIzMDAiIHI9IjcwIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZjNkOWEiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNjMTAwNjIiLz48L3JhZGlhbEdyYWRpZW50Pgo8L2RlZnM+CjxwYXRoIGQ9Ik0zNzAuMCAzMDAuMEw2MDguMCAzMDAuME0zNjkuNyAyOTMuN0w2MDYuMiAyNjguOU0zNjguNyAyODcuNUw2MDAuOSAyMzguMk0zNjcuMSAyODEuNUw1OTIuMyAyMDguM00zNjQuOCAyNzUuNkw1ODAuMyAxNzkuNk0zNjIuMCAyNzAuMEw1NjUuNCAxNTIuNk0zNTguNSAyNjQuN0w1NDcuNiAxMjcuNE0zNTQuNiAyNTkuOUw1MjcuMyAxMDQuM00zNTAuMSAyNTUuNEw1MDQuOCA4My42TTM0NS4zIDI1MS41TDQ4MC40IDY1LjRNMzQwLjAgMjQ4LjBMNDU0LjQgNDkuOE0zMzQuNCAyNDUuMkw0MjcuMSAzNy4wTTMyOC41IDI0Mi45TDM5OC43IDI3LjBNMzIyLjUgMjQxLjNMMzY5LjYgMTkuOE0zMTYuMyAyNDAuM0wzMzkuOSAxNS40TTMxMC4wIDI0MC4wTDMxMC4wIDE0LjBNMzAzLjcgMjQwLjNMMjgwLjEgMTUuNE0yOTcuNSAyNDEuM0wyNTAuNCAxOS44TTI5MS41IDI0Mi45TDIyMS4zIDI3LjBNMjg1LjYgMjQ1LjJMMTkyLjkgMzcuME0yODAuMCAyNDguMEwxNjUuNiA0OS44TTI3NC43IDI1MS41TDEzOS42IDY1LjRNMjY5LjkgMjU1LjRMMTE1LjIgODMuNk0yNjUuNCAyNTkuOUw5Mi43IDEwNC4zTTI2MS41IDI2NC43TDcyLjQgMTI3LjRNMjU4LjAgMjcwLjBMNTQuNiAxNTIuNk0yNTUuMiAyNzUuNkwzOS43IDE3OS42TTI1Mi45IDI4MS41TDI3LjcgMjA4LjNNMjUxLjMgMjg3LjVMMTkuMSAyMzguMk0yNTAuMyAyOTMuN0wxMy44IDI2OC45TTI1MC4wIDMwMC4wTDEyLjAgMzAwLjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCN2cikiIHN0cm9rZS13aWR0aD0iOS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPHBhdGggZD0iTTI1OCAzMDBBNTIgNTIgMCAwIDEgMzYyIDMwMFoiIGZpbGw9InVybCgjdnMpIi8+CjxwYXRoIGQ9Ik0xMTYgMzExSDUwNEw0ODggMzMxSDM0NEwzMTAgMzc1TDI3NiAzMzFIMTMyWiBNMjkzIDMzNUgzMjdMMzEwIDM1N1oiIGZpbGw9IiNjMTAwNjIiIGZpbGwtcnVsZT0iZXZlbm9kZCIvPgo8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwIDE0KSI+PHBhdGggZD0iTTEyMi4wNzA5OTA0NDcwNTcxMSA0NDAuMCA5My42Njg2NTA0MzI5OTA2NSAzNzMuNTk4MDU4NjgwNzg1MzZIMTEzLjkzNjI4NDgxMzQwODQ2TDEzNy44ODY2ODYzMDM0NzYwNyA0MzEuMDczMjM1NjU4MTE2SDEyNS45MTc3ODMxNjI4OTIxMkwxNTAuNDE0NDU2ODU2MDk1MjYgMzczLjU5ODA1ODY4MDc4NTM2SDE2OC45NDg0MTQ3MTA5MzYyTDE0MC41NzU1MTE0OTkzODM4OCA0NDAuMFpNMTcyLjAyMjk0MTE4OTY2MzkyIDQ0MC4wIDIwMS4zNDQ0NDM1NjI5MTkzIDM3My41OTgwNTg2ODA3ODUzNkgyMTkuODQ4OTY0NjE1MjQ2MDhMMjQ5LjE5OTkwMzc5MTAxNTYzIDQ0MC4wSDIyOS43MDQyNDc3NTcyMTU5NEwyMDYuNzY0NjI5Nzc0NTA0NzUgMzgyLjc3OTk2NTk2ODY2NjE1SDIxNC4xMzc2NDkxNDY1MjE4OEwxOTEuMTk4MDMxMTYzODEwNyA0NDAuMFpNMTg4LjA1MTEwMDIyNzA2NTI2IDQyNy4wNzI5OTczMTE1NzE1IDE5Mi44ODkwMjc5MjQzNzMxOCA0MTMuMjQyODgyMTU4NzIzNEgyMjUuMzE3ODc2MjkyMTE3OEwyMzAuMTg1MjQwNzkxOTM5OSA0MjcuMDcyOTk3MzExNTcxNVpNMjUyLjI3NDQzMDI2OTc0MzMzIDQ0MC4wIDI4MS41OTU5MzI2NDI5OTg3IDM3My41OTgwNTg2ODA3ODUzNkgzMDAuMTAwNDUzNjk1MzI1NUwzMjkuNDUxMzkyODcxMDk1MDQgNDQwLjBIMzA5Ljk1NTczNjgzNzI5NTRMMjg3LjAxNjExODg1NDU4NDIgMzgyLjc3OTk2NTk2ODY2NjE1SDI5NC4zODkxMzgyMjY2MDEzTDI3MS40NDk1MjAyNDM4OTAxIDQ0MC4wWk0yNjguMzAyNTg5MzA3MTQ0NyA0MjcuMDcyOTk3MzExNTcxNSAyNzMuMTQwNTE3MDA0NDUyNiA0MTMuMjQyODgyMTU4NzIzNEgzMDUuNTY5MzY1MzcyMTk3MjRMMzEwLjQzNjcyOTg3MjAxOTMgNDI3LjA3Mjk5NzMxMTU3MTVaTTM3My43Mjc4NzA1MTA4NzUxIDQ0MS4zMTE3MDEwNDExMjU4NFEzNjUuNzgyNTI0ODQ2NDU1NjYgNDQxLjMxMTcwMTA0MTEyNTg0IDM1OS4wODgzNTEyNDc4MjExNSA0MzguNzk3OTEzMjYyNjEyN1EzNTIuMzk0MTc3NjQ5MTg2NyA0MzYuMjg0MTI1NDg0MDk5NTUgMzQ3LjQ3MjkwNTY1NTI3MzkgNDMxLjY1MDcwNzk5MzAxMTZRMzQyLjU1MTYzMzY2MTM2MTEgNDI3LjAxNzI5MDUwMTkyMzcgMzM5LjgzMDEzMjg5NDkzNjM2IDQyMC43MDU4MzEzMjIyODQ0UTMzNy4xMDg2MzIxMjg1MTE2NiA0MTQuMzk0MzcyMTQyNjQ1MDcgMzM3LjEwODYzMjEyODUxMTY2IDQwNi43OTkwMjkzNDAzOTI3UTMzNy4xMDg2MzIxMjg1MTE2NiAzOTkuMjAzNjg2NTM4MTQwMyAzMzkuODMwMTMyODk0OTM2MzYgMzkyLjg5MjIyNzM1ODUwMVEzNDIuNTUxNjMzNjYxMzYxMSAzODYuNTgwNzY4MTc4ODYxNjYgMzQ3LjUyMDMzNTYxMzM1OTA3IDM4MS45NDczNTA2ODc3NzM3UTM1Mi40ODkwMzc1NjUzNTcgMzc3LjMxMzkzMzE5NjY4NTc1IDM1OS4yNDg2MzQyNzc2NDc2IDM3NC44MDAxNDU0MTgxNzI2M1EzNjYuMDA4MjMwOTg5OTM4MiAzNzIuMjg2MzU3NjM5NjU5NSAzNzQuMTEzODU5Njg0MTg0MTUgMzcyLjI4NjM1NzYzOTY1OTVRMzgzLjQ0OTQyODUyMDY0MTMgMzcyLjI4NjM1NzYzOTY1OTUgMzkwLjg0MTk4ODQ1OTYwODUgMzc1LjQwMDM5NzA4ODAyMTJRMzk4LjIzNDU0ODM5ODU3NTcgMzc4LjUxNDQzNjUzNjM4Mjg1IDQwMy4xNDQzNzY3NDU1NDUzNCAzODQuMzg1OTYzMDYyMzExMkwzOTEuMTQ2MDM2ODAyNDQ3MiAzOTUuMjA2Njg2OTU5NTk4NlEzODcuNzUwNzI4MzQ2MTk5NyAzOTEuNDg0MjYyOTM1MDcwMyAzODMuNzg5NTM1MTQ3MjQ0MyAzODkuNjM0NDk0NTY5NzQ5MzRRMzc5LjgyODM0MTk0ODI4ODkgMzg3Ljc4NDcyNjIwNDQyODM1IDM3NS4wNDYxMjEwNjA2Mjg3NiAzODcuNzg0NzI2MjA0NDI4MzVRMzcwLjc4NzI4NTA4MjIxNzg2IDM4Ny43ODQ3MjYyMDQ0MjgzNSAzNjcuMjg0MDUzNjc4ODU1NSAzODkuMTI5MTAyODE2MDcxMVEzNjMuNzgwODIyMjc1NDkzMTYgMzkwLjQ3MzQ3OTQyNzcxMzg3IDM2MS4yODE3ODg4ODQ1NDgyMyAzOTIuOTkzNzgwNzI4NTQzN1EzNTguNzgyNzU1NDkzNjAzMyAzOTUuNTE0MDgyMDI5MzczNSAzNTcuNDIzNjYwNDgwNzAzNDYgMzk4Ljk5MTE1MTM4NDUzNTY3UTM1Ni4wNjQ1NjU0Njc4MDM3IDQwMi40NjgyMjA3Mzk2OTc4IDM1Ni4wNjQ1NjU0Njc4MDM3IDQwNi43OTkwMjkzNDAzOTI3UTM1Ni4wNjQ1NjU0Njc4MDM3IDQxMC45Njk1NTQ5MTEyNjExIDM1Ny40MjM2NjA0ODA3MDM0NiA0MTQuNDc5MzM1ODIzMjUxM1EzNTguNzgyNzU1NDkzNjAzMyA0MTcuOTg5MTE2NzM1MjQxNSAzNjEuMjgxNzg4ODg0NTQ4MjMgNDIwLjUyNDEzNjQzNzMyODRRMzYzLjc4MDgyMjI3NTQ5MzE2IDQyMy4wNTkxNTYxMzk0MTUzNCAzNjcuMjAzOTEyMTYzOTQyMyA0MjQuNDM2MjQ0MzA3ODg2MTdRMzcwLjYyNzAwMjA1MjM5MTQgNDI1LjgxMzMzMjQ3NjM1NyAzNzQuODIwNDE0OTE3MTQ2MTQgNDI1LjgxMzMzMjQ3NjM1N1EzNzkuMDI2OTI2Nzk5MTU2NTcgNDI1LjgxMzMzMjQ3NjM1NyAzODIuOTg0ODQ1MjQzNzk4MSA0MjQuNDI5Njk0Nzk5MjU4M1EzODYuOTQyNzYzNjg4NDM5NiA0MjMuMDQ2MDU3MTIyMTU5NjUgMzkxLjA1MTE3Njg4NjI3Njk1IDQxOS43MDk2MjIyNzA5NDA0M0w0MDEuNjAwNDIwMDUyMzA5MDYgNDMyLjg2OTE2ODUwMTk2ODU1UTM5NS44NTMxOTAyNDUwNjUxNSA0MzYuOTc3NTgxNjk5ODA1ODUgMzg4LjM5ODQ4MTk0Njc1NTcgNDM5LjE0NDY0MTM3MDQ2NThRMzgwLjk0Mzc3MzY0ODQ0NjIgNDQxLjMxMTcwMTA0MTEyNTg0IDM3My43Mjc4NzA1MTA4NzUxIDQ0MS4zMTE3MDEwNDExMjU4NFpNNDAxLjYwMDQyMDA1MjMwOTA2IDQzMi44NjkxNjg1MDE5Njg1NSAzODQuOTUwNjMzNDc2MjQwODUgNDMwLjQ2NDkyMzA1NDU3MTY3VjQwNS4zNzkzNjkzNjU4NDA4M0g0MDEuNjAwNDIwMDUyMzA5MDZaTTQxMS4yNTk2NDk3NzExNzczIDQ0MC4wIDQ0MC41ODExNTIxNDQ0MzI3IDM3My41OTgwNTg2ODA3ODUzNkg0NTkuMDg1NjczMTk2NzU5NDRMNDg4LjQzNjYxMjM3MjUyODk0IDQ0MC4wSDQ2OC45NDA5NTYzMzg3MjkzTDQ0Ni4wMDEzMzgzNTYwMTgxIDM4Mi43Nzk5NjU5Njg2NjYxNUg0NTMuMzc0MzU3NzI4MDM1Mkw0MzAuNDM0NzM5NzQ1MzI0MDcgNDQwLjBaTTQyNy4yODc4MDg4MDg1Nzg2IDQyNy4wNzI5OTczMTE1NzE1IDQzMi4xMjU3MzY1MDU4ODY1NSA0MTMuMjQyODgyMTU4NzIzNEg0NjQuNTU0NTg0ODczNjMxMTRMNDY5LjQyMTk0OTM3MzQ1MzIzIDQyNy4wNzI5OTczMTE1NzE1Wk00OTkuNTE1Mjg2MTQ4MDgyMiA0NDAuMFYzNzMuNTk4MDU4NjgwNzg1MzZINTE4LjMxMDkzNjQ1NzU0NzhWNDQwLjBaIiBmaWxsPSJ1cmwoI3Z0KSIvPgo8L2c+PC9zdmc+';
 /* Option photos supplied by Vaagai Media (square, embedded). Admin uploads still override these. */
-const PH = {"journalist/aravind-gunasekar":"img/journalist--aravind-gunasekar.jpg","journalist/shabbir-ahmed":"img/journalist--shabbir-ahmed.jpg","journalist/kannan-jeevanantham":"img/journalist--kannan-jeevanantham.jpg","journalist/savukku-shankar":"img/journalist--savukku-shankar.jpg","content-creator/parithabangal":"img/content-creator--parithabangal.jpg","content-creator/kaathadi-club":"img/content-creator--kaathadi-club.jpg","content-creator/irfans-view":"img/content-creator--irfans-view.jpg","content-creator/vj-siddhu-vlogz":"img/content-creator--vj-siddhu-vlogz.jpg","stressbuster/kutty-ak-annna":"img/stressbuster--kutty-ak-annna.jpg","stressbuster/maara":"img/stressbuster--maara.jpg","stressbuster/raagh-ol":"img/stressbuster--raagh-ol.jpg","song/chellame-magale":"img/song--chellame-magale.jpg","song/raga-of-revenge":"img/song--raga-of-revenge.jpg","song/radhimaa":"img/song--radhimaa.jpg","song/pavazhamalli":"img/song--pavazhamalli.jpg","movie/baththa":"img/movie--baththa.jpg","movie/mandaadi":"img/movie--mandaadi.jpg","movie/dc":"img/movie--dc.jpg","movie/scene":"img/movie--scene.jpg","movie/blast":"img/movie--blast.jpg","director/karthik-subburaj":"img/director--karthik-subburaj.jpg","director/balaji-tharaneetharan":"img/director--balaji-tharaneetharan.jpg","director/arun-matheswaran":"img/director--arun-matheswaran.jpg","director/mathimaran":"img/director--mathimaran.jpg","director/jithu-madhavan":"img/director--jithu-madhavan.jpg","actor/rishikanth":"img/actor--rishikanth.jpg","actor/sanath":"img/actor--sanath.jpg","actor/suriya":"img/actor--suriya.jpg","actor/soori":"img/actor--soori.jpg","actor/vijay-sethupathi":"img/actor--vijay-sethupathi.jpg","actress/nazriya":"img/actress--nazriya.jpg","actress/preity-mukundhan":"img/actress--preity-mukundhan.jpg","actress/mamitha-baiju":"img/actress--mamitha-baiju.jpg","actress/anishma-anilkumar":"img/actress--anishma-anilkumar.jpg","actress/radhika-sarathkumar":"img/actress--radhika-sarathkumar.jpg","movie-reviewer/trendswood":"img/movie-reviewer--trendswood.jpg","movie-reviewer/prashanth-rangasamy":"img/movie-reviewer--prashanth-rangasamy.jpg","movie-reviewer/chrissuccess":"img/movie-reviewer--chrissuccess.jpg","movie-reviewer/blue-sattai-maaran":"img/movie-reviewer--blue-sattai-maaran.jpg","journalist/kishore-k-swamy":"img/journalist--kishore-k-swamy.jpg","song/neelothi":"img/song--neelothi.jpg","content-creator/nrfm-vlogs":"img/content-creator--nrfm-vlogs.jpg","movie-reviewer/baradwaj-rangan":"img/movie-reviewer--baradwaj-rangan.jpg","pollster/arungiri":"img/pollster--arungiri.jpg","pollster/vyasa":"img/pollster--vyasa.jpg","pollster/macromatrix":"img/pollster--macromatrix.jpg","pollster/idam-valam":"img/pollster--idam-valam.jpg","pollster/edwin":"img/pollster--edwin.jpg","pollster/axis-my-india":"img/pollster--axis-my-india.jpg","pollster/kamakhya-analytics":"img/pollster--kamakhya-analytics.jpg"};
+const PH = {"journalist/aravind-gunasekar":"img/journalist--aravind-gunasekar.jpg","journalist/shabbir-ahmed":"img/journalist--shabbir-ahmed.jpg","journalist/kannan-jeevanantham":"img/journalist--kannan-jeevanantham.jpg","journalist/savukku-shankar":"img/journalist--savukku-shankar.jpg","content-creator/parithabangal":"img/content-creator--parithabangal.jpg","content-creator/kaathadi-club":"img/content-creator--kaathadi-club.jpg","content-creator/irfans-view":"img/content-creator--irfans-view.jpg","content-creator/vj-siddhu-vlogz":"img/content-creator--vj-siddhu-vlogz.jpg","stressbuster/kutty-ak-annna":"img/stressbuster--kutty-ak-annna.jpg","stressbuster/maara":"img/stressbuster--maara.jpg","stressbuster/raagh-ol":"img/stressbuster--raagh-ol.jpg","song/chellame-magale":"img/song--chellame-magale.jpg","song/raga-of-revenge":"img/song--raga-of-revenge.jpg","song/radhimaa":"img/song--radhimaa.jpg","song/pavazhamalli":"img/song--pavazhamalli.jpg","movie/baththa":"img/movie--baththa.jpg","movie/mandaadi":"img/movie--mandaadi.jpg","movie/dc":"img/movie--dc.jpg","movie/scene":"img/movie--scene.jpg","movie/blast":"img/movie--blast.jpg","director/karthik-subburaj":"img/director--karthik-subburaj.jpg","director/balaji-tharaneetharan":"img/director--balaji-tharaneetharan.jpg","director/arun-matheswaran":"img/director--arun-matheswaran.jpg","director/mathimaran":"img/director--mathimaran.jpg","director/jithu-madhavan":"img/director--jithu-madhavan.jpg","actor/rishikanth":"img/actor--rishikanth.jpg","actor/sanath":"img/actor--sanath.jpg","actor/suriya":"img/actor--suriya.jpg","actor/soori":"img/actor--soori.jpg","actor/vijay-sethupathi":"img/actor--vijay-sethupathi.jpg","actress/nazriya":"img/actress--nazriya.jpg","actress/preity-mukundhan":"img/actress--preity-mukundhan.jpg","actress/mamitha-baiju":"img/actress--mamitha-baiju.jpg","actress/anishma-anilkumar":"img/actress--anishma-anilkumar.jpg","actress/radhika-sarathkumar":"img/actress--radhika-sarathkumar.jpg","movie-reviewer/trendswood":"img/movie-reviewer--trendswood.jpg","movie-reviewer/prashanth-rangasamy":"img/movie-reviewer--prashanth-rangasamy.jpg","movie-reviewer/chrissuccess":"img/movie-reviewer--chrissuccess.jpg","movie-reviewer/blue-sattai-maaran":"img/movie-reviewer--blue-sattai-maaran.jpg","journalist/kishore-k-swamy":"img/journalist--kishore-k-swamy.jpg","song/neelothi":"img/song--neelothi.jpg","content-creator/nrfm-vlogs":"img/content-creator--nrfm-vlogs.jpg","movie-reviewer/baradwaj-rangan":"img/movie-reviewer--baradwaj-rangan.jpg","pollster/arungiri":"img/pollster--arungiri.jpg","pollster/vyasa":"img/pollster--vyasa.jpg","pollster/macromatrix":"img/pollster--macromatrix.jpg","pollster/idam-valam":"img/pollster--idam-valam.jpg","pollster/edwin":"img/pollster--edwin.jpg","pollster/axis-my-india":"img/pollster--axis-my-india.jpg","pollster/kamakhya-analytics":"img/pollster--kamakhya-analytics.jpg","couple-creators/krish-aish":"img/couple-creators--krish-aish.jpg","couple-creators/abi-jay":"img/couple-creators--abi-jay.jpg","couple-creators/sathish-deepa":"img/couple-creators--sathish-deepa.jpg","couple-creators/kriti-ifthi":"img/couple-creators--kriti-ifthi.jpg","couple-creators/shakkthi-sabari":"img/couple-creators--shakkthi-sabari.jpg","women-creators-ig/legidha":"img/women-creators-ig--legidha.jpg","women-creators-ig/sameeha":"img/women-creators-ig--sameeha.jpg","women-creators-ig/manisha":"img/women-creators-ig--manisha.jpg","women-creators-ig/hazel-shiny":"img/women-creators-ig--hazel-shiny.jpg","women-creators-ig/deepika-venkatachalam":"img/women-creators-ig--deepika-venkatachalam.jpg","men-creators-ig/sarath-kumar":"img/men-creators-ig--sarath-kumar.jpg","men-creators-ig/kishore":"img/men-creators-ig--kishore.jpg","men-creators-ig/rj-deepak":"img/men-creators-ig--rj-deepak.jpg","men-creators-ig/mohamed-ashik":"img/men-creators-ig--mohamed-ashik.jpg","men-creators-ig/veeramani-shanmuganathan":"img/men-creators-ig--veeramani-shanmuganathan.jpg"};
 const QS = [
  {id:'journalist', slug:'journalist', sec:'Media & Creators', t:'Go-to Journalist', ic:'mic', ac:'ink', note:'the voice you trust',
   q:'Who is your *go-to journalist*?',
@@ -702,6 +723,15 @@ const QS = [
  {id:'content-creator', slug:'content-creator', sec:'Media & Creators', t:'Favourite Content Creators', ic:'play', ac:'mag', note:'binge-worthy',
   q:'Which *content creator* did you enjoy the most in 2026?',
   o:[['parithabangal','Parithabangal'],['kaathadi-club','Kaathadi Club'],['irfans-view','Irfan’s View'],['vj-siddhu-vlogz','VJ Siddhu Vlogz'],['nrfm-vlogs','NRFM Vlogs']]},
+ {id:'couple-creators', slug:'couple-creators', sec:'Media & Creators', t:'Favourite Couple Creators', ic:'heart', ac:'mag', note:'relationship goals',
+  q:'Which *couple* on content creation is your favourite?',
+  o:[['krish-aish','Krish – Aish'],['abi-jay','Abi – Jay','let’s curry it'],['sathish-deepa','Sathish – Deepa'],['kriti-ifthi','Kriti – Ifthi','Namma Ooru Couple'],['shakkthi-sabari','Shakkthi – Sabari','Vennamava Vennamavan']]},
+ {id:'women-creators-ig', slug:'women-creators-ig', sec:'Media & Creators', t:'Favourite Solo Creator, Women (Instagram)', ic:'star', ac:'teal', note:'scroll-stoppers',
+  q:'Which *woman solo creator* on Instagram is your favourite?',
+  o:[['legidha','Legidha','Legu'],['sameeha','Sameeha','that potato face'],['manisha','Manisha','Manichoww'],['hazel-shiny','Hazel Shiny'],['deepika-venkatachalam','Deepika Venkatachalam']]},
+ {id:'men-creators-ig', slug:'men-creators-ig', sec:'Media & Creators', t:'Favourite Solo Creator, Men (Instagram)', ic:'play', ac:'blue', note:'reels on repeat',
+  q:'Which *man solo creator* on Instagram is your favourite?',
+  o:[['sarath-kumar','Sarath Kumar','It’s Sarath Here'],['kishore','Kishore','Kishtenics2024'],['rj-deepak','RJ Deepak'],['mohamed-ashik','Mohamed Ashik','abrokecollegekid'],['veeramani-shanmuganathan','Veeramani Shanmuganathan']]},
  {id:'stressbuster', slug:'stressbuster', sec:'Media & Creators', t:'Stressbuster X Page', ic:'smile', ac:'teal', note:'your daily dose of laughs',
   q:'Which *stressbuster* X page makes your day?',
   o:[['kutty-ak-annna','Kutty – AK Annna'],['maara','Maara'],['raagh-ol','Raagh-ol']]},
@@ -868,8 +898,9 @@ function renderResults(force) {
       row.classList.toggle('lead', lead);
       row.title = plural(n);
     });
-    countTo($('#totN'), t);
-    $('#totL').textContent = (t === 1 ? 'vote' : 'votes') + ' cast so far';
+    const tn = $('#totN'), tl = $('#totL');
+    if (tn) countTo(tn, t);
+    if (tl) tl.textContent = (t === 1 ? 'vote' : 'votes') + ' cast so far';
   }));
 }
 function nextActs(q, anyI) {
@@ -1117,15 +1148,16 @@ const ACC = {mag: ['#d10069', '#ffe4f1'], teal: ['#0e9f8a', '#dcf5ef'], blue: ['
 const loadImg = src => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; });
 function rrect(x, c, y, w, h, r) { x.beginPath(); x.moveTo(c + r, y); x.arcTo(c + w, y, c + w, y + h, r); x.arcTo(c + w, y + h, c, y + h, r); x.arcTo(c, y + h, c, y, r); x.arcTo(c, y, c + w, y, r); x.closePath(); }
 function fit(x, t, w) { if (x.measureText(t).width <= w) return t; while (t.length > 1 && x.measureText(t + '…').width > w) t = t.slice(0, -1); return t + '…'; }
-async function makeBallot() {
+async function makeBallot(fmt) {
   try { await Promise.all(['800 72px "Bricolage Grotesque"', '700 30px "Bricolage Grotesque"', '700 52px Caveat', '600 20px Inter', '500 24px Inter'].map(f => document.fonts.load(f))); } catch (e) {}
-  const W = 1600, H = 900, c = document.createElement('canvas'); c.width = W; c.height = H;
+  const story = fmt === 'story', W = story ? 1080 : 1600, H = story ? 1920 : 900, c = document.createElement('canvas'); c.width = W; c.height = H;
   const x = c.getContext('2d');
   x.fillStyle = '#fff'; x.fillRect(0, 0, W, H);
-  [[1480, 90, 420, 'rgba(209,0,105,.16)'], [80, 760, 380, 'rgba(14,159,138,.14)'], [1500, 820, 360, 'rgba(47,107,255,.12)']].forEach(([cx, cy, r, col]) => {
+  [[1480, 90, 420, 'rgba(209,0,105,.16)'], [80, 760, 380, 'rgba(14,159,138,.14)'], [1500, 820, 360, 'rgba(47,107,255,.12)']].map(([a, b, r, col]) => [a * W / 1600, b * H / 900, r, col]).forEach(([cx, cy, r, col]) => {
     const g = x.createRadialGradient(cx, cy, 0, cx, cy, r); g.addColorStop(0, col); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, W, H);
   });
   [[0, 0], [W, H]].forEach(([ox, oy]) => { for (let i = 0; i < 2600; i++) { const a = Math.random() * Math.PI / 2, d = Math.pow(Math.random(), 1.8) * 360; const px = ox ? ox - Math.cos(a) * d : Math.cos(a) * d, py = oy ? oy - Math.sin(a) * d : Math.sin(a) * d; x.fillStyle = 'rgba(13,13,18,' + (0.04 + Math.random() * 0.16) * (1 - d / 360) + ')'; x.fillRect(px, py, 1 + Math.random() * 1.6, 1 + Math.random() * 1.6); } });
+  x.save(); if (story) x.translate(0, 90);
   try {
     const lg = await loadImg(LOGO);
     x.drawImage(lg, 62, 46, 158, 120);
@@ -1138,26 +1170,31 @@ async function makeBallot() {
   const voted = QS.filter(votedIn);
   x.font = '500 22px Inter, sans-serif'; x.fillStyle = '#6b6b78';
   x.fillText('Voted in ' + voted.length + ' of ' + QS.length + ' categories  ·  ' + TAG, tx + 2, ty + 54);
-  x.save(); x.translate(1340, 112); x.rotate(-0.08); x.font = '700 54px Caveat, cursive'; x.fillStyle = '#0e9f8a'; x.textAlign = 'center'; x.fillText('my picks!', 0, 0); x.restore();
+  x.save(); x.translate(story ? W - 190 : 1340, story ? 250 : 112); x.rotate(-0.08); x.font = '700 54px Caveat, cursive'; x.fillStyle = '#0e9f8a'; x.textAlign = 'center'; x.fillText('my picks!', 0, 0); x.restore();
+  x.restore();
   const avs = await Promise.all(voted.map(q => { const o = optOf(q, S.mine[q.id]), p = safeImg(o && o.photo); return p ? loadImg(p).catch(() => null) : null; }));
-  const colW = 710, boxH = 80, gapY = 92, y0 = 214;
+  const rowsPer = story ? Math.max(voted.length, 1) : Math.max(6, Math.ceil(voted.length / 2));
+  const y0 = story ? 380 : 214, yEnd = story ? H - 290 : 800, gapY = Math.min(story ? 112 : 92, (yEnd - y0) / rowsPer);
+  const boxH = Math.round(gapY * .87), k = boxH / 80, colW = story ? W - 120 : 710, cw = colW / k;
   voted.forEach((q, i) => {
-    const col = i < 6 ? 0 : 1, row = col ? i - 6 : i, bx = 70 + col * 750, by = y0 + row * gapY, o = optOf(q, S.mine[q.id]), [ac, ac50] = ACC[q.ac];
-    x.save(); x.shadowColor = 'rgba(13,13,18,.08)'; x.shadowBlur = 18; x.shadowOffsetY = 6; rrect(x, bx, by, colW, boxH, 22); x.fillStyle = '#fff'; x.fill(); x.restore();
-    rrect(x, bx, by, colW, boxH, 22); x.strokeStyle = '#e9e9ef'; x.lineWidth = 1.5; x.stroke();
-    const ax = bx + 48, ay = by + boxH / 2;
+    const col = story ? 0 : (i < rowsPer ? 0 : 1), row = col ? i - rowsPer : i, bx = story ? 60 : 70 + col * 750, by = y0 + row * gapY, o = optOf(q, S.mine[q.id]), [ac, ac50] = ACC[q.ac];
+    x.save(); x.translate(bx, by); x.scale(k, k);
+    x.save(); x.shadowColor = 'rgba(13,13,18,.08)'; x.shadowBlur = 18; x.shadowOffsetY = 6; rrect(x, 0, 0, cw, 80, 22); x.fillStyle = '#fff'; x.fill(); x.restore();
+    rrect(x, 0, 0, cw, 80, 22); x.strokeStyle = '#e9e9ef'; x.lineWidth = 1.5; x.stroke();
+    const ax = 48, ay = 40;
     x.save(); x.beginPath(); x.arc(ax, ay, 27, 0, Math.PI * 2); x.closePath();
     if (avs[i]) { x.clip(); x.drawImage(avs[i], ax - 27, ay - 27, 54, 54); }
     else { x.fillStyle = ac50; x.fill(); x.fillStyle = ac; x.font = '800 21px "Bricolage Grotesque", Inter, sans-serif'; x.textAlign = 'center'; x.fillText(o.mark || ini(o.name), ax, ay + 7); }
     x.restore();
     x.textAlign = 'left';
-    x.font = '600 18px Inter, sans-serif'; x.fillStyle = '#6b6b78'; x.fillText(fit(x, q.t, colW - 170), bx + 92, by + 32);
-    x.font = '700 28px "Bricolage Grotesque", Inter, sans-serif'; x.fillStyle = '#0d0d12'; x.fillText(fit(x, o.name, colW - 170), bx + 92, by + 64);
-    rrect(x, bx + colW - 58, by + 22, 36, 36, 11); x.fillStyle = ac; x.fill();
-    x.strokeStyle = '#fff'; x.lineWidth = 3.5; x.lineJoin = 'round'; x.beginPath(); x.moveTo(bx + colW - 49, by + 41); x.lineTo(bx + colW - 42, by + 48); x.lineTo(bx + colW - 30, by + 33); x.stroke();
+    x.font = '600 18px Inter, sans-serif'; x.fillStyle = '#6b6b78'; x.fillText(fit(x, q.t, cw - 170), 92, 32);
+    x.font = '700 28px "Bricolage Grotesque", Inter, sans-serif'; x.fillStyle = '#0d0d12'; x.fillText(fit(x, o.name, cw - 170), 92, 64);
+    rrect(x, cw - 58, 22, 36, 36, 11); x.fillStyle = ac; x.fill();
+    x.strokeStyle = '#fff'; x.lineWidth = 3.5; x.lineJoin = 'round'; x.beginPath(); x.moveTo(cw - 49, 41); x.lineTo(cw - 42, 48); x.lineTo(cw - 30, 33); x.stroke();
+    x.restore();
   });
   if (!voted.length) { x.font = '700 40px Caveat, cursive'; x.fillStyle = '#6b6b78'; x.fillText('No votes yet — go pick your favourites!', 70, 300); }
-  x.save(); x.translate(0, 822); x.rotate(-0.018);
+  x.save(); x.translate(0, story ? H - 250 : 822); x.rotate(-0.018);
   x.fillStyle = '#d10069'; x.fillRect(-20, -6, W + 40, 92);
   x.fillStyle = '#0d0d12'; x.fillRect(-20, 4, W + 40, 76);
   x.fillStyle = '#d10069'; x.fillRect(60, 22, 96, 40); x.fillStyle = '#fff'; x.font = '800 20px Inter, sans-serif'; x.fillText('LIVE', 84, 49);
@@ -1165,25 +1202,41 @@ async function makeBallot() {
   x.restore();
   return c;
 }
+let ballotFmt = 'x';
+const ballotBlobs = {};
+const IG_TIP = 'Tap Share to Instagram and pick Stories. If that is not offered, save the card, open Instagram, start a story and add it from your gallery.';
+function showPick() { $('#bPick').hidden = false; $('#bView').hidden = true; $('#bSub').hidden = false; $('#bCloseRow').hidden = false; }
 async function openBallot() {
   $('#bScrim').classList.add('on');
+  showPick();
+}
+async function showBallot(fmt) {
+  ballotFmt = fmt; lastBallot = null;
+  const story = fmt === 'story', n = QS.filter(votedIn).length;
+  $('#bPick').hidden = true; $('#bView').hidden = false; $('#bSub').hidden = true; $('#bCloseRow').hidden = true;
+  $('#bPrev').classList.toggle('story', story);
   $('#bPrev').innerHTML = '<span class="ld">drawing your card…</span>';
-  const n = QS.filter(votedIn).length;
+  $('#bX').hidden = story; $('#bIg').hidden = !story;
   $('#bX').href = xHref('My picks for the ' + TAG + ' are in! ' + n + ' of ' + QS.length + ' categories voted. Who are yours?', SHARE_URL);
   $('#bDl').hidden = !(downloads || S.mode === 'local' || S.mode === 'remote');
+  $('#bTip').innerHTML = story ? '<span class="hand">tip:</span>' + IG_TIP : '<span class="hand">tip:</span>save the card first, then attach it to your post on X so your followers see your picks.';
   try {
-    const c = await makeBallot();
-    lastBallot = await new Promise(r => c.toBlob(r, 'image/png'));
+    const c = await makeBallot(fmt);
+    const blob = await new Promise(r => c.toBlob(r, 'image/png'));
+    if (ballotFmt !== fmt) return;
+    lastBallot = blob;
     const img = new Image(); img.alt = 'Your Vaagai Awards 2026 ballot card'; img.src = c.toDataURL('image/png');
     $('#bPrev').replaceChildren(img);
   } catch (e) { $('#bPrev').innerHTML = '<span class="ld">couldn’t draw the card, try again</span>'; }
 }
 $('#ballotBtn').addEventListener('click', openBallot);
+$('#bPick').addEventListener('click', e => { const b = e.target.closest('[data-fmt]'); if (b) showBallot(b.dataset.fmt); });
+$('#bBack').addEventListener('click', showPick);
 $('#bClose').addEventListener('click', () => $('#bScrim').classList.remove('on'));
 $('#bScrim').addEventListener('click', e => { if (e.target.id === 'bScrim') $('#bScrim').classList.remove('on'); });
 $('#bDl').addEventListener('click', async () => {
   if (!lastBallot) return;
-  const name = 'vaagai-awards-2026-my-ballot.png';
+  const name = ballotFmt === 'story' ? 'vaagai-awards-2026-my-ballot-story.png' : 'vaagai-awards-2026-my-ballot.png';
   if (downloads) {
     try { await downloads.save({filename: name, data: lastBallot}); toast('Ballot card saved.'); }
     catch (e) { if (e && e.code === 'declined') return; if (e && e.code === 'rate_limited') toast('One moment, then try again.'); else toast('Saving isn’t available here. Long-press the image to save it.'); }
@@ -1191,9 +1244,18 @@ $('#bDl').addEventListener('click', async () => {
     const a = document.createElement('a'); a.href = URL.createObjectURL(lastBallot); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
   }
 });
+$('#bIg').addEventListener('click', async () => {
+  if (!lastBallot) return;
+  const file = new File([lastBallot], 'vaagai-awards-2026-my-ballot-story.png', {type: 'image/png'});
+  try {
+    if (navigator.canShare && navigator.canShare({files: [file]})) { await navigator.share({files: [file]}); return; }
+  } catch (e) { if (e && e.name === 'AbortError') return; }
+  $('#bDl').hidden ? toast('Long-press the card to save it, then add it to your Instagram story.') : $('#bDl').click();
+  toast('Saved. Now open Instagram, start a story and add the card.');
+});
 $('#bCopy').addEventListener('click', async () => {
   if (!lastBallot) return;
-  try { await navigator.clipboard.write([new ClipboardItem({'image/png': lastBallot})]); toast('Card copied. Paste it into your post on X!'); }
+  try { await navigator.clipboard.write([new ClipboardItem({'image/png': lastBallot})]); toast(ballotFmt === 'story' ? 'Card copied. Paste it into your Instagram story!' : 'Card copied. Paste it into your post on X!'); }
   catch (e) { toast('Copying images isn’t supported here. Use Download instead.'); }
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') { $('#bScrim').classList.remove('on'); $('#dlScrim').classList.remove('on'); } });
