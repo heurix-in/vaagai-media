@@ -4811,6 +4811,30 @@
     ]
    ],
    "note": "Added by Claude: a CRPF/BSF jawan killed or in an operation is Defense (CRPF alone is only a weak clue)"
+  },
+  {
+   "id": "R086",
+   "category": "tamil-nadu",
+   "strength": "decides",
+   "all": [
+    [
+     "power outage",
+     "power cut",
+     "power cuts",
+     "power shutdown"
+    ],
+    [
+     "residents",
+     "villagers",
+     "locals",
+     "people",
+     "neighbourhood",
+     "colony",
+     "street",
+     "road"
+    ]
+   ],
+   "note": "Added by Claude: a local power cut hitting residents is Tamil Nadu news, not an Energy story"
   }
  ],
  "leadRoles": {
