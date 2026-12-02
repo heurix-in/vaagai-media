@@ -196,6 +196,30 @@
     {
       "text": "🚨 Tamil Nadu auto drivers to carry out a hunger strike in Chennai over fare revision, demand government meeting",
       "expect": "tamil-nadu"
+    },
+    {
+      "text": "🚨 Singer Kenisha has been ordered by the Madras High Court to appear today to explain her stance in the defamation case filed by Aarthi, estranged wife of actor Ravi Mohan. The case, shifted to the Master Court to record evidence, will be heard and concluded the same day.",
+      "expect": "cinema"
+    },
+    {
+      "text": "🚨 Actor Pugazh shares an emotional video mourning the passing of Chef Dhamu. The two were known to share a close bond from their TV days.",
+      "expect": "cinema"
+    },
+    {
+      "text": "🚨 Singer Pragathi Guruprasad has publicly accused Teejay of unpaid royalties and missing credits over songs. She claims years of failed negotiations.",
+      "expect": "cinema"
+    },
+    {
+      "text": "🚨 Actor Darshan arrested by police in murder case, remanded to custody",
+      "expect": "crime"
+    },
+    {
+      "text": "🚨 Madras High Court sets up a high-level panel headed by a retired judge to monitor devotee safety at temples",
+      "expect": "tamil-nadu"
+    },
+    {
+      "text": "🚨 Jyotika wishes Jason Sanjay on his directorial debut, SIGMA",
+      "expect": "cinema"
     }
   ]
 }
