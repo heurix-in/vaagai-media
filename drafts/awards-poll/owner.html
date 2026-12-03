@@ -184,7 +184,8 @@ function render(s, bumped) {
 async function refresh(bumped) {
   try { render(await getSummary(), bumped); } catch (e) { if (e.code === 'key') return showGate('That key was not accepted. Enter it again.'); }
 }
-function soon() { clearTimeout(sumT); sumT = setTimeout(() => refresh(false), 2500); }
+/* At most one full refresh every 20 seconds while votes stream in (each one reads stored rows on the server). */
+function soon() { if (sumT) return; sumT = setTimeout(() => { sumT = null; refresh(false); }, 20000); }
 function connect() {
   let u; try { u = new URL(API); } catch (e) { return; }
   u.protocol = u.protocol === 'https:' ? 'wss:' : 'ws:'; u.pathname = '/ws'; u.search = '?key=' + encodeURIComponent(KEY);

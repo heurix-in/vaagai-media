@@ -104,6 +104,8 @@ export class Poll extends DurableObject {
     this.sql.exec('CREATE INDEX IF NOT EXISTS votes_phone ON votes (cat, dfp, net)');
     /* "What did this phone already pick?" looks rows up by phone + network: without this index it reads the whole table. */
     this.sql.exec('CREATE INDEX IF NOT EXISTS votes_phone_net ON votes (dfp, net)');
+    /* The owner screen's "latest votes" and "last hour" read only recent rows through this. */
+    this.sql.exec('CREATE INDEX IF NOT EXISTS votes_time ON votes (t)');
     this.tally = null;
     /* Screens send "ping" to keep the connection open; answered without waking the object. */
     if (typeof this.ctx.setWebSocketAutoResponse === 'function' && typeof WebSocketRequestResponsePair === 'function') {
@@ -134,7 +136,8 @@ export class Poll extends DurableObject {
     }
     const cats = Object.keys(OPTIONS);
     const voters = this.sql.exec(`SELECT COUNT(DISTINCT device) AS n FROM votes WHERE cat IN (${cats.map(() => '?').join(',')})`, ...cats).one().n;
-    this.tally = { counts, voters, total, closesAt: new Date(this.closesAt()).toISOString(), at: Date.now() };
+    const live = this.sql.exec("SELECT COUNT(*) AS n FROM votes WHERE src = 'live'").one().n;
+    this.tally = { counts, voters, total, live, closesAt: new Date(this.closesAt()).toISOString(), at: Date.now() };
     return this.tally;
   }
   mine(device, dfp, net) {
@@ -152,6 +155,7 @@ export class Poll extends DurableObject {
     if (!t) return;
     (t.counts[cat] = t.counts[cat] || {})[opt] = (t.counts[cat][opt] || 0) + 1;
     t.total++;
+    t.live = (t.live || 0) + 1;
     if (newVoter) t.voters++;
     t.at = Date.now();
   }
@@ -262,7 +266,7 @@ export class Poll extends DurableObject {
   /* ---------- owner tools ---------- */
   stats() {
     const t = this.getTally();
-    const live = this.sql.exec("SELECT COUNT(*) AS n FROM votes WHERE src = 'live'").one().n;
+    const live = t.live;
     const voters = this.sql.exec('SELECT COUNT(*) AS n FROM voters').one().n;
     return { ok: true, total: t.total, devices: t.voters, liveVotes: live, importedVotes: t.total - live, cityAgeAnswers: voters, counts: t.counts };
   }
