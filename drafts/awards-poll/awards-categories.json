@@ -321,6 +321,44 @@
               "image": "movie-reviewer--blue-sattai-maaran.jpg"
             }
           ]
+        },
+        {
+          "id": "theatre-chennai",
+          "title": "Which is your go-to theatre in Chennai?",
+          "options": [
+            {
+              "name": "Kasi Theatre",
+              "image": "theatre-chennai--kasi.jpg"
+            },
+            {
+              "name": "Rohini Cinemas",
+              "image": "theatre-chennai--rohini.jpg"
+            },
+            {
+              "name": "Varadaraja Cinemas",
+              "image": "theatre-chennai--varadaraja.jpg"
+            },
+            {
+              "name": "Kamala Cinemas",
+              "image": "theatre-chennai--kamala.jpg"
+            },
+            {
+              "name": "Vettri Theatre",
+              "image": "theatre-chennai--vettri.jpg"
+            },
+            {
+              "name": "GK Cinemas",
+              "image": "theatre-chennai--gk.jpg"
+            },
+            {
+              "name": "Sangam Cinemas",
+              "image": "theatre-chennai--sangam.jpg"
+            },
+            {
+              "name": "Vidya Theatre",
+              "image": "theatre-chennai--vidya.jpg"
+            }
+          ]
         }
       ]
     },
@@ -380,6 +418,110 @@
             },
             {
               "name": "Disappointing"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "section": "Lifestyle",
+      "questions": [
+        {
+          "id": "food",
+          "title": "What is your favourite food?",
+          "options": [
+            {
+              "name": "Parotta"
+            },
+            {
+              "name": "Biryani"
+            },
+            {
+              "name": "Dosa"
+            },
+            {
+              "name": "Pongal"
+            },
+            {
+              "name": "Idli"
+            }
+          ]
+        },
+        {
+          "id": "ai-model",
+          "title": "Which AI model do you use the most every day?",
+          "options": [
+            {
+              "name": "Claude",
+              "image": "ai-model--claude.jpg"
+            },
+            {
+              "name": "ChatGPT",
+              "image": "ai-model--chatgpt.jpg"
+            },
+            {
+              "name": "Gemini",
+              "image": "ai-model--gemini.jpg"
+            },
+            {
+              "name": "Grok",
+              "image": "ai-model--grok.jpg"
+            },
+            {
+              "name": "DeepSeek",
+              "image": "ai-model--deepseek.jpg"
+            }
+          ]
+        },
+        {
+          "id": "destination",
+          "title": "Which is your favourite destination?",
+          "options": [
+            {
+              "name": "Ooty",
+              "image": "destination--ooty.jpg"
+            },
+            {
+              "name": "Kodaikanal",
+              "image": "destination--kodaikanal.jpg"
+            },
+            {
+              "name": "Valparai",
+              "image": "destination--valparai.jpg"
+            },
+            {
+              "name": "Kolli Hills",
+              "image": "destination--kolli-hills.jpg"
+            },
+            {
+              "name": "Pondicherry",
+              "image": "destination--pondicherry.jpg"
+            }
+          ]
+        },
+        {
+          "id": "tn-city",
+          "title": "Which major city in Tamil Nadu is your favourite?",
+          "options": [
+            {
+              "name": "Chennai",
+              "image": "tn-city--chennai.jpg"
+            },
+            {
+              "name": "Coimbatore",
+              "image": "tn-city--coimbatore.jpg"
+            },
+            {
+              "name": "Madurai",
+              "image": "tn-city--madurai.jpg"
+            },
+            {
+              "name": "Tiruchirappalli",
+              "image": "tn-city--tiruchirappalli.jpg"
+            },
+            {
+              "name": "Thoothukudi",
+              "image": "tn-city--thoothukudi.jpg"
             }
           ]
         }

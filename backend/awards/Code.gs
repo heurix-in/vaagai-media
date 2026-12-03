@@ -28,8 +28,13 @@ var OPTIONS = {
   'actress': ['nazriya', 'preity-mukundhan', 'mamitha-baiju', 'anishma-anilkumar', 'radhika-sarathkumar'],
   'song': ['chellame-magale', 'raga-of-revenge', 'radhimaa', 'pavazhamalli', 'neelothi'],
   'movie-reviewer': ['baradwaj-rangan', 'trendswood', 'prashanth-rangasamy', 'chrissuccess', 'blue-sattai-maaran'],
+  'theatre-chennai': ['kasi', 'rohini', 'varadaraja', 'kamala', 'vettri', 'gk', 'sangam', 'vidya'],
   'pollster': ['arungiri', 'vyasa', 'macromatrix', 'idam-valam', 'edwin', 'axis-my-india', 'kamakhya-analytics'],
-  'tvk-debut': ['outstanding', 'very-good', 'good', 'average', 'disappointing']
+  'tvk-debut': ['outstanding', 'very-good', 'good', 'average', 'disappointing'],
+  'food': ['parotta', 'biryani', 'dosa', 'pongal', 'idli'],
+  'ai-model': ['claude', 'chatgpt', 'gemini', 'grok', 'deepseek'],
+  'destination': ['ooty', 'kodaikanal', 'valparai', 'kolli-hills', 'pondicherry'],
+  'tn-city': ['chennai', 'coimbatore', 'madurai', 'tiruchirappalli', 'thoothukudi']
 };
 var DEFAULT_CLOSES = '2026-12-31T23:59:00+05:30';
 var SHEET = 'Votes';

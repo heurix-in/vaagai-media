@@ -40,8 +40,13 @@ export const OPTIONS = {
   'actress': ['nazriya', 'preity-mukundhan', 'mamitha-baiju', 'anishma-anilkumar', 'radhika-sarathkumar'],
   'song': ['chellame-magale', 'raga-of-revenge', 'radhimaa', 'pavazhamalli', 'neelothi'],
   'movie-reviewer': ['baradwaj-rangan', 'trendswood', 'prashanth-rangasamy', 'chrissuccess', 'blue-sattai-maaran'],
+  'theatre-chennai': ['kasi', 'rohini', 'varadaraja', 'kamala', 'vettri', 'gk', 'sangam', 'vidya'],
   'pollster': ['arungiri', 'vyasa', 'macromatrix', 'idam-valam', 'edwin', 'axis-my-india', 'kamakhya-analytics'],
   'tvk-debut': ['outstanding', 'very-good', 'good', 'average', 'disappointing'],
+  'food': ['parotta', 'biryani', 'dosa', 'pongal', 'idli'],
+  'ai-model': ['claude', 'chatgpt', 'gemini', 'grok', 'deepseek'],
+  'destination': ['ooty', 'kodaikanal', 'valparai', 'kolli-hills', 'pondicherry'],
+  'tn-city': ['chennai', 'coimbatore', 'madurai', 'tiruchirappalli', 'thoothukudi'],
 };
 const DEFAULT_CLOSES = '2026-12-24T23:59:00+05:30';
 const DEFAULT_PIN_OFF_AT = '2026-12-03T17:55:00+05:30'; // PIN opens up for everyone at 5:55 pm IST on 3 Dec 2026, ahead of the 6 pm launch

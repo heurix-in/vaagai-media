@@ -159,7 +159,7 @@ async def main():
 
         # skipping works too
         c13, d13 = await open_dev(b, errs); await unlock(d13)
-        await d13.click(f'.tile[data-i="{cats-1}"]'); await vote(d13, 'good')
+        await d13.click(f'.tile[data-i="{cats-1}"]'); await vote(d13, 'chennai')
         await d13.wait_for_selector('#about', timeout=5000)
         await d13.click('#abPick'); await d13.click('#dpList .dopt[data-v="__other"]')
         check(await d13.is_visible('#abCity'), '"Outside Tamil Nadu" opens a box to type the city')
