@@ -915,7 +915,7 @@ function renderResults(force) {
 }
 function nextActs(q, anyI) {
   const o = optOf(q, S.mine[q.id]);
-  const text = o ? 'I voted for ' + o.name + ' as ' + q.t + ' at the ' + TAG + ' by Vaagai News. Cast your vote:' : 'Check out the ' + q.t + ' results at the ' + TAG + ':';
+  const text = o ? 'I voted for ' + o.name + ' as ' + q.t + ' at the ' + TAG + ' by Vaagai News @vaagaimedia. Cast your vote:' : 'Check out the ' + q.t + ' results at the ' + TAG + ' by Vaagai News @vaagaimedia:';
   let h = '';
   if (QS.every(votedIn) || (S.cur === QS.length - 1 && votedIn(q))) h += aboutCard();
   if (QS.every(votedIn)) h += '<div class="alldone"><span class="hand">You voted in every category!</span>Thank you for being part of the Vaagai Awards 2026.<br><button class="ballotbtn" type="button" data-ballot><svg><use href="#i-card"/></svg>Get my ballot card</button></div>';
@@ -1133,7 +1133,7 @@ function renderCountdown() {
   }
   if (closed && !renderCountdown.wasClosed) { renderCountdown.wasClosed = true; if (S.mode !== 'connecting') { renderCard(); renderRail(); } }
 }
-$('#cdShare').href = xHref('Vote for your favourites at the ' + TAG + ' by Vaagai News!', SHARE_URL);
+$('#cdShare').href = xHref('Vote for your favourites at the ' + TAG + ' by Vaagai News @vaagaimedia!', SHARE_URL);
 setInterval(renderCountdown, 1000);
 
 /* deadline (admin) */
@@ -1265,7 +1265,7 @@ async function showBallot(fmt, q) {
   $('#bPrev').classList.toggle('story', story);
   $('#bPrev').innerHTML = '<span class="ld">drawing your card…</span>';
   $('#bX').hidden = story; $('#bIg').hidden = !story;
-  $('#bX').href = xHref('My picks for the ' + TAG + ' are in! ' + n + ' of ' + QS.length + ' categories voted. Who are yours?', SHARE_URL);
+  $('#bX').href = xHref('My picks for the ' + TAG + ' by Vaagai News @vaagaimedia are in! ' + n + ' of ' + QS.length + ' categories voted. Who are yours?', SHARE_URL);
   $('#bDl').hidden = !(downloads || S.mode === 'local' || S.mode === 'remote');
   $('#bTip').innerHTML = story ? '<span class="hand">tip:</span>' + IG_TIP : '<span class="hand">tip:</span>save the card first, then attach it to your post on X so your followers see your picks.';
   try {
