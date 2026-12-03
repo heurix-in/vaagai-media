@@ -428,22 +428,27 @@
       "questions": [
         {
           "id": "food",
-          "title": "What is your favourite food?",
+          "title": "The food that makes you comfortable",
           "options": [
             {
-              "name": "Parotta"
+              "name": "Parotta",
+              "image": "food--parotta.jpg"
             },
             {
-              "name": "Biryani"
+              "name": "Biryani",
+              "image": "food--biryani.jpg"
             },
             {
-              "name": "Dosa"
+              "name": "Dosa",
+              "image": "food--dosa.jpg"
             },
             {
-              "name": "Pongal"
+              "name": "Pongal",
+              "image": "food--pongal.jpg"
             },
             {
-              "name": "Idli"
+              "name": "Idli",
+              "image": "food--idli.jpg"
             }
           ]
         },
