@@ -1684,7 +1684,7 @@ const LIVE_OK = typeof WebSocket === 'function' && !/script\.google\.com/.test(A
 let live = null, liveUp = false, liveTry = 0, liveRetryT = null, pingT = null;
 function schedulePoll() {
   clearInterval(pollTimer);
-  pollTimer = setInterval(() => { if (!document.hidden) refresh(false); }, liveUp ? 30000 : 4000);
+  pollTimer = setInterval(() => { if (!document.hidden) refresh(false); }, liveUp ? 30000 : 10000);
 }
 function connectLive() {
   if (!LIVE_OK || S.mode !== 'remote' || (live && live.readyState <= 1)) return;

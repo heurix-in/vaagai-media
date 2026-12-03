@@ -247,6 +247,25 @@ await t('the same phone on the same network sees its earlier picks in another br
   assert.deepStrictEqual((await q(dev(1), '', home)).body.mine, { movie: 'dc', song: 'radhimaa' }, 'the original device still sees its own');
 });
 
+await t('counts kept up vote by vote always equal a fresh recount of the stored rows', async () => {
+  const { poll, db } = makePoll();
+  const cats = Object.keys(OPTIONS);
+  for (let i = 1; i <= 60; i++) {
+    for (let k = 0; k < 1 + (i % 4); k++) {
+      const cat = cats[(i + k * 3) % cats.length], opt = OPTIONS[cat][(i * 7 + k) % OPTIONS[cat].length];
+      await call(poll, 'POST', '/', { pin: P, device: dev(i), cat, opt }, { 'CF-Connecting-IP': '49.36.' + (i % 200) + '.' + k });
+    }
+    if (i % 17 === 0) await call(poll, 'POST', '/', { pin: P, device: dev(i), cat: cats[0], opt: OPTIONS[cats[0]][0] }); /* a repeat */
+  }
+  const live = (await call(poll, 'GET', '/?pin=0000&device=' + dev(1))).body;
+  const fresh = new Poll(poll.ctx, poll.env).getTally();
+  assert.deepStrictEqual(live.counts, fresh.counts);
+  assert.strictEqual(live.total, fresh.total);
+  assert.strictEqual(live.voters, fresh.voters);
+  assert.strictEqual(live.total, db.prepare('SELECT COUNT(*) n FROM votes').get().n);
+  assert.strictEqual(live.voters, db.prepare('SELECT COUNT(DISTINCT device) n FROM votes').get().n);
+});
+
 await t('upgrading the live database (made before the phone check) keeps every vote', async () => {
   const file = path.join(os.tmpdir(), 'vaagai-old-' + Date.now() + '.db');
   const { DatabaseSync } = await import('node:sqlite');

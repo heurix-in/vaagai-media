@@ -102,6 +102,8 @@ export class Poll extends DurableObject {
       try { this.sql.exec('SELECT ' + col + ' FROM votes LIMIT 1'); } catch (e) { this.sql.exec('ALTER TABLE votes ADD COLUMN ' + col + ' TEXT'); }
     }
     this.sql.exec('CREATE INDEX IF NOT EXISTS votes_phone ON votes (cat, dfp, net)');
+    /* "What did this phone already pick?" looks rows up by phone + network: without this index it reads the whole table. */
+    this.sql.exec('CREATE INDEX IF NOT EXISTS votes_phone_net ON votes (dfp, net)');
     this.tally = null;
     /* Screens send "ping" to keep the connection open; answered without waking the object. */
     if (typeof this.ctx.setWebSocketAutoResponse === 'function' && typeof WebSocketRequestResponsePair === 'function') {
@@ -139,12 +141,22 @@ export class Poll extends DurableObject {
     const m = {};
     /* The same phone on the same network keeps its votes even in another browser (the X or Instagram app's own
        browser, a private window, cleared data), so the poll shows what this phone already picked. A device's own vote wins. */
-    if (dfp && net) for (const r of this.sql.exec('SELECT cat, opt FROM votes WHERE dfp = ? AND net = ? ORDER BY t DESC', dfp, net).toArray()) if (isOpt(r.cat, r.opt)) m[r.cat] = r.opt;
+    if (dfp && net) for (const r of this.sql.exec('SELECT cat, opt FROM votes WHERE dfp = ? AND net = ?', dfp, net).toArray()) if (isOpt(r.cat, r.opt)) m[r.cat] = r.opt;
     for (const r of this.sql.exec('SELECT cat, opt FROM votes WHERE device = ?', device).toArray()) if (isOpt(r.cat, r.opt)) m[r.cat] = r.opt;
     return m;
   }
-  changed() {
-    this.tally = null;
+  /* A live vote adds itself to the counts it already holds, so one vote costs a couple of row reads instead of a full
+     re-count (the Cloudflare free plan caps rows read per day). Anything else that edits votes calls changed() and recounts. */
+  bump(cat, opt, newVoter) {
+    const t = this.tally;
+    if (!t) return;
+    (t.counts[cat] = t.counts[cat] || {})[opt] = (t.counts[cat][opt] || 0) + 1;
+    t.total++;
+    if (newVoter) t.voters++;
+    t.at = Date.now();
+  }
+  changed(keep) {
+    if (!keep) this.tally = null;
     const msg = JSON.stringify({ type: 'tally', ...this.getTally() });
     for (const ws of this.ctx.getWebSockets()) { try { ws.send(msg); } catch (e) { /* closed */ } }
   }
@@ -223,9 +235,12 @@ export class Poll extends DurableObject {
       const same = this.sql.exec('SELECT opt FROM votes WHERE cat = ? AND dfp = ? AND net = ? LIMIT 1', cat, dfp, net).toArray()[0];
       if (same) return { ...this.getTally(), ok: false, error: 'same_phone', pick: same.opt };
     }
+    const newVoter = !this.hasVoted(dev);
+    this.getTally();
     this.sql.exec('INSERT INTO votes (device, cat, opt, t, fp, ua, ip, src, dfp, net) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
       dev, cat, opt, Date.now(), String(b.fp || '').slice(0, 16), String(b.ua || '').slice(0, 160), ip || '', 'live', dfp, net || '');
-    this.changed();
+    this.bump(cat, opt, newVoter);
+    this.changed(true);
     return { ...this.getTally(), ok: true, pick: opt, mine: this.mine(dev) };
   }
 
