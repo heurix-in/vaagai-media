@@ -135,8 +135,11 @@ export class Poll extends DurableObject {
     this.tally = { counts, voters, total, closesAt: new Date(this.closesAt()).toISOString(), at: Date.now() };
     return this.tally;
   }
-  mine(device) {
+  mine(device, dfp, net) {
     const m = {};
+    /* The same phone on the same network keeps its votes even in another browser (the X or Instagram app's own
+       browser, a private window, cleared data), so the poll shows what this phone already picked. A device's own vote wins. */
+    if (dfp && net) for (const r of this.sql.exec('SELECT cat, opt FROM votes WHERE dfp = ? AND net = ? ORDER BY t DESC', dfp, net).toArray()) if (isOpt(r.cat, r.opt)) m[r.cat] = r.opt;
     for (const r of this.sql.exec('SELECT cat, opt FROM votes WHERE device = ?', device).toArray()) if (isOpt(r.cat, r.opt)) m[r.cat] = r.opt;
     return m;
   }
@@ -175,7 +178,10 @@ export class Poll extends DurableObject {
         return json(this.importRows(await req.json()));
       }
       if (url.pathname !== '/') return json({ ok: false, error: 'not_found' }, 404);
-      if (req.method === 'GET') return json(this.get(p));
+      if (req.method === 'GET') {
+        const addr = req.headers.get('CF-Connecting-IP') || '';
+        return json(this.get(p, p.mine === '1' && addr ? await sha('vaagai26net|' + netOf(addr)) : ''));
+      }
       if (req.method === 'POST') {
         let b;
         try { b = JSON.parse(await req.text()); } catch (e) { return json({ ok: false, error: 'bad_request' }); }
@@ -190,11 +196,11 @@ export class Poll extends DurableObject {
     }
   }
 
-  get(p) {
+  get(p, net) {
     if (!this.pinOk(p.pin, p.device)) return { ok: false, error: 'pin' };
     if (p.a === 'check') return { ok: true, open: this.pinOff() };
     const res = { ok: true, ...this.getTally() };
-    if (devOk(p.device) && p.mine === '1') res.mine = this.mine(p.device);
+    if (devOk(p.device) && p.mine === '1') res.mine = this.mine(p.device, /^[a-f0-9]{16,64}$/.test(p.dfp || '') ? p.dfp : '', net);
     return res;
   }
 

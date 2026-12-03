@@ -234,6 +234,19 @@ await t('same phone on the same network cannot vote again from a private window 
   assert.strictEqual((await call(poll, 'POST', '/', { pin: P, device: dev(6), cat: 'movie', opt: 'blast' }, home)).body.ok, true, 'old pages without a phone check still work');
 });
 
+await t('the same phone on the same network sees its earlier picks in another browser (X app, private window)', async () => {
+  const { poll } = makePoll();
+  const phone = 'c'.repeat(32), home = { 'CF-Connecting-IP': '2405:201:e01c:9a7b:1111:2222:3333:4444' }, homeToo = { 'CF-Connecting-IP': '2405:201:e01c:9a7b::77' };
+  await call(poll, 'POST', '/', { pin: P, device: dev(1), cat: 'movie', opt: 'dc', dfp: phone }, home);
+  await call(poll, 'POST', '/', { pin: P, device: dev(1), cat: 'song', opt: 'radhimaa', dfp: phone }, home);
+  const q = (d, f, h) => call(poll, 'GET', '/?pin=' + P + '&device=' + d + '&mine=1' + (f ? '&dfp=' + f : ''), undefined, h);
+  assert.deepStrictEqual((await q(dev(2), phone, homeToo)).body.mine, { movie: 'dc', song: 'radhimaa' }, 'new browser, same phone and network');
+  assert.deepStrictEqual((await q(dev(2), 'd'.repeat(32), homeToo)).body.mine, {}, 'a different phone sees nothing of it');
+  assert.deepStrictEqual((await q(dev(2), phone, { 'CF-Connecting-IP': '49.36.10.20' })).body.mine, {}, 'same phone model on another network sees nothing');
+  assert.deepStrictEqual((await q(dev(2), '', homeToo)).body.mine, {}, 'old pages without a phone id are unchanged');
+  assert.deepStrictEqual((await q(dev(1), '', home)).body.mine, { movie: 'dc', song: 'radhimaa' }, 'the original device still sees its own');
+});
+
 await t('upgrading the live database (made before the phone check) keeps every vote', async () => {
   const file = path.join(os.tmpdir(), 'vaagai-old-' + Date.now() + '.db');
   const { DatabaseSync } = await import('node:sqlite');

@@ -1662,7 +1662,7 @@ async function refresh(withMine) {
   if (refresh.busy || S.mode !== 'remote') return;
   refresh.busy = true;
   try {
-    const res = await api({pin: PIN, device: DEVICE, mine: withMine ? '1' : '0', t: Date.now()});
+    const res = await api({pin: PIN, device: DEVICE, mine: withMine ? '1' : '0', dfp: PHONE, t: Date.now()});
     if (!res.ok) { if (res.error === 'pin') lockOut(); return; }
     applyTally(res);
     if (S.stale) { S.stale = false; renderStatus(); }
