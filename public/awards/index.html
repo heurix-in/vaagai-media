@@ -154,6 +154,7 @@ button.opt:hover{border-color:#cfcfd8;transform:translateY(-2px);box-shadow:0 14
 .opt[aria-checked=true] .radio svg{transform:scale(1)}
 .right{display:flex;align-items:center;gap:8px;flex:none}
 .pct{font-weight:700;font-size:16px;font-variant-numeric:tabular-nums;white-space:nowrap;min-width:3.2em;text-align:right}
+.pct.place{min-width:0;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--blue);color:#fff}
 .tag{font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--blue);color:#fff;white-space:nowrap}
 .cta{margin-top:20px;width:100%;min-height:58px;border:0;border-radius:999px;background:var(--mag);color:#fff;font-weight:600;font-size:17px;box-shadow:0 18px 30px -16px var(--mag);transition:transform .2s,background .2s,opacity .2s}
 .cta:hover:not(:disabled){transform:translateY(-2px);background:#b8005c}
@@ -807,6 +808,8 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const Qc = () => QS[S.cur];
 const optOf = (q, id) => q.opts.find(o => o.id === id);
 const tot = q => Object.values(S.counts[q.id] || {}).reduce((a, b) => a + b, 0);
+/* Categories whose percentages stay hidden until the poll closes: only the leader is marked. */
+const HIDE_PCT = new Set(['couple-creators']);
 const fmt = n => n.toLocaleString('en-IN');
 const plural = n => fmt(n) + (n === 1 ? ' vote' : ' votes');
 const votedIn = q => !!(S.mine[q.id] && optOf(q, S.mine[q.id]));
@@ -920,12 +923,13 @@ function renderResults(force) {
   requestAnimationFrame(() => requestAnimationFrame(() => {
     q.opts.forEach(o => {
       const row = poll.querySelector('.opt[data-id="' + CSS.escape(o.id) + '"]'); if (!row) return;
-      const n = c[o.id] || 0, pct = t ? Math.round(n / t * 100) : 0, lead = n > 0 && n === max;
-      row.querySelector('.pct').textContent = pct + '%';
-      row.querySelector('.fill').style.width = pct + '%';
-      row.querySelector('.tag').hidden = !lead;
+      const n = c[o.id] || 0, pct = t ? Math.round(n / t * 100) : 0, lead = n > 0 && n === max, hide = HIDE_PCT.has(q.id);
+      row.querySelector('.pct').textContent = hide ? (lead ? 'Leading' : '') : pct + '%';
+      row.querySelector('.pct').classList.toggle('place', hide && lead);
+      row.querySelector('.fill').style.width = hide ? '0' : pct + '%';
+      row.querySelector('.tag').hidden = hide || !lead;
       row.classList.toggle('lead', lead);
-      row.title = plural(n);
+      row.title = hide ? '' : plural(n);
     });
     const tn = $('#totN'), tl = $('#totL');
     if (tn) countTo(tn, t);
@@ -1202,12 +1206,13 @@ async function drawCatBody(x, W, H, q) {
   const c = S.counts[q.id] || {}, t = tot(q), n = q.opts.length, y0 = 1236, step = Math.min(66, (H - 330 - y0) / n), bh = Math.round(step * .78);
   x.textAlign = 'left';
   q.opts.forEach((r, i) => {
-    const by = y0 + i * step, pct = t ? Math.round((c[r.id] || 0) / t * 100) : 0, mine = r.id === o.id, bx = 70, bw = W - 140;
+    const hide = HIDE_PCT.has(q.id), max = Math.max(0, ...q.opts.map(z => c[z.id] || 0)), lead = (c[r.id] || 0) > 0 && (c[r.id] || 0) === max;
+    const by = y0 + i * step, pct = hide ? (r.id === o.id ? 100 : 0) : t ? Math.round((c[r.id] || 0) / t * 100) : 0, mine = r.id === o.id, bx = 70, bw = W - 140;
     rrect(x, bx, by, bw, bh, bh / 2); x.fillStyle = '#f1f1f5'; x.fill();
     if (pct > 0) { x.save(); rrect(x, bx, by, bw, bh, bh / 2); x.clip(); x.fillStyle = mine ? ac : ac50; x.fillRect(bx, by, Math.max(bh, bw * pct / 100), bh); x.restore(); }
     x.font = (mine ? '700 ' : '600 ') + Math.round(bh * .46) + 'px Inter, sans-serif'; x.fillStyle = mine && pct > 12 ? '#fff' : '#0d0d12';
     x.fillText(fit(x, r.name, bw - 190), bx + 26, by + bh * .66);
-    x.textAlign = 'right'; x.fillStyle = '#0d0d12'; x.fillText(pct + '%', bx + bw - 26, by + bh * .66); x.textAlign = 'left';
+    x.textAlign = 'right'; x.fillStyle = '#0d0d12'; x.fillText(hide ? (lead ? 'Leading' : '') : pct + '%', bx + bw - 26, by + bh * .66); x.textAlign = 'left';
   });
   x.textAlign = 'center'; x.font = '600 30px Inter, sans-serif'; x.fillStyle = '#6b6b78'; x.fillText('Vote at vaagaimedia.in/awards', cx, H - 300); x.textAlign = 'left';
 }
