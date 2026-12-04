@@ -323,6 +323,32 @@
           ]
         },
         {
+          "id": "podcast",
+          "title": "Whose podcast or interview makes you feel light and happy?",
+          "options": [
+            {
+              "name": "Angelin",
+              "image": "podcast--angelin.jpg"
+            },
+            {
+              "name": "Sudhir Srinivasan",
+              "image": "podcast--sudhir-srinivasan.jpg"
+            },
+            {
+              "name": "Gobinath",
+              "image": "podcast--gobinath.jpg"
+            },
+            {
+              "name": "Baradwaj Rangan",
+              "image": "podcast--baradwaj-rangan.jpg"
+            },
+            {
+              "name": "Madhesh",
+              "image": "podcast--madhesh.jpg"
+            }
+          ]
+        },
+        {
           "id": "theatre-chennai",
           "title": "Which is your go-to theatre in Chennai?",
           "options": [
