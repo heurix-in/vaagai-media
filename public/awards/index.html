@@ -162,6 +162,7 @@ button.opt:hover{border-color:#cfcfd8;transform:translateY(-2px);box-shadow:0 14
 .foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:1px dashed var(--line);font-size:13px;color:var(--muted)}
 .foot span{display:inline-flex;align-items:center;gap:6px}
 .foot svg{width:15px;height:15px}
+.fair{margin:10px 0 0;font-size:12px;line-height:1.5;color:var(--muted)}.fair b{color:var(--ink);font-weight:700}
 .adminbar{position:relative;z-index:2;display:flex;justify-content:center;margin-top:18px}
 .ghost{min-height:44px;padding:10px 18px;border-radius:999px;background:#fff;border:1.5px solid var(--line);font-weight:600;display:inline-flex;align-items:center;gap:8px}
 .ghost:hover{border-color:var(--ink)}
@@ -639,6 +640,7 @@ body.gated>*:not(nav):not(#gate):not(svg):not(#toast){visibility:hidden}
    <div id="poll"></div>
   </div>
   <div class="foot"><span><svg><use href="#i-eye"/></svg>Open voting</span><span><svg><use href="#i-shield"/></svg>One vote per device</span></div>
+  <p class="fair"><b>Fair voting:</b> one vote per device per category, verified on several checks. Repeat or duplicate votes are rejected automatically.</p>
   <div class="pager">
    <button class="ghost" type="button" id="prevQ"><svg><use href="#i-left"/></svg><span>Previous</span></button>
    <span id="pos"></span>
@@ -761,7 +763,7 @@ const QS = [
   o:[['rishikanth','Rishikanth'],['sanath','Sanath'],['suriya','Suriya'],['soori','Soori'],['vijay-sethupathi','Vijay Sethupathi']]},
  {id:'actress', slug:'actress', sec:'Cinema', t:'Favourite Actress of 2026', ic:'star', ac:'teal', note:'scene stealer',
   q:'Who was your *favourite actress* of 2026?',
-  o:[['nazriya','Nazriya','Scene'],['preity-mukundhan','Preity Mukundhan','DC'],['mamitha-baiju','Mamitha Baiju','Vishwanath & Sons'],['anishma-anilkumar','Anishma Anilkumar','Modha Rathiri'],['radhika-sarathkumar','Radhika Sarathkumar','Thaai Kizhavi']]},
+  o:[['nazriya','Nazriya','Scene'],['preity-mukundhan','Preity Mukundhan','Blast'],['mamitha-baiju','Mamitha Baiju','Vishwanath & Sons'],['anishma-anilkumar','Anishma Anilkumar','Modha Rathiri'],['radhika-sarathkumar','Radhika Sarathkumar','Thaai Kizhavi']]},
  {id:'song', slug:'song', sec:'Cinema', t:'Favourite Song of 2026', ic:'music', ac:'mag', note:'on loop all year',
   q:'Which *song* was on repeat for you in 2026?',
   o:[['chellame-magale','Chellame Magale'],['raga-of-revenge','Raga of Revenge'],['radhimaa','Radhimaa'],['pavazhamalli','Pavazhamalli'],['neelothi','Neelothi']]},
