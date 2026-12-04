@@ -28,7 +28,7 @@ var OPTIONS = {
   'actress': ['nazriya', 'preity-mukundhan', 'mamitha-baiju', 'anishma-anilkumar', 'radhika-sarathkumar'],
   'song': ['chellame-magale', 'raga-of-revenge', 'radhimaa', 'pavazhamalli', 'neelothi'],
   'movie-reviewer': ['baradwaj-rangan', 'trendswood', 'prashanth-rangasamy', 'chrissuccess', 'blue-sattai-maaran'],
-  'podcast': ['angelin', 'sudhir-srinivasan', 'gobinath', 'baradwaj-rangan', 'madhesh'],
+  'podcast': ['angelin', 'sudhir-srinivasan', 'gobinath', 'ashwin', 'baradwaj-rangan', 'madhesh'],
   'theatre-chennai': ['kasi', 'rohini', 'varadaraja', 'kamala', 'vettri', 'gk', 'sangam', 'vidya'],
   'pollster': ['arungiri', 'vyasa', 'macromatrix', 'idam-valam', 'edwin', 'axis-my-india', 'kamakhya-analytics'],
   'tvk-debut': ['outstanding', 'very-good', 'good', 'average', 'disappointing'],
