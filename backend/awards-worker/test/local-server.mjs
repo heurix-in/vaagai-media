@@ -29,7 +29,7 @@ const server = http.createServer(async (req, res) => {
   let body;
   if (req.method === 'POST') { body = ''; for await (const c of req) body += c; }
   const path = u.pathname === '/exec' ? '/' : u.pathname;
-  const r = await worker.fetch(new Request('http://127.0.0.1' + path + u.search, { method: req.method, body, headers: { Origin: req.headers.origin || '' } }), wenv);
+  const r = await worker.fetch(new Request('http://127.0.0.1' + path + u.search, { method: req.method, body, headers: { Origin: req.headers.origin || '', 'CF-Connecting-IP': process.env.TEST_IP || '' } }), wenv);
   const headers = Object.fromEntries(r.headers);
   res.writeHead(r.status, headers);
   res.end(Buffer.from(await r.arrayBuffer()));

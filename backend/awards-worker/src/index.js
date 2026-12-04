@@ -67,6 +67,7 @@ const safeEq = (a, b) => {
   let x = 0; for (let i = 0; i < a.length; i++) x |= a.charCodeAt(i) ^ b.charCodeAt(i); return x === 0;
 };
 /* The network a vote came from: an IPv6 /64 (one home or phone connection), or the IPv4 address. */
+const HEX = /^[a-f0-9]{16,64}$/;
 export function netOf(addr) {
   addr = String(addr || '').trim().toLowerCase();
   if (!addr.includes(':')) return addr;
@@ -104,12 +105,15 @@ export class Poll extends DurableObject {
     this.sql.exec(`CREATE TABLE IF NOT EXISTS votes (device TEXT NOT NULL, cat TEXT NOT NULL, opt TEXT NOT NULL, t INTEGER NOT NULL,
       fp TEXT, ua TEXT, ip TEXT, src TEXT, PRIMARY KEY (device, cat))`);
     this.sql.exec(`CREATE TABLE IF NOT EXISTS voters (device TEXT PRIMARY KEY, city TEXT, age TEXT, voted INTEGER, t INTEGER, src TEXT)`);
-    for (const col of ['dfp', 'net']) {
+    for (const col of ['dfp', 'net', 'hw']) {
       try { this.sql.exec('SELECT ' + col + ' FROM votes LIMIT 1'); } catch (e) { this.sql.exec('ALTER TABLE votes ADD COLUMN ' + col + ' TEXT'); }
     }
     this.sql.exec('CREATE INDEX IF NOT EXISTS votes_phone ON votes (cat, dfp, net)');
     /* "What did this phone already pick?" looks rows up by phone + network: without this index it reads the whole table. */
     this.sql.exec('CREATE INDEX IF NOT EXISTS votes_phone_net ON votes (dfp, net)');
+    /* "hw" is a second, hardware-only phone id (screen, graphics chip, cores, time zone). It reads the same in Chrome and
+       in the X / Instagram app's own browser, where the full phone id can differ (language list, canvas, memory). */
+    this.sql.exec('CREATE INDEX IF NOT EXISTS votes_hw_net ON votes (hw, net)');
     /* The owner screen's "latest votes" and "last hour" read only recent rows through this. */
     this.sql.exec('CREATE INDEX IF NOT EXISTS votes_time ON votes (t)');
     this.tally = null;
@@ -146,8 +150,9 @@ export class Poll extends DurableObject {
     this.tally = { counts, voters, total, live, closesAt: new Date(this.closesAt()).toISOString(), at: Date.now() };
     return this.tally;
   }
-  mine(device, dfp, net) {
+  mine(device, dfp, net, hw) {
     const m = {};
+    if (hw && net) for (const r of this.sql.exec('SELECT cat, opt FROM votes WHERE hw = ? AND net = ?', hw, net).toArray()) if (isOpt(r.cat, r.opt)) m[r.cat] = r.opt;
     /* The same phone on the same network keeps its votes even in another browser (the X or Instagram app's own
        browser, a private window, cleared data), so the poll shows what this phone already picked. A device's own vote wins. */
     if (dfp && net) for (const r of this.sql.exec('SELECT cat, opt FROM votes WHERE dfp = ? AND net = ?', dfp, net).toArray()) if (isOpt(r.cat, r.opt)) m[r.cat] = r.opt;
@@ -222,7 +227,12 @@ export class Poll extends DurableObject {
     if (!this.pinOk(p.pin, p.device)) return { ok: false, error: 'pin' };
     if (p.a === 'check') return { ok: true, open: this.pinOff() };
     const res = { ok: true, ...this.getTally() };
-    if (devOk(p.device) && p.mine === '1') res.mine = this.mine(p.device, /^[a-f0-9]{16,64}$/.test(p.dfp || '') ? p.dfp : '', net);
+    if (devOk(p.device) && p.mine === '1') {
+      const hw = HEX.test(p.hw || '') ? p.hw : '';
+      /* Votes cast before the hardware id existed get it the next time their own browser opens the poll. */
+      if (hw) this.sql.exec("UPDATE votes SET hw = ? WHERE device = ? AND (hw IS NULL OR hw = '')", hw, p.device);
+      res.mine = this.mine(p.device, HEX.test(p.dfp || '') ? p.dfp : '', net, hw);
+    }
     return res;
   }
 
@@ -239,16 +249,18 @@ export class Poll extends DurableObject {
       if (!r.ok) r.error = 'already_voted';
       return r;
     }
-    const dfp = typeof b.dfp === 'string' && /^[a-f0-9]{16,64}$/.test(b.dfp) ? b.dfp : '';
-    if (dfp && net) {
-      /* Same phone, same network, new device ID (private window, cleared data): the first vote stands. */
-      const same = this.sql.exec('SELECT opt FROM votes WHERE cat = ? AND dfp = ? AND net = ? LIMIT 1', cat, dfp, net).toArray()[0];
+    const dfp = typeof b.dfp === 'string' && HEX.test(b.dfp) ? b.dfp : '';
+    const hw = typeof b.hw === 'string' && HEX.test(b.hw) ? b.hw : '';
+    if (net && (dfp || hw)) {
+      /* Same phone, same network, new device ID (the X or Instagram browser, a private window, cleared data): the first vote stands. */
+      const same = (dfp && this.sql.exec('SELECT opt FROM votes WHERE cat = ? AND dfp = ? AND net = ? LIMIT 1', cat, dfp, net).toArray()[0])
+        || (hw && this.sql.exec('SELECT opt FROM votes WHERE hw = ? AND net = ? AND cat = ? LIMIT 1', hw, net, cat).toArray()[0]);
       if (same) return { ...this.getTally(), ok: false, error: 'same_phone', pick: same.opt };
     }
     const newVoter = !this.hasVoted(dev);
     this.getTally();
-    this.sql.exec('INSERT INTO votes (device, cat, opt, t, fp, ua, ip, src, dfp, net) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
-      dev, cat, opt, Date.now(), String(b.fp || '').slice(0, 16), String(b.ua || '').slice(0, 160), ip || '', 'live', dfp, net || '');
+    this.sql.exec('INSERT INTO votes (device, cat, opt, t, fp, ua, ip, src, dfp, net, hw) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
+      dev, cat, opt, Date.now(), String(b.fp || '').slice(0, 16), String(b.ua || '').slice(0, 160), ip || '', 'live', dfp, net || '', hw);
     this.bump(cat, opt, newVoter);
     this.changed(true);
     return { ...this.getTally(), ok: true, pick: opt, mine: this.mine(dev) };

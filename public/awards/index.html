@@ -996,7 +996,7 @@ async function vote() {
       S.myDoc = body;
       const c = S.counts[q.id] = S.counts[q.id] || {}; c[pick] = (c[pick] || 0) + 1;
     } else if (S.mode === 'remote') {
-      const body = {pin: PIN, device: DEVICE, cat: q.id, opt: pick, fp: FP, dfp: PHONE, ua: navigator.userAgent};
+      const body = {pin: PIN, device: DEVICE, cat: q.id, opt: pick, fp: FP, dfp: PHONE, hw: HW, ua: navigator.userAgent};
       let res;
       renderPending(q, pick);
       /* The server ignores a repeat of the same vote, so retrying after a dropped connection can't count it twice. */
@@ -1572,7 +1572,20 @@ $('#poll').addEventListener('keydown', e => {
 /* ---------- fair voting: one phone, one vote per category ---------- */
 /* A fingerprint of the phone itself (screen, graphics, language, time zone). It stays the same in a private
    window or after clearing data, so the server can refuse a second vote from the same phone on the same network. */
-let PHONE = '';
+let PHONE = '', HW = '';
+/* A hardware-only id (screen, graphics chip, cores, time zone): the same in Chrome and in the X or Instagram app's
+   own browser, where the language list and canvas can read differently. */
+async function hwId() {
+  const parts = [Math.min(screen.width, screen.height) + 'x' + Math.max(screen.width, screen.height), screen.colorDepth, window.devicePixelRatio,
+    (Intl.DateTimeFormat().resolvedOptions() || {}).timeZone, navigator.hardwareConcurrency, navigator.maxTouchPoints];
+  try {
+    const g = document.createElement('canvas').getContext('webgl');
+    const d = g && g.getExtension('WEBGL_debug_renderer_info');
+    if (g) parts.push(d ? g.getParameter(d.UNMASKED_VENDOR_WEBGL) + '|' + g.getParameter(d.UNMASKED_RENDERER_WEBGL) : String(g.getParameter(g.RENDERER)));
+  } catch (e) {}
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('hw|' + parts.join('||')));
+  return Array.from(new Uint8Array(buf).slice(0, 16), b => b.toString(16).padStart(2, '0')).join('');
+}
 async function phoneId() {
   const parts = [Math.min(screen.width, screen.height) + 'x' + Math.max(screen.width, screen.height), screen.colorDepth, window.devicePixelRatio,
     (Intl.DateTimeFormat().resolvedOptions() || {}).timeZone, (navigator.languages || [navigator.language]).join(','),
@@ -1691,7 +1704,7 @@ async function refresh(withMine) {
   if (refresh.busy || S.mode !== 'remote') return;
   refresh.busy = true;
   try {
-    const res = await api({pin: PIN, device: DEVICE, mine: withMine ? '1' : '0', dfp: PHONE, t: Date.now()});
+    const res = await api({pin: PIN, device: DEVICE, mine: withMine ? '1' : '0', dfp: PHONE, hw: HW, t: Date.now()});
     if (!res.ok) { if (res.error === 'pin') lockOut(); return; }
     applyTally(res);
     if (S.stale) { S.stale = false; renderStatus(); }
@@ -1796,8 +1809,11 @@ async function startRemoteGate() {
   document.body.classList.add('gated'); $('#gate').classList.add('on'); $('#gForm').dataset.state = 'loading';
   DEVICE = await deviceId();
   const late = (ms, v) => new Promise(r => setTimeout(() => r(v), ms));
-  const [phone, priv] = await Promise.all([Promise.race([phoneId().catch(() => ''), late(2500, '')]), Promise.race([isPrivateWindow(), late(2500, false)])]);
-  PHONE = phone; S.privateBlock = !!priv && !LS.get(NPK);
+  const phP = phoneId().catch(() => ''), hwP = hwId().catch(() => '');
+  const [phone, hw, priv] = await Promise.all([Promise.race([phP, late(2500, '')]), Promise.race([hwP, late(2500, '')]), Promise.race([isPrivateWindow(), late(2500, false)])]);
+  PHONE = phone; HW = hw; S.privateBlock = !!priv && !LS.get(NPK);
+  /* Slow phones (in-app browsers start the graphics chip late): finish the ids in the background and re-check this phone's picks. */
+  if (!phone || !hw) Promise.all([phP, hwP]).then(([a, b]) => { PHONE = PHONE || a; HW = HW || b; if (S.mode === 'remote') refresh(true); });
   const saved = LS.get(PINK), p = typeof saved === 'string' && /^\d{4}$/.test(saved) ? saved : '';
   try {
     const r = await api({a: 'check', pin: p, device: DEVICE, t: Date.now()});

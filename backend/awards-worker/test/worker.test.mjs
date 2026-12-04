@@ -247,6 +247,22 @@ await t('the same phone on the same network sees its earlier picks in another br
   assert.deepStrictEqual((await q(dev(1), '', home)).body.mine, { movie: 'dc', song: 'radhimaa' }, 'the original device still sees its own');
 });
 
+await t('the X / Instagram browser on the same phone sees earlier picks and cannot vote again, even when the full phone id differs', async () => {
+  const { poll } = makePoll();
+  const hw = 'e'.repeat(32), home = { 'CF-Connecting-IP': '2405:201:e01c:9a7b:1111:2222:3333:4444' };
+  /* Voted in Chrome before the hardware id existed. */
+  await call(poll, 'POST', '/', { pin: P, device: dev(1), cat: 'movie', opt: 'dc', dfp: 'a'.repeat(32) }, home);
+  const q = (d, f, h, hdr) => call(poll, 'GET', '/?pin=' + P + '&device=' + d + '&mine=1&dfp=' + f + (h ? '&hw=' + h : ''), undefined, hdr);
+  assert.deepStrictEqual((await q(dev(2), 'b'.repeat(32), hw, home)).body.mine, {}, 'not yet tagged');
+  assert.deepStrictEqual((await q(dev(1), 'a'.repeat(32), hw, home)).body.mine, { movie: 'dc' }, 'Chrome reopens and tags its rows');
+  assert.deepStrictEqual((await q(dev(2), 'b'.repeat(32), hw, home)).body.mine, { movie: 'dc' }, 'in-app browser now sees the pick');
+  const r = await call(poll, 'POST', '/', { pin: P, device: dev(2), cat: 'movie', opt: OPTIONS.movie[1], dfp: 'b'.repeat(32), hw }, home);
+  assert.strictEqual(r.body.error, 'same_phone');
+  assert.deepStrictEqual((await q(dev(3), 'c'.repeat(32), hw, { 'CF-Connecting-IP': '49.36.10.20' })).body.mine, {}, 'same model elsewhere sees nothing');
+  const ok = await call(poll, 'POST', '/', { pin: P, device: dev(2), cat: 'song', opt: OPTIONS.song[0], dfp: 'b'.repeat(32), hw }, home);
+  assert.strictEqual(ok.body.ok, true, 'a new category still votes');
+});
+
 await t('counts kept up vote by vote always equal a fresh recount of the stored rows', async () => {
   const { poll, db } = makePoll();
   const cats = Object.keys(OPTIONS);
