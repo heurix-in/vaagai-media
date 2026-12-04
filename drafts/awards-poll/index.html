@@ -813,6 +813,8 @@ const optOf = (q, id) => q.opts.find(o => o.id === id);
 const tot = q => Object.values(S.counts[q.id] || {}).reduce((a, b) => a + b, 0);
 /* Categories whose percentages stay hidden until the poll closes: only the leader is marked. */
 const HIDE_PCT = new Set(['couple-creators']);
+/* X handles tagged in the "I voted for ..." post when someone picks these options. */
+const XH = {'podcast/sudhir-srinivasan': 'sudhirsrinivasn', 'podcast/ashwin': 'ashwinravi99'};
 const fmt = n => n.toLocaleString('en-IN');
 const plural = n => fmt(n) + (n === 1 ? ' vote' : ' votes');
 const votedIn = q => !!(S.mine[q.id] && optOf(q, S.mine[q.id]));
@@ -941,7 +943,7 @@ function renderResults(force) {
 }
 function nextActs(q, anyI) {
   const o = optOf(q, S.mine[q.id]);
-  const text = o ? 'I voted for ' + o.name + ' as ' + q.t + ' at the ' + TAG + ' by Vaagai News @vaagaimedia. Cast your vote:' : 'Check out the ' + q.t + ' results at the ' + TAG + ' by Vaagai News @vaagaimedia:';
+  const text = o ? 'I voted for ' + o.name + (XH[q.id + '/' + o.id] ? ' @' + XH[q.id + '/' + o.id] : '') + ' as ' + q.t + ' at the ' + TAG + ' by Vaagai News @vaagaimedia. Cast your vote:' : 'Check out the ' + q.t + ' results at the ' + TAG + ' by Vaagai News @vaagaimedia:';
   let h = '';
   if (QS.every(votedIn) || (S.cur === QS.length - 1 && votedIn(q))) h += aboutCard();
   if (QS.every(votedIn)) h += '<div class="alldone"><span class="hand">You voted in every category!</span>Thank you for being part of the Vaagai Awards 2026.<br><button class="ballotbtn" type="button" data-ballot><svg><use href="#i-card"/></svg>Get my ballot card</button></div>';
