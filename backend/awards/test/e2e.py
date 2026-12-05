@@ -170,9 +170,12 @@ async def main():
         # the incognito trick: same phone, new private window -> refused by the server
         cp, dp = await open_dev(b, errs, same_as=c1.n)
         await unlock(dp)
-        await dp.click('button.opt[data-id="kannan-jeevanantham"]'); await dp.click('#voteBtn')
-        await dp.wait_for_selector('.lockmsg', timeout=20000)
-        check('already voted' in (await dp.text_content('#toast')) and len([x for x in rows() if x[2] == 'journalist']) == 12,
+        # With a real network address the page already knows this phone's pick when it opens; otherwise the server refuses the vote.
+        await dp.wait_for_timeout(1500)
+        if not await dp.query_selector('.lockmsg'):
+            await dp.click('button.opt[data-id="kannan-jeevanantham"]'); await dp.click('#voteBtn')
+            await dp.wait_for_selector('.lockmsg', timeout=20000)
+        check(len([x for x in rows() if x[2] == 'journalist']) == 12,
               'same phone in a new private window cannot vote again (count unchanged)')
         cq, dq = await open_dev(b, errs, private_ok=False)
         await unlock(dq)

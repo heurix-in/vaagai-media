@@ -68,6 +68,10 @@ const safeEq = (a, b) => {
 };
 /* The network a vote came from: an IPv6 /64 (one home or phone connection), or the IPv4 address. */
 const HEX = /^[a-f0-9]{16,64}$/;
+/* Network ids (hashed, never the raw address) that ran vote-stuffing scripts on 5 Dec 2026. */
+const BLOCKED_IPS = new Set(['5c0ca722569c', '1b5b93503e85']);
+/* At most this many votes per category per hour from one network (home Wi-Fi, an IPv6 /64, one IPv4 address). */
+const NET_HOURLY_CAP = 20;
 export function netOf(addr) {
   addr = String(addr || '').trim().toLowerCase();
   if (!addr.includes(':')) return addr;
@@ -116,6 +120,11 @@ export class Poll extends DurableObject {
     this.sql.exec('CREATE INDEX IF NOT EXISTS votes_hw_net ON votes (hw, net)');
     /* The owner screen's "latest votes" and "last hour" read only recent rows through this. */
     this.sql.exec('CREATE INDEX IF NOT EXISTS votes_time ON votes (t)');
+    /* Speed limit: "how many votes in this category from this network in the last hour" reads only those rows. */
+    this.sql.exec('CREATE INDEX IF NOT EXISTS votes_net_cat ON votes (net, cat, t)');
+    /* Votes set aside by the owner (bots, scripts). Kept, not deleted, so a removal can be checked or undone. */
+    this.sql.exec(`CREATE TABLE IF NOT EXISTS removed_votes (device TEXT, cat TEXT, opt TEXT, t INTEGER, fp TEXT, ua TEXT, ip TEXT, src TEXT,
+      dfp TEXT, net TEXT, hw TEXT, removed_at INTEGER, reason TEXT)`);
     this.tally = null;
     /* Screens send "ping" to keep the connection open; answered without waking the object. */
     if (typeof this.ctx.setWebSocketAutoResponse === 'function' && typeof WebSocketRequestResponsePair === 'function') {
@@ -204,6 +213,14 @@ export class Poll extends DurableObject {
         if (!this.adminOk(p.key)) return json({ ok: false, error: 'key' }, 403);
         return json(this.importRows(await req.json()));
       }
+      if (url.pathname === '/admin/remove' && req.method === 'POST') {
+        if (!this.adminOk(p.key)) return json({ ok: false, error: 'key' }, 403);
+        return json(this.removeVotes(await req.json()));
+      }
+      if (url.pathname === '/admin/restore' && req.method === 'POST') {
+        if (!this.adminOk(p.key)) return json({ ok: false, error: 'key' }, 403);
+        return json(this.restoreVotes(await req.json()));
+      }
       if (url.pathname !== '/') return json({ ok: false, error: 'not_found' }, 404);
       if (req.method === 'GET') {
         const addr = req.headers.get('CF-Connecting-IP') || '';
@@ -214,7 +231,7 @@ export class Poll extends DurableObject {
         try { b = JSON.parse(await req.text()); } catch (e) { return json({ ok: false, error: 'bad_request' }); }
         if (!b || typeof b !== 'object') return json({ ok: false, error: 'bad_request' });
         const addr = req.headers.get('CF-Connecting-IP') || '';
-        const ip = await sha('vaagai26|' + addr), net = await sha('vaagai26net|' + netOf(addr));
+        const ip = addr ? await sha('vaagai26|' + addr) : '', net = addr ? await sha('vaagai26net|' + netOf(addr)) : '';
         return json(b.kind === 'about' ? this.saveAbout(b) : this.vote(b, ip, net));
       }
       return json({ ok: false, error: 'method' }, 405);
@@ -251,6 +268,12 @@ export class Poll extends DurableObject {
     }
     const dfp = typeof b.dfp === 'string' && HEX.test(b.dfp) ? b.dfp : '';
     const hw = typeof b.hw === 'string' && HEX.test(b.hw) ? b.hw : '';
+    if (BLOCKED_IPS.has(ip)) return { ok: false, error: 'busy' };
+    /* The poll page always sends its phone ids; a request without them is a script calling the server directly. */
+    if (!dfp && !hw) return { ok: false, error: 'device_check' };
+    if (net && this.sql.exec('SELECT COUNT(*) AS n FROM votes WHERE net = ? AND cat = ? AND t > ?', net, cat, Date.now() - 36e5).one().n >= NET_HOURLY_CAP) {
+      return { ok: false, error: 'busy' };
+    }
     if (net && (dfp || hw)) {
       /* Same phone, same network, new device ID (the X or Instagram browser, a private window, cleared data): the first vote stands. */
       const same = (dfp && this.sql.exec('SELECT opt FROM votes WHERE cat = ? AND dfp = ? AND net = ? LIMIT 1', cat, dfp, net).toArray()[0])
@@ -319,6 +342,46 @@ export class Poll extends DurableObject {
       for (const r of this.sql.exec('SELECT * FROM votes ORDER BY t').toArray()) rows.push([ist(r.t), r.device, r.cat, r.opt, r.fp, r.ip, (r.dfp || '').slice(0, 12), r.src, r.ua]);
     }
     return new Response(rows.map((r) => r.map(csvCell).join(',')).join('\n') + '\n', { headers: { 'Content-Type': 'text/csv; charset=utf-8', 'Cache-Control': 'no-store' } });
+  }
+  /* Sets votes aside into removed_votes. Every filter given must match (AND). ips / fp / ua narrow it to the bot;
+     "since" is required so an empty filter can never sweep the whole poll. dry: true only counts. */
+  voteFilter(f) {
+    f = f || {};
+    const where = ["src = 'live'"], args = [];
+    const since = Date.parse(f.since || ''); if (isNaN(since)) return null;
+    where.push('t >= ?'); args.push(since);
+    const until = Date.parse(f.until || ''); if (!isNaN(until)) { where.push('t <= ?'); args.push(until); }
+    const ips = Array.isArray(f.ips) ? f.ips.filter((x) => /^[a-f0-9]{12}$/.test(x)) : [];
+    if (ips.length) { where.push('ip IN (' + ips.map(() => '?').join(',') + ')'); args.push(...ips); }
+    if (f.ua) { where.push('ua = ?'); args.push(String(f.ua)); }
+    if (f.fp) { where.push('fp = ?'); args.push(String(f.fp)); }
+    if (f.emptyPhone) where.push("(dfp IS NULL OR dfp = '') AND (hw IS NULL OR hw = '')");
+    if (Array.isArray(f.cats) && f.cats.length) { where.push('cat IN (' + f.cats.map(() => '?').join(',') + ')'); args.push(...f.cats.map(String)); }
+    if (!ips.length && !f.ua && !f.fp) return null;
+    return { sql: where.join(' AND '), args };
+  }
+  removeVotes(f) {
+    const w = this.voteFilter(f);
+    if (!w) return { ok: false, error: 'filter' };
+    const by = {};
+    for (const r of this.sql.exec('SELECT cat, opt, COUNT(*) AS n FROM votes WHERE ' + w.sql + ' GROUP BY cat, opt', ...w.args).toArray()) by[r.cat + '/' + r.opt] = r.n;
+    const n = Object.values(by).reduce((a, b) => a + b, 0);
+    if (f.dry || !n) return { ok: true, dry: !!f.dry, matched: n, byOption: by };
+    const reason = String(f.reason || 'removed').slice(0, 80);
+    this.sql.exec(`INSERT INTO removed_votes SELECT device, cat, opt, t, fp, ua, ip, src, dfp, net, hw, ?, ? FROM votes WHERE ` + w.sql, Date.now(), reason, ...w.args);
+    this.sql.exec('DELETE FROM votes WHERE ' + w.sql, ...w.args);
+    this.changed();
+    return { ok: true, removed: n, byOption: by, reason, total: this.getTally().total };
+  }
+  /* Puts back every vote set aside under one reason (a device that has since voted again in that category keeps its new vote). */
+  restoreVotes(f) {
+    const reason = String((f && f.reason) || '');
+    if (!reason) return { ok: false, error: 'reason' };
+    const c = this.sql.exec(`INSERT INTO votes (device, cat, opt, t, fp, ua, ip, src, dfp, net, hw)
+      SELECT device, cat, opt, t, fp, ua, ip, src, dfp, net, hw FROM removed_votes WHERE reason = ? ON CONFLICT(device, cat) DO NOTHING`, reason);
+    this.sql.exec('DELETE FROM removed_votes WHERE reason = ?', reason);
+    this.changed();
+    return { ok: true, restored: c.rowsWritten, total: this.getTally().total };
   }
   /* Copies votes from the old Google Sheet. Safe to run more than once: a device's existing vote is never replaced. */
   importRows(body) {

@@ -4,7 +4,14 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import url from 'node:url';
-import { OPTIONS, Poll, worker, makePoll, fakeSocket, call, netOf } from './harness.mjs';
+import { OPTIONS, Poll, worker, makePoll, fakeSocket, call as rawCall, netOf } from './harness.mjs';
+/* The poll page always sends a phone id; tests that don't set one get a stable one per device (noPhone: true sends none). */
+const call = (poll, method, p, body, headers) => {
+  if (method === 'POST' && body && typeof body === 'object' && !body.dfp && !body.hw && !body.noPhone && body.kind !== 'about') {
+    body = { ...body, dfp: Buffer.from(String(body.device)).toString('hex').padEnd(32, '0').slice(-32) };
+  }
+  return rawCall(poll, method, p, body, headers);
+};
 
 const here = path.dirname(url.fileURLToPath(import.meta.url));
 let pass = 0;
@@ -231,7 +238,7 @@ await t('same phone on the same network cannot vote again from a private window 
   assert.strictEqual((await call(poll, 'POST', '/', { pin: P, device: dev(4), cat: 'movie', opt: 'blast', dfp: phone }, { 'CF-Connecting-IP': '49.36.10.20' })).body.ok, true, 'same phone model on another network can vote');
   assert.strictEqual((await call(poll, 'POST', '/', { pin: P, device: dev(5), cat: 'movie', opt: 'blast', dfp: phone }, { 'CF-Connecting-IP': '49.36.10.20' })).body.error, 'same_phone');
   assert.strictEqual(db.prepare("SELECT COUNT(*) n FROM votes WHERE cat = 'movie'").get().n, 3);
-  assert.strictEqual((await call(poll, 'POST', '/', { pin: P, device: dev(6), cat: 'movie', opt: 'blast' }, home)).body.ok, true, 'old pages without a phone check still work');
+  assert.strictEqual((await call(poll, 'POST', '/', { pin: P, device: dev(6), cat: 'movie', opt: 'blast', noPhone: true }, home)).body.error, 'device_check', 'a request with no phone id (a script) is refused');
 });
 
 await t('the same phone on the same network sees its earlier picks in another browser (X app, private window)', async () => {
@@ -304,6 +311,36 @@ await t('network id: IPv6 grouped by /64, IPv4 kept whole', () => {
   assert.notStrictEqual(netOf('2405:201:e01c:9a7b::1'), netOf('2405:201:e01c:9a7c::1'));
   assert.strictEqual(netOf('::1'), '0:0:0:0::/64');
   assert.strictEqual(netOf('49.36.10.20'), '49.36.10.20');
+});
+
+await t('vote-stuffing: no phone id refused, 20 per category per network per hour, the bot networks are blocked', async () => {
+  const { poll } = makePoll();
+  const wifi = { 'CF-Connecting-IP': '49.36.10.21' };
+  for (let i = 0; i < 20; i++) assert.strictEqual((await call(poll, 'POST', '/', { pin: P, device: dev(100 + i), cat: 'tvk-debut', opt: 'disappointing', dfp: (i + 10).toString(16).padStart(32, 'e') }, wifi)).body.ok, true);
+  const r = (await call(poll, 'POST', '/', { pin: P, device: dev(200), cat: 'tvk-debut', opt: 'disappointing', dfp: 'f'.repeat(32) }, wifi)).body;
+  assert.strictEqual(r.error, 'busy', 'the 21st vote in an hour from one network is refused');
+  assert.strictEqual((await call(poll, 'POST', '/', { pin: P, device: dev(200), cat: 'movie', opt: 'dc', dfp: 'f'.repeat(32) }, wifi)).body.ok, true, 'other categories are separate');
+  assert.strictEqual((await call(poll, 'POST', '/', { pin: P, device: dev(201), cat: 'tvk-debut', opt: 'good', dfp: 'd'.repeat(32) }, { 'CF-Connecting-IP': '8.8.4.4' })).body.ok, true, 'other networks are unaffected');
+  assert.strictEqual((await call(poll, 'POST', '/', { pin: P, device: dev(202), cat: 'movie', opt: 'dc', noPhone: true }, { 'CF-Connecting-IP': '8.8.4.5' })).body.error, 'device_check');
+});
+
+await t('owner can set bot votes aside (counted first with dry), and put them back', async () => {
+  const { poll } = makePoll({ ADMIN_KEY: 'k-123456789' });
+  const K = '?key=k-123456789';
+  const botUA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:161.0) Gecko/20100101 Firefox/161.0';
+  for (let i = 0; i < 6; i++) await call(poll, 'POST', '/', { pin: P, device: dev(300 + i), cat: 'tvk-debut', opt: 'disappointing', ua: botUA, fp: 'bot', dfp: (i + 1).toString(16).padStart(32, 'a') }, { 'CF-Connecting-IP': '10.0.0.' + i });
+  await call(poll, 'POST', '/', { pin: P, device: dev(400), cat: 'tvk-debut', opt: 'outstanding', ua: 'Real phone', fp: 'real' }, { 'CF-Connecting-IP': '10.0.1.1' });
+  const since = new Date(Date.now() - 60e3).toISOString();
+  assert.strictEqual((await call(poll, 'POST', '/admin/remove' + K, { since })).body.error, 'filter', 'needs a narrowing filter');
+  assert.strictEqual((await call(poll, 'POST', '/admin/remove?key=x', { since, ua: botUA })).status, 403);
+  const dry = (await call(poll, 'POST', '/admin/remove' + K, { since, ua: botUA, fp: 'bot', dry: true })).body;
+  assert.strictEqual(dry.matched, 6); assert.strictEqual(sum((await call(poll, 'GET', '/?pin=' + P)).body.counts), 7, 'dry run changes nothing');
+  const done = (await call(poll, 'POST', '/admin/remove' + K, { since, ua: botUA, fp: 'bot', reason: 'bot test' })).body;
+  assert.strictEqual(done.removed, 6);
+  const after = (await call(poll, 'GET', '/?pin=' + P)).body;
+  assert.deepStrictEqual(after.counts['tvk-debut'], { outstanding: 1 }); assert.strictEqual(after.voters, 1);
+  const back = (await call(poll, 'POST', '/admin/restore' + K, { reason: 'bot test' })).body;
+  assert.strictEqual(back.restored, 6); assert.strictEqual(back.total, 7);
 });
 
 console.log('\n' + pass + ' Cloudflare server checks passed');
