@@ -112,7 +112,7 @@ footer button{background:none;border:0;color:var(--mag);font-weight:600;cursor:p
   <h2 class="sec">Latest votes</h2>
   <div class="card feed" id="feed"></div>
  </main>
- <footer>Private page · not linked from the site · <button type="button" id="forget" hidden>Forget the key on this device</button></footer>
+ <footer>Private page · not linked from the site · <a id="ideas" href="villain-c/" hidden>Villain poll idea · look C (PIN)</a> <button type="button" id="forget" hidden>Forget the key on this device</button></footer>
 </div>
 <script>
 {
@@ -219,7 +219,7 @@ async function download(what) {
 }
 function alertMsg(m) { $('#upd').textContent = m; }
 function showGate(msg) {
-  LS.del(KK); KEY = ''; $('#dash').hidden = true; $('#forget').hidden = true; $('#gate').hidden = false;
+  LS.del(KK); KEY = ''; $('#dash').hidden = true; $('#forget').hidden = true; $('#ideas').hidden = true; $('#gate').hidden = false;
   $('#err').textContent = msg || ''; $('#pill').textContent = 'Locked'; $('#pill').classList.remove('live');
   setTimeout(() => $('#key').focus(), 50);
 }
@@ -227,7 +227,7 @@ async function open(k) {
   KEY = k;
   try {
     const s = await getSummary();
-    LS.set(KK, k); $('#gate').hidden = true; $('#dash').hidden = false; $('#forget').hidden = false;
+    LS.set(KK, k); $('#gate').hidden = true; $('#dash').hidden = false; $('#forget').hidden = false; $('#ideas').hidden = false;
     render(s, false); connect();
     clearInterval(pollT); pollT = setInterval(() => { if (!document.hidden) refresh(false); }, 30000);
     return true;
