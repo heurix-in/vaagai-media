@@ -1,0 +1,19 @@
+# Starts the "Update news & deploy to GitHub Pages" workflow every 15 minutes.
+# GitHub's own schedule is unreliable on this repo (about 3 runs a day), so this timer does it instead.
+# Published by .github/workflows/news-ticker.yml. Secret GITHUB_TOKEN_DISPATCH is set by that workflow.
+name = "vaagai-news-ticker"
+main = "src/index.js"
+compatibility_date = "2025-06-01"
+workers_dev = false
+keep_vars = true
+
+[triggers]
+crons = ["*/15 * * * *"]
+
+[vars]
+REPO = "heurix-in/vaagai-media"
+WORKFLOW = "pages.yml"
+REF = "main"
+
+[observability]
+enabled = true
