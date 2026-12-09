@@ -292,6 +292,9 @@
     {
       "text": "🚨 Instagram story of Influencer Sameeha Mariam aka \"thatpotatoface\".",
       "expect": "interesting-viral"
-    }
-  ]
+    },
+    {"text": "🚨 Vandalur Tiger Update: Electricity supply has been cut off in areas surrounding the zoo and vehicle movement is restricted.", "createdAt": "2026-12-08T15:27:00Z", "expect": "tamil-nadu"},
+    {"text": "🚨 Visuals of Kumki Elephants reaching Vandalur Zoo", "createdAt": "2026-12-09T04:31:00Z", "expect": "tamil-nadu"},
+    {"text": "🚨 Vandalur Tiger Update: The missing tiger could be shot dead if it ventures out; police and forest officials are on alert.", "createdAt": "2026-12-08T02:34:00Z", "expect": "tamil-nadu"}
+]
 }

@@ -15,7 +15,7 @@ const cases = [...read('classifier-tests.json'), ...(fs.existsSync(path.join(__d
 const known = new Set(categories.get().list.map((c) => c.slug));
 let bad = 0;
 for (const c of cases) {
-  const r = classify({ text: c.text });
+  const r = classify({ text: c.text, createdAt: c.createdAt });
   for (const s of [c.expect, ...(c.also || [])]) if (!known.has(s)) { bad++; console.error(`FAIL test expects unknown category "${s}": ${c.text.slice(0, 80)}`); }
   if (r.category !== c.expect && !(c.also || []).includes(r.category)) {
     bad++;
