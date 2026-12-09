@@ -1,6 +1,6 @@
 /* Voting rules for the People's Voice server: node backend/voice-worker/test/worker.test.mjs */
 import assert from 'node:assert';
-import { OPTIONS, makePoll, call as rawCall } from './harness.mjs';
+import { OPTIONS, makePoll as makePollRaw, call as rawCall } from './harness.mjs';
 
 const call = (poll, method, p, body, headers) => rawCall(poll, method, p, body, headers);
 let pass = 0;
@@ -9,14 +9,22 @@ const dev = (i) => 'vc-' + String(i).padStart(4, '0') + '-aaaa-bbbb-cccc-0123456
 const phone = (i) => Buffer.from('p' + i).toString('hex').padEnd(32, '0').slice(-32);
 const CAT = 'secretariat-pattinapakkam';
 const PINV = '7316';
+/* the server is open by default; these tests run it in PIN mode unless they say otherwise */
+const makePoll = (env = {}) => makePollRaw({ PIN: PINV, ...env });
 const vote = (poll, i, opt, extra = {}, headers = {}) => call(poll, 'POST', '/', { pin: PINV, device: dev(i), cat: CAT, opt, dfp: phone(i), hw: phone(i + 5000), ...extra }, headers);
+
+await t('open by default: no PIN needed', async () => {
+  const { poll } = makePollRaw();
+  assert.strictEqual((await call(poll, 'GET', '/?a=check')).body.open, true);
+  assert.strictEqual((await call(poll, 'POST', '/', { device: dev(9), cat: CAT, opt: 'support', dfp: phone(9), hw: phone(5009) })).body.ok, true);
+});
 
 await t('one poll with three options: support, reconsider, unsure', () => {
   assert.deepStrictEqual(Object.keys(OPTIONS), [CAT]);
   assert.deepStrictEqual(OPTIONS[CAT], ['support', 'reconsider', 'unsure']);
 });
 
-await t('preview PIN: wrong or missing is refused everywhere, the right one opens it, "off" opens it for everyone', async () => {
+await t('PIN mode (can be switched on again for a preview): wrong or missing is refused everywhere, the right one opens it, "off" opens it for everyone', async () => {
   const { poll } = makePoll();
   assert.strictEqual((await call(poll, 'GET', '/?a=check')).body.error, 'pin');
   assert.strictEqual((await call(poll, 'GET', '/?a=check&pin=0000')).body.error, 'pin');

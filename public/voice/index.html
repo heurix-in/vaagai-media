@@ -1,13 +1,11 @@
 <!doctype html>
-<html lang="en" data-theme="forest">
+<html lang="en" data-theme="kumkum">
 <head>
 <meta charset="utf-8">
 <link rel="icon" href="../img/vaagai-logo.svg" type="image/svg+xml">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>People's Voice | மக்கள் குரல் | Vaagai News</title>
 <meta name="description" content="People's Voice by Vaagai News: share your opinion on matters that touch everyday life in Tamil Nadu and see what others think. First poll: the proposed new Secretariat at Pattinapakkam.">
-<!-- PREVIEW: remove the next line at launch so Google can index this page -->
-<meta name="robots" content="noindex, nofollow">
 <link rel="canonical" href="https://vaagaimedia.in/voice/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Vaagai News">
@@ -388,8 +386,8 @@ body.gated .wrap,body.gated .foot,body.gated .strip,body.gated .ribbon{visibilit
     <div class="r">
       <span class="thl">Theme</span>
       <div class="themes" role="group" aria-label="Page theme">
-        <button type="button" data-set="forest" aria-pressed="true"><i></i>Forest</button>
-        <button type="button" data-set="kumkum" aria-pressed="false"><i></i>Kumkum</button>
+        <button type="button" data-set="forest" aria-pressed="false"><i></i>Forest</button>
+        <button type="button" data-set="kumkum" aria-pressed="true"><i></i>Kumkum</button>
       </div>
       <a class="back" href="../">←<span> Back to news</span></a>
     </div>
@@ -528,12 +526,12 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* ================= themes ================= */
 (function themes() {
   const q = new URLSearchParams(location.search).get('theme');
-  const pick = ['forest', 'kumkum'].includes(q) ? q : (LS.get('vaagai:voice:theme') || 'forest');
+  const pick = ['forest', 'kumkum'].includes(q) ? q : (LS.get('vaagai:voice:theme') || 'kumkum');
   const set = (t) => {
     document.documentElement.dataset.theme = t; LS.set('vaagai:voice:theme', t);
     document.querySelectorAll('.themes button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.set === t)));
   };
-  set(['forest', 'kumkum'].includes(pick) ? pick : 'forest');
+  set(['forest', 'kumkum'].includes(pick) ? pick : 'kumkum');
   document.querySelectorAll('.themes button').forEach((b) => b.addEventListener('click', () => set(b.dataset.set)));
   if (matchMedia('(min-width:1260px)').matches) document.documentElement.style.setProperty('--side', 'block');
 })();

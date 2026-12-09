@@ -3,7 +3,7 @@
  * A copy of the Vaagai Awards voting server with its own poll list and its own database, so the awards are never
  * touched. Same request format and the same fair-voting checks: one vote per device and poll, a phone/network
  * check, a per-network hourly limit, and owner tools (export, stats, summary, remove, restore) behind ADMIN_KEY.
- * Preview mode: a 4-digit PIN (default 7316, change it with the PIN variable) until it is set to "off" at launch.
+ * Open to everyone. To close it again for a preview, set the PIN variable to a 4-digit PIN.
  */
 
 import { DurableObject } from 'cloudflare:workers';
@@ -13,7 +13,7 @@ export const OPTIONS = {
   'secretariat-pattinapakkam': ['support', 'reconsider', 'unsure'],
 };
 const DEFAULT_CLOSES = '2099-12-31T23:59:00+05:30'; // opinion polls stay open until the owner sets CLOSES_AT
-const DEFAULT_PIN_OFF_AT = 'none'; // preview: the PIN stays on until the owner sets the PIN variable to "off" (or PIN_OFF_AT to a launch time)
+const DEFAULT_PIN_OFF_AT = 'none'; // no automatic switch-off time; the PIN setting alone decides (default "off")
 const POLL_NAME = 'vaagai-voice';
 const ORIGINS = ['https://vaagaimedia.in', 'https://www.vaagaimedia.in'];
 const LOCAL = /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
@@ -96,7 +96,7 @@ export class Poll extends DurableObject {
   }
 
   /* ---------- settings ---------- */
-  pinSetting() { const p = this.env.PIN; return p === undefined || p === null || String(p).trim() === '' ? '7316' : String(p).trim(); }
+  pinSetting() { const p = this.env.PIN; return p === undefined || p === null || String(p).trim() === '' ? 'off' : String(p).trim(); }
   /* The PIN switches itself off at PIN_OFF_AT (launch time); set the PIN_OFF_AT variable to "none" to disable that. */
   pinOffAt() { const v = this.env.PIN_OFF_AT === undefined ? DEFAULT_PIN_OFF_AT : String(this.env.PIN_OFF_AT); const t = Date.parse(v); return isNaN(t) ? Infinity : t; }
   pinOff() { return this.pinSetting().toLowerCase() === 'off' || Date.now() >= this.pinOffAt(); }
