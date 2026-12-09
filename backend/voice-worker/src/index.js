@@ -6,7 +6,8 @@
  * Open to everyone. To close it again for a preview, set the PIN variable to a 4-digit PIN.
  * Extra bot block (People's Voice only): every vote needs a signed one-time token that the page asks for when it opens,
  * and the vote only counts if it arrives a few seconds after the token was issued. A sudden jump for one option is not
- * counted straight away: those votes are held (held_votes) for the owner to release or set aside.
+ * counted straight away: those votes are held (held_votes) for the owner to release or set aside. The hold is OFF by
+ * default; set the SURGE_HOLD variable to "on" to use it.
  */
 
 import { DurableObject } from 'cloudflare:workers';
@@ -162,7 +163,7 @@ export class Poll extends DurableObject {
     return v;
   }
   surgeHold(cat, opt, now) {
-    if (String(this.env.SURGE_HOLD || 'on').toLowerCase() === 'off') return false;
+    if (String(this.env.SURGE_HOLD || 'off').toLowerCase() !== 'on') return false; // off unless SURGE_HOLD is set to "on"
     const since = now - SURGE_WINDOW_MS;
     const rows = this.sql.exec(`SELECT opt, COUNT(*) AS n FROM (SELECT opt FROM votes WHERE cat = ? AND t > ? UNION ALL SELECT opt FROM held_votes WHERE cat = ? AND t > ?) GROUP BY opt`, cat, since, cat, since).toArray();
     let total = 1, mine = 1; // this vote counts too
