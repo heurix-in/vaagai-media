@@ -763,19 +763,41 @@ function sparkle(opt) {
   }
 }
 
+/* Each vote needs a one-time token that the server hands out for this device. It only counts a few seconds after it was
+   issued, so the page asks for it as soon as the poll opens and waits out the rest (usually nothing) before sending. */
+let TK = null;
+async function getToken(force) {
+  if (!force && TK && Date.now() - TK.got < 5 * 3600e3) return TK;
+  const r = await api({a: 'token', device: DEVICE, t: Date.now()});
+  if (!r || !r.ok || !r.token) throw new Error('token');
+  TK = {token: r.token, got: Date.now(), readyAt: Date.now() + (+r.minWaitMs || 4000) + 400};
+  return TK;
+}
+async function sendVote() {
+  const tk = await getToken(false), wait = tk.readyAt - Date.now();
+  if (wait > 0) await late(wait);
+  return api(null, {device: DEVICE, cat: CAT, opt: S.pick, fp: FP, dfp: PHONE, hw: HW, ua: navigator.userAgent, token: tk.token});
+}
+const HELD_NOTE = 'Your opinion is recorded. Voting is unusually heavy right now, so the count is being checked and will update shortly. உங்கள் கருத்து பதிவாகிவிட்டது; எண்ணிக்கை சரிபார்க்கப்பட்ட பின் புதுப்பிக்கப்படும்.';
 async function submit() {
   if (!S.pick || S.busy) return;
   S.busy = true; showMsg(''); const btn = $('#submit'); if (btn) { btn.disabled = true; btn.textContent = 'Sending…'; }
   try {
     await Promise.race([IDS, late(2500)]);
-    const res = await api(null, {device: DEVICE, cat: CAT, opt: S.pick, fp: FP, dfp: PHONE, hw: HW, ua: navigator.userAgent});
-    if (res && res.ok) { S.mine = res.pick || S.pick; LS.set(PICKK, S.mine); applyTally(res); renderResults(true); celebrate(); }
+    let res = await sendVote();
+    /* a token that is too new, expired or already used: get the page a fresh one (or wait out the minimum) and try once more */
+    if (res && (res.error === 'token' || res.error === 'too_fast')) {
+      if (res.error === 'token') TK = null; else await late((+res.retryMs || 2000) + 400);
+      res = await sendVote();
+    }
+    if (res && res.ok) { S.mine = res.pick || S.pick; LS.set(PICKK, S.mine); TK = null; applyTally(res); renderResults(true); celebrate(); if (res.held) showMsg(HELD_NOTE); }
     else if (res && res.error === 'pin') { lockOut(); }
     else if (res && (res.error === 'already_voted' || res.error === 'same_phone')) {
       S.mine = res.pick || S.mine; if (S.mine) LS.set(PICKK, S.mine); applyTally(res); renderResults(false);
       showMsg(res.error === 'same_phone' ? 'An opinion from this phone is already recorded, so we have shown the results.' : 'You have already shared your opinion here. Here are the results.');
     }
     else if (res && res.error === 'busy') { showMsg('Many people are voting from your network right now. Please try again in a little while.'); }
+    else if (res && (res.error === 'token' || res.error === 'too_fast')) { showMsg('Please reload the page and try again.'); }
     else { showMsg('We could not record your opinion just now. Please try again.'); }
   } catch (e) { showMsg('We could not reach the server. Please check your connection and try again.'); }
   S.busy = false; const b2 = $('#submit'); if (b2) { b2.disabled = !S.pick; b2.textContent = 'Submit'; }
@@ -832,6 +854,7 @@ async function openPoll() {
   try { const res = await api({device: DEVICE, t: Date.now()}); if (res && res.error === 'pin') return lockOut(); applyTally(res); }
   catch (e) { showMsg('Live results are taking a moment to load. You can still share your opinion.'); }
   startLive();
+  getToken(false).catch(() => {});
   /* the phone ids are worked out in the background; once ready, ask whether this phone has already voted */
   Promise.race([IDS, late(6000)]).then(async () => {
     try {
@@ -839,6 +862,7 @@ async function openPoll() {
       if (r && r.error === 'pin') return lockOut();
       applyTally(r);
       if (r && r.mine && r.mine[CAT] && S.view === 'vote') renderResults(false);
+      if (r && Array.isArray(r.held) && r.held.includes(CAT)) showMsg(HELD_NOTE);
     } catch (e) {}
   });
 }
