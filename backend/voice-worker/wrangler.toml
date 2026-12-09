@@ -1,0 +1,18 @@
+# Vaagai People's Voice opinion server (Cloudflare Worker + SQLite Durable Object).
+# Published by .github/workflows/voice-worker.yml. keep_vars stops a deploy from resetting dashboard settings.
+name = "vaagai-voice"
+main = "src/index.js"
+compatibility_date = "2025-06-01"
+workers_dev = true
+keep_vars = true
+
+[[durable_objects.bindings]]
+name = "POLL"
+class_name = "Poll"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Poll"]
+
+[observability]
+enabled = true
