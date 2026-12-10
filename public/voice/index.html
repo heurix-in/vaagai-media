@@ -674,9 +674,8 @@ function renderVote() {
     OPTS.map((o, i) => '<button type="button" class="opt" role="radio" aria-checked="' + (S.pick === o.id) + '" data-id="' + o.id + '" style="--n:' + i + '">' +
       '<span class="ic">' + icon(o.icon) + '</span><span><span class="t1">' + esc(o.en) + '</span><span class="t2 ta">' + esc(o.ta) + '</span></span><span class="tick">' + tickSvg + '</span></button>').join('') +
     '</div>' +
-    '<div class="act"><button type="button" class="btn" id="submit" ' + (S.pick ? '' : 'disabled') + '>Submit</button>' +
-    '<button type="button" class="link" id="seeRes">See results without voting</button></div>' +
-    '<p class="fine">One opinion per person, and it cannot be changed after you submit. We do not collect your name or phone number. <span class="ta">ஒருவருக்கு ஒரு கருத்து மட்டும்; சமர்ப்பித்த பின் மாற்ற முடியாது.</span></p>';
+    '<div class="act"><button type="button" class="btn" id="submit" ' + (S.pick ? '' : 'disabled') + '>Submit</button></div>' +
+    '<p class="fine">One opinion per person, and it cannot be changed after you submit. Results are shown once you have voted. We do not collect your name or phone number. <span class="ta">ஒருவருக்கு ஒரு கருத்து மட்டும்; சமர்ப்பித்த பின் மாற்ற முடியாது; வாக்களித்த பின் முடிவுகளைப் பார்க்கலாம்.</span></p>';
 }
 
 const personSvg = (k) => '<svg viewBox="0 0 24 24" data-o="none" style="--k:' + k + '"><use href="#person"/></svg>';
@@ -693,7 +692,6 @@ function renderResults(justVoted) {
     '<div class="tot"><div><b id="tot">0</b> <span style="color:var(--mute)">opinions shared · <span class="ta">கருத்துகள்</span></span></div><div class="fine" id="early"></div></div></div>' +
     '<div class="share"><button type="button" data-copy>Copy link</button><a target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(SHARE_TEXT + ' ' + SHARE_URL) + '">Share on WhatsApp</a>' +
     '<a target="_blank" rel="noopener" href="https://x.com/intent/post?text=' + encodeURIComponent(SHARE_TEXT) + '&url=' + encodeURIComponent(SHARE_URL) + '">Share on X</a></div>' +
-    (mine ? '' : '<div class="act"><button type="button" class="link" id="backVote">← Share my opinion</button></div>') +
     '<p class="fine" style="margin-top:14px">Results show the views of people who voted on this page. They are not a scientific survey. <span class="ta">இது அறிவியல்பூர்வ கருத்துக் கணிப்பு அல்ல.</span></p>';
   rowsBuilt = true;
   paintResults(true);
@@ -807,8 +805,6 @@ document.addEventListener('click', (e) => {
   const o = e.target.closest('.opt');
   if (o) { S.pick = o.dataset.id; document.querySelectorAll('.opt').forEach((x) => x.setAttribute('aria-checked', String(x === o))); const s = $('#submit'); if (s) s.disabled = false; sparkle(o); return; }
   if (e.target.closest('#submit')) return submit();
-  if (e.target.closest('#seeRes')) return renderResults(false);
-  if (e.target.closest('#backVote')) return renderVote();
   const cp = e.target.closest('[data-copy]');
   if (cp) { (navigator.clipboard ? navigator.clipboard.writeText(SHARE_URL) : Promise.reject()).then(() => { cp.textContent = 'Link copied'; }, () => { cp.textContent = SHARE_URL; }); }
 });
