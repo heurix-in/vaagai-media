@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rajinikanth Games | தலைவர் விளையாட்டுகள் | Vaagai Media</title>
+<meta name="description" content="Superstar Rajinikanth birthday games from Vaagai Media: Thalaivar Decode, a Rajini movie quiz in Tamil and English, and Thalaivar Run, coming soon.">
+<link rel="canonical" href="https://vaagaimedia.in/rajinikanth/">
+<meta name="theme-color" content="#fbfaf6">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Rajinikanth Games · Vaagai Media">
+<meta property="og:description" content="Play Thalaivar Decode: One Clue. One Movie. Only True Fans Know.">
+<meta property="og:url" content="https://vaagaimedia.in/rajinikanth/">
+<meta property="og:image" content="https://vaagaimedia.in/rajinikanth/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/favicon.png">
+<link rel="preload" href="/rajinikanth/fonts/bebas.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Bebas;src:url(/rajinikanth/fonts/bebas.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Dreams;src:url(/rajinikanth/fonts/million-dreams.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Anek;src:url(/rajinikanth/fonts/anek-tamil-exp-400.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Anek;src:url(/rajinikanth/fonts/anek-tamil-exp-600.woff2) format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:Anek;src:url(/rajinikanth/fonts/anek-tamil-exp-700.woff2) format('woff2');font-weight:700;font-display:swap}
+:root{--ink:#0c0b0a;--mute:#6b6358;--gold:#c99a2e;--red:#c8102e;--bg:#fbfaf6;--card:#fff;--line:#e8e1d2}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:Anek,system-ui,sans-serif;color:var(--ink);background:radial-gradient(ellipse at 50% -10%,#f8e9b8 0,var(--bg) 55%) fixed;min-height:100vh;overflow-x:hidden}
+.wrap{max-width:980px;margin:0 auto;padding:18px 20px 48px}
+.top{display:flex;align-items:center;justify-content:space-between}
+.top img{height:44px;display:block}
+.top a.home{font-size:14px;color:var(--mute);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:7px 14px;background:#fff}
+.hero{text-align:center;position:relative;margin-top:6px}
+.beam{position:absolute;left:50%;top:-30px;width:520px;max-width:120%;height:420px;transform:translateX(-50%);background:linear-gradient(180deg,rgba(242,207,110,.5),rgba(242,207,110,0));clip-path:polygon(50% 0,8% 100%,92% 100%);animation:sway 7s ease-in-out infinite;transform-origin:50% 0}
+@keyframes sway{0%,100%{transform:translateX(-50%) rotate(-3deg)}50%{transform:translateX(-50%) rotate(3deg)}}
+.hero img{position:relative;width:min(300px,64vw);height:auto;display:block;margin:0 auto -26px;-webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent)}
+.eb{position:relative;font-size:13px;letter-spacing:.28em;color:var(--mute);text-transform:uppercase}
+.sp{position:relative;font-family:Dreams,cursive;color:var(--red);font-size:44px;line-height:1;display:inline-block;transform:rotate(-4deg);margin:10px 0 0}
+h1{position:relative;font-family:Bebas,Impact,sans-serif;font-weight:400;font-size:clamp(52px,12vw,104px);line-height:.95;letter-spacing:.03em}
+.ta{font-weight:600;color:var(--mute);margin-top:8px;font-size:clamp(16px,3.4vw,22px)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-top:34px}
+.card{position:relative;background:var(--card);border:1.5px solid var(--ink);border-radius:22px;padding:22px 22px 20px;box-shadow:5px 5px 0 var(--ink);display:flex;flex-direction:column;gap:10px;text-decoration:none;color:inherit;transition:transform .15s,box-shadow .15s}
+a.card:hover,a.card:focus-visible{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--ink);outline:none}
+.tag{align-self:flex-start;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;border-radius:99px;padding:5px 11px;background:var(--ink);color:#f5dc8a}
+.tag.soon{background:#efe9da;color:var(--mute)}
+.card h2{font-family:Bebas,Impact,sans-serif;font-weight:400;font-size:44px;letter-spacing:.04em;line-height:1}
+.card h2 b{font-weight:400;background:linear-gradient(180deg,#e9c46a,#b8891f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.card p{color:var(--mute);font-size:16px;line-height:1.5}
+.go{margin-top:auto;padding-top:8px;font-family:Bebas,sans-serif;letter-spacing:.1em;font-size:22px}
+.go span{display:inline-block;background:var(--ink);color:#f5dc8a;border-radius:99px;padding:8px 20px}
+.card.dim{box-shadow:5px 5px 0 #cfc7b3;border-color:#cfc7b3;background:#fdfcf8}
+.card.dim h2,.card.dim p{opacity:.65}
+.go.muted span{background:#efe9da;color:var(--mute)}
+.fine{text-align:center;color:var(--mute);font-size:13px;margin-top:30px;line-height:1.6}
+@media (prefers-reduced-motion:reduce){.beam{animation:none}.card{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a href="/"><img src="/rajinikanth/vaagai-logo-navy.png" alt="Vaagai Media"></a><a class="home" href="/">Vaagai News</a></div>
+  <div class="hero">
+    <div class="beam" aria-hidden="true"></div>
+    <img src="/rajinikanth/hero.webp" alt="" width="380" height="468" decoding="async">
+    <div class="eb">Vaagai Media · Superstar Birthday Special</div>
+    <div class="sp">Rajinikanth</div>
+    <h1>Thalaivar Games</h1>
+    <div class="ta">தலைவர் விளையாட்டுகள்</div>
+  </div>
+  <div class="cards">
+    <a class="card" href="/rajinikanth/thalaivar-decode/">
+      <span class="tag">Play now</span>
+      <h2>THALAIVAR <b>DECODE</b></h2>
+      <p>Guess the Rajini movie from emoji, scenes and characters. 15 questions, a daily challenge and a fan certificate to share. Tamil and English.</p>
+      <div class="go"><span>PLAY NOW ▶</span></div>
+    </a>
+    <div class="card dim" aria-disabled="true">
+      <span class="tag soon">Coming soon</span>
+      <h2>THALAIVAR <b>RUN</b></h2>
+      <p>Race through Chennai, dodge traffic, collect shades and unleash Mass Mode. Vaagai Media’s second Superstar birthday game.</p>
+      <div class="go muted"><span>COMING SOON</span></div>
+    </div>
+  </div>
+  <p class="fine">Fan-made by Vaagai Media. Original artwork only; no film clips or music.<br>No login. Your scores stay on your device.</p>
+</div>
+</body>
+</html>

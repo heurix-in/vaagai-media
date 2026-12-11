@@ -1,0 +1,13 @@
+name = "thalaivar-decode-api"
+main = "src/index.ts"
+compatibility_date = "2025-09-01"
+
+[vars]
+ALLOWED_ORIGIN = "https://vaagaimedia.in,https://www.vaagaimedia.in"
+RATE_LIMIT_PER_HOUR = "20"
+# Set the salt as a secret, not here:  npx wrangler secret put IP_SALT
+
+[[d1_databases]]
+binding = "DB"
+database_name = "thalaivar-decode"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"

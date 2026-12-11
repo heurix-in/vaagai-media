@@ -117,7 +117,7 @@ function copyDir(src, dst) {
     const newest = (list) => (list[0] ? list[0].createdAt : now);
     const large = (u) => { try { const x = new URL(u); if (x.hostname === 'pbs.twimg.com') x.searchParams.set('name', 'large'); return x.toString(); } catch { return u; } };
     const photos = (p) => (p.media || []).filter((m) => m.type === 'photo' && m.url).slice(0, 3).map((m) => large(m.url));
-    const urls = [['', newest(all)], ['latest/', newest(all)], ['awards/', now], ['voice/', now],
+    const urls = [['', newest(all)], ['latest/', newest(all)], ['awards/', now], ['voice/', now], ['rajinikanth/', now], ['rajinikanth/thalaivar-decode/', now],
       ...categories.get().list.map((c) => [`category/${c.slug}/`, newest(all.filter((p) => (p.categories || [p.category]).includes(c.slug)))]),
       ...seo.TOPICS.map((t) => [`topic/${t.slug}/`, newest(pages.topicList(t.slug))]),
       ...all.map((p) => [`post/${p.id}/`, p.createdAt, photos(p)])];

@@ -1,0 +1,7 @@
+/* Fonts supplied by Vaagai Media: Bebas (display), Million Dreams (script accent), Anek Tamil Expanded (Tamil and body). */
+@font-face { font-family: 'Bebas'; src: url('./fonts/bebas.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Million Dreams'; src: url('./fonts/million-dreams.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Anek Tamil Expanded'; src: url('./fonts/anek-tamil-exp-400.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Anek Tamil Expanded'; src: url('./fonts/anek-tamil-exp-500.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+@font-face { font-family: 'Anek Tamil Expanded'; src: url('./fonts/anek-tamil-exp-600.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+@font-face { font-family: 'Anek Tamil Expanded'; src: url('./fonts/anek-tamil-exp-700.woff2') format('woff2'); font-weight: 700; font-display: swap; }
