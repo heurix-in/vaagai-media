@@ -16,7 +16,7 @@ In the Cloudflare dashboard, go to **Workers & Pages → vaagai-awards → Setti
 |---|---|
 | `PIN` | The PIN. Not set means `0000`. Set it to `off` to open the poll to everyone. Devices that have already voted always get in, even after the PIN changes. |
 | `PIN_OFF_AT` | When the PIN switches itself off (default `2026-12-03T17:55:00+05:30`, the launch). Set it to `none` to turn this off. |
-| `CLOSES_AT` | When voting closes. Not set means `2026-12-24T23:59:00+05:30`. |
+| `CLOSES_AT` | When voting closes. Not set means `2026-12-26T23:59:00+05:30`. |
 | `ADMIN_KEY` | A secret for the owner links below. The deploy sets it from the `AWARDS_ADMIN_KEY` GitHub secret. |
 
 Saving a variable takes effect within seconds. Pages that are open reconnect by themselves. Deploys keep the dashboard values (`keep_vars`).
