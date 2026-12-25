@@ -22,7 +22,7 @@
  *
  * Settings (Cloudflare dashboard → Worker → Settings → Variables): PIN (default 0000, "off" opens the
  * poll; it also opens by itself at PIN_OFF_AT, default 3 Dec 2026 5:55 pm IST, "none" disables that; devices that
- * have already voted always get in), CLOSES_AT (default 2026-12-26T23:59:00+05:30). Secret: ADMIN_KEY.
+ * have already voted always get in), CLOSES_AT (default 2026-12-28T23:59:00+05:30). Secret: ADMIN_KEY.
  */
 
 import { DurableObject } from 'cloudflare:workers';
@@ -49,7 +49,7 @@ export const OPTIONS = {
   'destination': ['ooty', 'kodaikanal', 'valparai', 'kolli-hills', 'pondicherry'],
   'tn-city': ['chennai', 'coimbatore', 'madurai', 'tiruchirappalli', 'thoothukudi'],
 };
-const DEFAULT_CLOSES = '2026-12-26T23:59:00+05:30';
+const DEFAULT_CLOSES = '2026-12-28T23:59:00+05:30';
 const DEFAULT_PIN_OFF_AT = '2026-12-03T17:55:00+05:30'; // PIN opens up for everyone at 5:55 pm IST on 3 Dec 2026, ahead of the 6 pm launch
 const POLL_NAME = 'vaagai-awards-2026';
 const ORIGINS = ['https://vaagaimedia.in', 'https://www.vaagaimedia.in'];
