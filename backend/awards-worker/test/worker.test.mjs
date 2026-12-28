@@ -20,6 +20,9 @@ const dev = (i) => 'v26-' + String(i).padStart(4, '0') + '-aaaa-bbbb-cccc-012345
 const P = '0000';
 const sum = (counts) => Object.values(counts).reduce((a, m) => a + Object.values(m).reduce((x, y) => x + y, 0), 0);
 
+/* Run every check on a clock set before any category has closed, so the tests do not depend on today's date. */
+{ const real = Date.now, shift = Date.parse('2026-12-28T12:00:00+03:00') - real(); Date.now = () => real() + shift; }
+
 await t('categories and options match the poll page and the old server exactly', async () => {
   const html = fs.readFileSync(path.join(here, '..', '..', '..', 'drafts', 'awards-poll', 'index.html'), 'utf8');
   const page = {};
