@@ -114,12 +114,12 @@ await t('no votes after the closing time', async () => {
   assert.strictEqual((await call(poll, 'POST', '/', { pin: P, device: dev(1), cat: 'movie', opt: 'dc' })).body.error, 'closed');
 });
 
-await t('Couple Creators closes on its own earlier time; every other category stays open until Thursday 9 pm Kuwait', async () => {
+await t('Couple Creators closes on its own earlier time; every other category stays open until Wednesday 9 pm Kuwait', async () => {
   const realNow = Date.now;
   try {
     const { poll } = makePoll();
     const tally = (await call(poll, 'GET', '/?pin=' + P)).body;
-    assert.strictEqual(tally.closesAt, '2026-12-31T18:00:00.000Z', 'whole poll: Thu 31 Dec 9 pm Kuwait');
+    assert.strictEqual(tally.closesAt, '2026-12-30T18:00:00.000Z', 'whole poll: Wed 30 Dec 9 pm Kuwait');
     assert.strictEqual(tally.catCloses['couple-creators'], '2026-12-28T18:29:00.000Z', 'couple creators: 28 Dec 11:59 pm IST');
     /* Before the couple-creators time both categories take votes. */
     Date.now = () => Date.parse('2026-12-28T23:00:00+05:30');
@@ -129,8 +129,8 @@ await t('Couple Creators closes on its own earlier time; every other category st
     assert.strictEqual((await call(poll, 'POST', '/', { pin: P, device: dev(2), cat: 'couple-creators', opt: 'abi-jay' })).body.error, 'closed');
     assert.strictEqual((await call(poll, 'POST', '/', { pin: P, device: dev(2), cat: 'movie', opt: 'scene' })).body.ok, true);
     assert.strictEqual((await call(poll, 'GET', '/?pin=' + P)).body.counts['couple-creators']['abi-jay'], 1);
-    /* Thursday after 9 pm Kuwait: everything is closed. */
-    Date.now = () => Date.parse('2026-12-31T21:00:01+03:00');
+    /* Wednesday after 9 pm Kuwait: everything is closed. */
+    Date.now = () => Date.parse('2026-12-30T21:00:01+03:00');
     assert.strictEqual((await call(poll, 'POST', '/', { pin: P, device: dev(3), cat: 'movie', opt: 'scene' })).body.error, 'closed');
     /* A dashboard CLOSES_AT earlier than the category time still wins. */
     const early = makePoll({ CLOSES_AT: '2026-12-27T00:00:00+05:30' }).poll;
