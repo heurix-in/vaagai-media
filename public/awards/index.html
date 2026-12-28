@@ -1189,8 +1189,8 @@ async function copyText(t) {
 }
 
 /* The villain category opens at 6:30 pm IST on 28 Dec and closes with the rest of the poll. */
-const VILLAIN_OPENS = Date.parse('2026-12-28T18:30:00+05:30');
-const showVillain = () => { const t = Date.now(); $('#vban').hidden = !(t >= VILLAIN_OPENS && t < S.closesAt); };
+const VILLAIN_OPENS = Date.parse('2026-12-28T18:30:00+05:30'), VILLAIN_CLOSES = Date.parse('2027-01-02T21:00:00+03:00');
+const showVillain = () => { const t = Date.now(); $('#vban').hidden = !(t >= VILLAIN_OPENS && t < VILLAIN_CLOSES); };
 setInterval(showVillain, 1000);
 const cdPrev = {};
 function renderCountdown() {

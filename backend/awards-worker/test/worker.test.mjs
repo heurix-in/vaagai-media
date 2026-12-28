@@ -169,6 +169,9 @@ await t('villain category: opens 6:30 pm IST, one ballot of up to two, same bot 
     assert.deepStrictEqual(poll.getTally().villain.counts, JSON.parse(running));
     assert.strictEqual(poll.getTally().villain.voters, 20); assert.strictEqual(poll.getTally().villain.total, 38);
     Date.now = () => Date.parse('2026-12-30T21:00:01+03:00');
+    assert.strictEqual((await ballot(299, ['deva'], {}, { 'CF-Connecting-IP': '49.37.8.8' })).ok, true, 'still open after the other awards close');
+    assert.strictEqual(poll.getTally().villain.closesAt, '2027-01-02T18:00:00.000Z');
+    Date.now = () => Date.parse('2027-01-02T21:00:01+03:00');
     assert.strictEqual((await ballot(300, ['deva'], {}, { 'CF-Connecting-IP': '49.37.9.9' })).error, 'closed');
   } finally { Date.now = realNow; }
 });

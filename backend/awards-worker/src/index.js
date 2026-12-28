@@ -60,6 +60,7 @@ export const VILLAINS = ['mark-antony', 'neelambari', 'siddharth-abhimanyu', 'vi
   'nagaraja-cholan', 'janda', 'dharmalingam-gounder', 'robin'];
 const VCATS = ['villain', 'villain-2'];
 const VILLAIN_OPENS = '2026-12-28T18:30:00+05:30';
+const VILLAIN_CLOSES = '2027-01-02T21:00:00+03:00'; // Saturday 9 pm Kuwait time (11:30 pm IST), its own close, later than the rest of the poll
 const DEFAULT_PIN_OFF_AT = '2026-12-03T17:55:00+05:30'; // PIN opens up for everyone at 5:55 pm IST on 3 Dec 2026, ahead of the 6 pm launch
 const POLL_NAME = 'vaagai-awards-2026';
 const ORIGINS = ['https://vaagaimedia.in', 'https://www.vaagaimedia.in'];
@@ -171,7 +172,7 @@ export class Poll extends DurableObject {
     const voters = this.sql.exec(`SELECT COUNT(DISTINCT device) AS n FROM votes WHERE cat IN (${cats.map(() => '?').join(',')})`, ...cats).one().n;
     const live = this.sql.exec("SELECT COUNT(*) AS n FROM votes WHERE src = 'live' AND cat NOT IN ('villain', 'villain-2')").one().n;
     const vvoters = this.sql.exec("SELECT COUNT(*) AS n FROM votes WHERE cat = 'villain'").one().n;
-    const villain = { counts: vc, total: vtotal, voters: vvoters, opensAt: new Date(Date.parse(VILLAIN_OPENS)).toISOString(), closesAt: new Date(this.closesAt()).toISOString() };
+    const villain = { counts: vc, total: vtotal, voters: vvoters, opensAt: new Date(Date.parse(VILLAIN_OPENS)).toISOString(), closesAt: new Date(Date.parse(VILLAIN_CLOSES)).toISOString() };
     this.tally = { counts, voters, total, live, villain, closesAt: new Date(this.closesAt()).toISOString(), catCloses: this.catCloses(), at: Date.now() };
     return this.tally;
   }
@@ -200,7 +201,7 @@ export class Poll extends DurableObject {
     if (!devOk(dev)) return { ok: false, error: 'device' };
     if (picks.length < 1 || picks.length > 2 || new Set(picks).size !== picks.length || !picks.every((o) => VILLAINS.includes(o))) return { ok: false, error: 'option' };
     if (Date.now() < Date.parse(VILLAIN_OPENS)) return { ok: false, error: 'not_open' };
-    if (Date.now() >= this.closesAt()) return { ok: false, error: 'closed' };
+    if (Date.now() >= Date.parse(VILLAIN_CLOSES)) return { ok: false, error: 'closed' };
     const before = this.myVillains(dev);
     if (before.length) {
       /* Already voted: a retry of the same ballot counts as success, anything else is refused (no adding a second pick later). */

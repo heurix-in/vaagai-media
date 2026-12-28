@@ -319,7 +319,7 @@ const $ = s => document.querySelector(s);
 const grid = $('#grid'), card = $('#card'), go = $('#go'), hint = $('#hint');
 const idx = id => V.findIndex(v => v[0] === id);
 const S = {picks: [], mine: [], counts: {}, total: 0, voters: 0, busy: false, offset: 0, privateBlock: false, loaded: false,
-  opensAt: Date.parse('2026-12-28T18:30:00+05:30'), closesAt: Date.parse('2026-12-30T21:00:00+03:00')};
+  opensAt: Date.parse('2026-12-28T18:30:00+05:30'), closesAt: Date.parse('2027-01-02T21:00:00+03:00')};
 const KEY = 'vaagai26:remote:villain';
 { const saved = LS.get(KEY); if (Array.isArray(saved)) S.mine = saved.filter(id => idx(id) >= 0).slice(0, MAX); }
 const now = () => Date.now() + S.offset;
