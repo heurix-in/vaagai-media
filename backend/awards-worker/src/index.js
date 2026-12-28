@@ -51,7 +51,7 @@ export const OPTIONS = {
 };
 const DEFAULT_CLOSES = '2026-12-30T21:00:00+03:00'; // Wednesday 9 pm Kuwait time (11:30 pm IST)
 /* Categories that close earlier than the rest of the poll. Couple Creators closes on the old timer. */
-const CAT_CLOSES = { 'couple-creators': '2026-12-28T23:59:00+05:30' };
+const CAT_CLOSES = { 'couple-creators': '2026-12-28T16:30:00+03:00' };
 /* Special category "All-time favourite Villain" (its own page, /awards/villain/). One ballot of up to two different
    villains per device. Stored as the two categories below (first pick, second pick), so the same bot checks and the
    same owner tools apply. It is kept out of OPTIONS and out of the main poll's vote and voter totals. */

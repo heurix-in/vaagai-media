@@ -120,12 +120,12 @@ await t('Couple Creators closes on its own earlier time; every other category st
     const { poll } = makePoll();
     const tally = (await call(poll, 'GET', '/?pin=' + P)).body;
     assert.strictEqual(tally.closesAt, '2026-12-30T18:00:00.000Z', 'whole poll: Wed 30 Dec 9 pm Kuwait');
-    assert.strictEqual(tally.catCloses['couple-creators'], '2026-12-28T18:29:00.000Z', 'couple creators: 28 Dec 11:59 pm IST');
+    assert.strictEqual(tally.catCloses['couple-creators'], '2026-12-28T13:30:00.000Z', 'couple creators: 28 Dec 4:30 pm Kuwait');
     /* Before the couple-creators time both categories take votes. */
-    Date.now = () => Date.parse('2026-12-28T23:00:00+05:30');
+    Date.now = () => Date.parse('2026-12-28T16:29:00+03:00');
     assert.strictEqual((await call(poll, 'POST', '/', { pin: P, device: dev(1), cat: 'couple-creators', opt: 'abi-jay' })).body.ok, true);
     /* Just after it: couple creators is closed, the rest still open, and the closed one's tally stays readable. */
-    Date.now = () => Date.parse('2026-12-29T00:05:00+05:30');
+    Date.now = () => Date.parse('2026-12-28T16:30:00+03:00');
     assert.strictEqual((await call(poll, 'POST', '/', { pin: P, device: dev(2), cat: 'couple-creators', opt: 'abi-jay' })).body.error, 'closed');
     assert.strictEqual((await call(poll, 'POST', '/', { pin: P, device: dev(2), cat: 'movie', opt: 'scene' })).body.ok, true);
     assert.strictEqual((await call(poll, 'GET', '/?pin=' + P)).body.counts['couple-creators']['abi-jay'], 1);
