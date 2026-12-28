@@ -55,7 +55,7 @@ const CAT_CLOSES = { 'couple-creators': '2026-12-28T23:59:00+05:30' };
 /* Special category "All-time favourite Villain" (its own page, /awards/villain/). One ballot of up to two different
    villains per device. Stored as the two categories below (first pick, second pick), so the same bot checks and the
    same owner tools apply. It is kept out of OPTIONS and out of the main poll's vote and voter totals. */
-export const VILLAINS = ['mark-antony', 'neelambari', 'siddharth-abhimanyu', 'vinayak-mahadev', 'athreya', 'bhavani', 'christopher',
+export const VILLAINS = ['mark-antony', 'neelambari', 'siddharth-abhimanyu', 'vinayak-mahadev', 'athreya', 'bhavani', 'vedha', 'christopher',
   'muthupandi', 'thandavan', 'amudhan', 'sudalai', 'badri', 'chakravarthy', 'kothala-thevar', 'madan', 'deva', 'christian-fletcher',
   'nagaraja-cholan', 'janda', 'dharmalingam-gounder', 'robin'];
 const VCATS = ['villain', 'villain-2'];
