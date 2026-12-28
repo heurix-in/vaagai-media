@@ -22,7 +22,7 @@
  *
  * Settings (Cloudflare dashboard → Worker → Settings → Variables): PIN (default 0000, "off" opens the
  * poll; it also opens by itself at PIN_OFF_AT, default 3 Dec 2026 5:55 pm IST, "none" disables that; devices that
- * have already voted always get in), CLOSES_AT (default 2026-12-28T23:59:00+05:30). Secret: ADMIN_KEY.
+ * have already voted always get in), CLOSES_AT (default 2026-12-31T21:00:00+03:00, Thursday 9 pm Kuwait time; Couple Creators closes earlier, at CAT_CLOSES). Secret: ADMIN_KEY.
  */
 
 import { DurableObject } from 'cloudflare:workers';
@@ -49,7 +49,9 @@ export const OPTIONS = {
   'destination': ['ooty', 'kodaikanal', 'valparai', 'kolli-hills', 'pondicherry'],
   'tn-city': ['chennai', 'coimbatore', 'madurai', 'tiruchirappalli', 'thoothukudi'],
 };
-const DEFAULT_CLOSES = '2026-12-28T23:59:00+05:30';
+const DEFAULT_CLOSES = '2026-12-31T21:00:00+03:00'; // Thursday 9 pm Kuwait time (11:30 pm IST)
+/* Categories that close earlier than the rest of the poll. Couple Creators closes on the old timer. */
+const CAT_CLOSES = { 'couple-creators': '2026-12-28T23:59:00+05:30' };
 const DEFAULT_PIN_OFF_AT = '2026-12-03T17:55:00+05:30'; // PIN opens up for everyone at 5:55 pm IST on 3 Dec 2026, ahead of the 6 pm launch
 const POLL_NAME = 'vaagai-awards-2026';
 const ORIGINS = ['https://vaagaimedia.in', 'https://www.vaagaimedia.in'];
@@ -141,6 +143,9 @@ export class Poll extends DurableObject {
   hasVoted(device) { return devOk(device) && this.sql.exec('SELECT 1 AS x FROM votes WHERE device = ? LIMIT 1', device).toArray().length > 0; }
   pinOk(p, device) { return this.pinOff() || String(p || '') === this.pinSetting() || this.hasVoted(device); }
   closesAt() { const t = Date.parse(this.env.CLOSES_AT || DEFAULT_CLOSES); return isNaN(t) ? Date.parse(DEFAULT_CLOSES) : t; }
+  /* When voting ends for one category: its own earlier time if it has one, never later than the whole poll. */
+  closesAtFor(cat) { const own = Date.parse(CAT_CLOSES[cat]); return isNaN(own) ? this.closesAt() : Math.min(own, this.closesAt()); }
+  catCloses() { const o = {}; for (const c of Object.keys(CAT_CLOSES)) o[c] = new Date(this.closesAtFor(c)).toISOString(); return o; }
   adminOk(k) { return safeEq(k, this.env.ADMIN_KEY); }
 
   /* ---------- counts, always from the stored rows ---------- */
@@ -156,7 +161,7 @@ export class Poll extends DurableObject {
     const cats = Object.keys(OPTIONS);
     const voters = this.sql.exec(`SELECT COUNT(DISTINCT device) AS n FROM votes WHERE cat IN (${cats.map(() => '?').join(',')})`, ...cats).one().n;
     const live = this.sql.exec("SELECT COUNT(*) AS n FROM votes WHERE src = 'live'").one().n;
-    this.tally = { counts, voters, total, live, closesAt: new Date(this.closesAt()).toISOString(), at: Date.now() };
+    this.tally = { counts, voters, total, live, closesAt: new Date(this.closesAt()).toISOString(), catCloses: this.catCloses(), at: Date.now() };
     return this.tally;
   }
   mine(device, dfp, net, hw) {
@@ -258,7 +263,7 @@ export class Poll extends DurableObject {
     const dev = b.device, cat = String(b.cat || ''), opt = String(b.opt || '');
     if (!devOk(dev)) return { ok: false, error: 'device' };
     if (!isOpt(cat, opt)) return { ok: false, error: 'option' };
-    if (Date.now() >= this.closesAt()) return { ok: false, error: 'closed' };
+    if (Date.now() >= this.closesAtFor(cat)) return { ok: false, error: 'closed' };
     const prev = this.sql.exec('SELECT opt FROM votes WHERE device = ? AND cat = ?', dev, cat).toArray()[0];
     if (prev) {
       /* Already voted here: a retry of the same vote counts as success, a different pick is refused. */
@@ -330,7 +335,7 @@ export class Poll extends DurableObject {
     }
     const recent = this.sql.exec('SELECT t, cat, opt, src FROM votes ORDER BY t DESC LIMIT 25').toArray().map((r) => [r.t, r.cat, r.opt, r.src]);
     const perHour = this.sql.exec('SELECT COUNT(*) AS n FROM votes WHERE t > ?', Date.now() - 36e5).one().n;
-    return { ...st, cities, ages, ageAnswers, recent, lastHour: perHour, pin: this.pinOff() ? 'off' : 'on', closesAt: new Date(this.closesAt()).toISOString(), at: Date.now() };
+    return { ...st, cities, ages, ageAnswers, recent, lastHour: perHour, pin: this.pinOff() ? 'off' : 'on', closesAt: new Date(this.closesAt()).toISOString(), catCloses: this.catCloses(), at: Date.now() };
   }
   exportCsv(what) {
     let rows;

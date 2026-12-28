@@ -836,7 +836,7 @@ function renderRail() {
     (i === 0 || QS[i - 1].sec !== q.sec ? '<span class="sec" role="presentation" aria-hidden="true"><b>' + esc(q.sec) + '</b></span>' : '') +
     '<button type="button" role="tab" class="tile c-' + q.ac + (votedIn(q) ? ' done' : '') + '" data-i="' + i + '" aria-current="' + (i === S.cur) + '" aria-selected="' + (i === S.cur) + '">' +
     '<span class="tic"><svg><use href="#c-' + q.ic + '"/></svg>' + (votedIn(q) ? '<span class="ok"><svg><use href="#i-check"/></svg></span>' : '') + '</span>' +
-    '<b>' + esc(q.t) + '</b><small>' + (votedIn(q) ? 'Voted · ' + plural(tot(q)) : 'Not voted yet') + '</small></button>').join('');
+    '<b>' + esc(q.t) + '</b><small>' + (namesOnly(q) ? 'Voting closed' : votedIn(q) ? 'Voted · ' + plural(tot(q)) : 'Not voted yet') + '</small></button>').join('');
   const n = QS.filter(votedIn).length;
   $('#progTxt').innerHTML = 'Voted in <b>' + n + '</b> of ' + QS.length;
   $('#ballotBtn').disabled = !n;
@@ -902,32 +902,49 @@ function updateVoteBtn() {
   if (S.mode === 'off') label = 'Sign in with a voting link to vote';
   if (S.mode === 'live' && !S.canVote) label = 'Your link is view-only';
   if (S.busy) label = 'Saving your vote…';
-  if (isClosed()) label = 'Voting has closed';
+  if (isClosedQ(q)) label = 'Voting has closed';
   b.textContent = label;
-  b.disabled = isClosed() || !o || S.busy || S.mode === 'connecting' || S.mode === 'off' || (S.mode === 'live' && !S.canVote);
+  b.disabled = isClosedQ(q) || !o || S.busy || S.mode === 'connecting' || S.mode === 'off' || (S.mode === 'live' && !S.canVote);
 }
 function renderResults(force) {
   const q = Qc(), poll = $('#poll'), t = tot(q), c = S.counts[q.id] || {};
   const max = Math.max(0, ...q.opts.map(o => c[o.id] || 0));
-  const sig = q.id + '|' + q.opts.map(o => o.id + (o.photo ? o.photo.length : 0) + o.name + o.sub + o.handle).join('|') + S.mine[q.id];
-  $('#meta').textContent = isClosed() ? 'Final results' : 'Results update live';
+  const names = namesOnly(q);
+  /* Names-only view: winner first, runner-up second, then the other nominees in their usual order. */
+  const ranked = names ? q.opts.map((o, i) => [o, i]).sort((a, b) => ((c[b[0].id] || 0) - (c[a[0].id] || 0)) || (a[1] - b[1])).map(x => x[0]) : q.opts;
+  const sig = q.id + '|' + (names ? 'N' + ranked.map(o => o.id).join(',') : '') + '|' + q.opts.map(o => o.id + (o.photo ? o.photo.length : 0) + o.name + o.sub + o.handle).join('|') + S.mine[q.id];
+  $('#meta').textContent = isClosedQ(q) ? 'Final results' : 'Results update live';
   if (force || poll.dataset.view !== 'res' || poll.dataset.sig !== sig) {
     poll.dataset.view = 'res'; poll.dataset.sig = sig;
     const nextI = QS.findIndex((x, i) => i > S.cur && !votedIn(x)), anyI = nextI >= 0 ? nextI : QS.findIndex(x => !votedIn(x));
     poll.innerHTML =
-      '<div class="stat"><div class="n"><b id="totN">0</b><span id="totL">votes cast so far</span></div><span class="hand">and counting!</span></div>' +
-      '<div class="opts">' + q.opts.map(o => {
+      (names ? '<div class="stat"><div class="n"><span>The Vaagai Awards 2026 · ' + esc(q.t) + '</span></div><span class="hand">congratulations!</span></div>'
+             : '<div class="stat"><div class="n"><b id="totN">0</b><span id="totL">votes cast so far</span></div><span class="hand">and counting!</span></div>') +
+      '<div class="opts">' + ranked.map(o => {
         const h = safeHandle(o.handle), mine = o.id === S.mine[q.id];
         return '<div class="opt' + (mine ? ' mine' : '') + '" data-id="' + esc(o.id) + '"><i class="fill"></i>' + avatar(o) +
           '<span class="txt"><b>' + (mine ? '<svg aria-label="Your vote"><use href="#i-check"/></svg>' : '') + esc(o.name) + '</b>' +
           (h ? '<a href="https://x.com/' + esc(h) + '" target="_blank" rel="noopener">@' + esc(h) + '</a>' : (mine ? '<small>Your vote' + (o.sub ? ' · ' + esc(o.sub) : '') + '</small>' : (o.sub ? '<small>' + esc(o.sub) + '</small>' : ''))) + '</span>' +
-          '<span class="right"><span class="tag" hidden>Leading</span><span class="pct">0%</span></span></div>';
+          '<span class="right"><span class="tag" hidden>Leading</span><span class="pct">' + (names ? '' : '0%') + '</span></span></div>';
       }).join('') + '</div>' +
       (votedIn(q) ? '<div class="lockmsg"><svg><use href="#i-lock"/></svg>Your vote is locked for this device</div>'
-                  : '<div class="closednote"><svg width="15" height="15"><use href="#i-lock"/></svg>Voting has closed. These are the final results.</div>') +
+                  : '<div class="closednote"><svg width="15" height="15"><use href="#i-lock"/></svg>' + (names ? 'Voting has closed. Here are the winner and the runner-up.' : 'Voting has closed. These are the final results.') + '</div>') +
       '<div class="next">' + nextActs(q, anyI) + '</div>';
   }
   requestAnimationFrame(() => requestAnimationFrame(() => {
+    if (names) {
+      ranked.forEach((o, i) => {
+        const row = poll.querySelector('.opt[data-id="' + CSS.escape(o.id) + '"]'); if (!row) return;
+        const p = row.querySelector('.pct'), n = c[o.id] || 0;
+        p.textContent = !t ? '' : i === 0 ? 'Winner' : i === 1 ? 'Runner-up' : '';
+        p.classList.toggle('place', i < 2 && !!t);
+        row.querySelector('.fill').style.width = '0';
+        row.querySelector('.tag').hidden = true;
+        row.classList.toggle('lead', i === 0 && n > 0);
+        row.title = '';
+      });
+      return;
+    }
     q.opts.forEach(o => {
       const row = poll.querySelector('.opt[data-id="' + CSS.escape(o.id) + '"]'); if (!row) return;
       const n = c[o.id] || 0, pct = t ? Math.round(n / t * 100) : 0, lead = n > 0 && n === max, hide = HIDE_PCT.has(q.id);
@@ -949,7 +966,7 @@ function nextActs(q, anyI) {
   let h = '';
   if (QS.every(votedIn) || (S.cur === QS.length - 1 && votedIn(q))) h += aboutCard();
   if (QS.every(votedIn)) h += '<div class="alldone"><span class="hand">You voted in every category!</span>Thank you for being part of the Vaagai Awards 2026.<br><button class="ballotbtn" type="button" data-ballot><svg><use href="#i-card"/></svg>Get my ballot card</button></div>';
-  else if (!isClosed() && anyI >= 0) h += '<button type="button" class="cta" data-go="' + anyI + '">Next: ' + esc(QS[anyI].t) + '<svg><use href="#i-right"/></svg></button>';
+  else if (anyI >= 0 && !isClosedQ(QS[anyI])) h += '<button type="button" class="cta" data-go="' + anyI + '">Next: ' + esc(QS[anyI].t) + '<svg><use href="#i-right"/></svg></button>';
   h += '<div class="shares"><a class="btn-x" href="' + esc(xHref(text, catUrl(q))) + '" target="_blank" rel="noopener"><svg><use href="#i-x"/></svg>Post on X</a>';
   if (o) h += '<button type="button" class="btn-ig" data-story="' + esc(q.id) + '"><svg><use href="#i-ig-g"/></svg><span><span class="pre">Post on </span>Instagram</span></button>';
   h += '<button type="button" class="iconbtn" data-copy="' + esc(catUrl(q)) + '" aria-label="Copy link to this category" title="Copy link"><svg><use href="#i-link"/></svg></button></div>';
@@ -984,7 +1001,7 @@ $('#poll').addEventListener('keydown', e => {
 async function vote() {
   const q = Qc(), pick = S.pick[q.id];
   if (!pick || S.busy || votedIn(q)) return;
-  if (isClosed()) { toast('Voting has closed.'); renderCard(); return; }
+  if (isClosedQ(q)) { toast('Voting has closed.'); renderCard(); return; }
   const lock = LS.get(lockKey()) || {};
   if (lock[q.id]) { S.mine[q.id] = lock[q.id]; renderCard(); renderRail(); toast('This device has already voted in this category.'); return; }
   S.busy = true; updateVoteBtn();
@@ -1135,13 +1152,20 @@ $('#saveAdmin').addEventListener('click', async () => {
 const SHARE_URL = window.claude ? 'https://claude.ai/artifact/NaVAcu7GmsEy7gbDKBbbaL' : location.href.split('#')[0];
 if (!window.claude) $('#backNews').hidden = false;
 const TAG = '#VaagaiAwards';
-const DEFAULT_CLOSE = Date.parse('2026-12-28T23:59:00+05:30');
+const DEFAULT_CLOSE = Date.parse('2026-12-31T21:00:00+03:00'); /* Thursday 9 pm Kuwait time = 11:30 pm IST */
+/* Categories that close earlier than the rest of the poll. Couple Creators closes on the old timer, then shows only its winner. */
+const CAT_CLOSE = {'couple-creators': Date.parse('2026-12-28T23:59:00+05:30')};
 S.closesAt = DEFAULT_CLOSE;
 let downloads = null, lastBallot = null;
 const catUrl = q => SHARE_URL + '#' + q.slug;
 const xHref = (text, url) => 'https://x.com/intent/tweet?text=' + encodeURIComponent(text) + '&url=' + encodeURIComponent(url);
 const isClosed = () => Date.now() >= S.closesAt;
-const showRes = q => votedIn(q) || isClosed();
+const closesFor = q => Math.min(S.closesAt, CAT_CLOSE[q.id] || Infinity);
+const isClosedQ = q => Date.now() >= closesFor(q);
+/* A category that closed before the whole poll shows names only (winner, runner-up, the rest): no percentages, no vote numbers. */
+const namesOnly = q => !!CAT_CLOSE[q.id] && isClosedQ(q);
+const showRes = q => votedIn(q) || isClosedQ(q);
+const kwFmt = new Intl.DateTimeFormat('en-IN', {timeZone: 'Asia/Kuwait', hour: 'numeric', minute: '2-digit'});
 const istFmt = new Intl.DateTimeFormat('en-IN', {timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit'});
 async function copyText(t) {
   try { await navigator.clipboard.writeText(t); toast('Link copied. Paste it anywhere!'); }
@@ -1154,7 +1178,11 @@ function renderCountdown() {
   cd.classList.toggle('closed', closed);
   cd.classList.toggle('urgent', !closed && left < 864e5);
   $('#cdlab').textContent = !closed && left < 864e5 ? 'final hours!' : 'voting closes in';
-  $('#cdDate').textContent = (closed ? 'Closed ' : 'Closes ') + istFmt.format(new Date(S.closesAt)) + ' IST';
+  $('#cdDate').textContent = (closed ? 'Closed ' : 'Closes ') + istFmt.format(new Date(S.closesAt)) + ' IST' + (closed ? '' : ' (' + kwFmt.format(new Date(S.closesAt)) + ' Kuwait)');
+  /* a category with an earlier close flips to its results view the moment its time passes */
+  const nowClosed = QS.filter(namesOnly).map(q => q.id).join();
+  if (renderCountdown.cats !== undefined && renderCountdown.cats !== nowClosed && S.mode !== 'connecting') { renderCard(); renderRail(); }
+  renderCountdown.cats = nowClosed;
   const v = {d: Math.floor(left / 864e5), h: Math.floor(left / 36e5) % 24, m: Math.floor(left / 6e4) % 60, s: Math.floor(left / 1e3) % 60};
   for (const k in v) {
     const txt = k === 'd' ? String(v[k]) : String(v[k]).padStart(2, '0');
@@ -1215,14 +1243,16 @@ async function drawCatBody(x, W, H, q) {
   // live results
   const c = S.counts[q.id] || {}, t = tot(q), n = q.opts.length, y0 = 1236, step = Math.min(66, (H - 330 - y0) / n), bh = Math.round(step * .78);
   x.textAlign = 'left';
-  q.opts.forEach((r, i) => {
+  /* once a names-only category has closed, the story lists winner and runner-up with no percentages */
+  const names = namesOnly(q), rows = names ? q.opts.map((r, i) => [r, i]).sort((a, b) => ((c[b[0].id] || 0) - (c[a[0].id] || 0)) || (a[1] - b[1])).map(z => z[0]) : q.opts;
+  rows.forEach((r, i) => {
     const hide = HIDE_PCT.has(q.id), max = Math.max(0, ...q.opts.map(z => c[z.id] || 0)), lead = (c[r.id] || 0) > 0 && (c[r.id] || 0) === max;
-    const by = y0 + i * step, pct = hide ? (r.id === o.id ? 100 : 0) : t ? Math.round((c[r.id] || 0) / t * 100) : 0, mine = r.id === o.id, bx = 70, bw = W - 140;
+    const by = y0 + i * step, pct = hide ? (!names && r.id === o.id ? 100 : 0) : t ? Math.round((c[r.id] || 0) / t * 100) : 0, mine = r.id === o.id, bx = 70, bw = W - 140;
     rrect(x, bx, by, bw, bh, bh / 2); x.fillStyle = '#f1f1f5'; x.fill();
     if (pct > 0) { x.save(); rrect(x, bx, by, bw, bh, bh / 2); x.clip(); x.fillStyle = mine ? ac : ac50; x.fillRect(bx, by, Math.max(bh, bw * pct / 100), bh); x.restore(); }
     x.font = (mine ? '700 ' : '600 ') + Math.round(bh * .46) + 'px Inter, sans-serif'; x.fillStyle = mine && pct > 12 ? '#fff' : '#0d0d12';
     x.fillText(fit(x, r.name, bw - 190), bx + 26, by + bh * .66);
-    x.textAlign = 'right'; x.fillStyle = '#0d0d12'; x.fillText(hide ? (lead ? 'Leading' : '') : pct + '%', bx + bw - 26, by + bh * .66); x.textAlign = 'left';
+    x.textAlign = 'right'; x.fillStyle = '#0d0d12'; x.fillText(names ? (!t ? '' : i === 0 ? 'Winner' : i === 1 ? 'Runner-up' : '') : hide ? (lead ? 'Leading' : '') : pct + '%', bx + bw - 26, by + bh * .66); x.textAlign = 'left';
   });
   x.textAlign = 'center'; x.font = '600 30px Inter, sans-serif'; x.fillStyle = '#6b6b78'; x.fillText('Vote at vaagaimedia.in/awards', cx, H - 300); x.textAlign = 'left';
 }
