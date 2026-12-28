@@ -1169,8 +1169,8 @@ const SHARE_URL = window.claude ? 'https://claude.ai/artifact/NaVAcu7GmsEy7gbDKB
 if (!window.claude) $('#backNews').hidden = false;
 const TAG = '#VaagaiAwards';
 const DEFAULT_CLOSE = Date.parse('2026-12-30T21:00:00+03:00'); /* Wednesday 9 pm Kuwait time = 11:30 pm IST */
-/* Categories that close earlier than the rest of the poll. Couple Creators closes on the old timer, then shows only its winner. */
-const CAT_CLOSE = {'couple-creators': Date.parse('2026-12-28T16:30:00+03:00')};
+/* Categories that close earlier than the rest of the poll. Couple Creators and Go-to Journalist were closed early and show only names. */
+const CAT_CLOSE = {'couple-creators': Date.parse('2026-12-28T16:30:00+03:00'), 'journalist': Date.parse('2026-12-28T19:55:00+05:30')};
 S.closesAt = DEFAULT_CLOSE;
 let downloads = null, lastBallot = null;
 const catUrl = q => SHARE_URL + '#' + q.slug;
