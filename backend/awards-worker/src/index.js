@@ -52,6 +52,14 @@ export const OPTIONS = {
 const DEFAULT_CLOSES = '2026-12-30T21:00:00+03:00'; // Wednesday 9 pm Kuwait time (11:30 pm IST)
 /* Categories that close earlier than the rest of the poll. Couple Creators closes on the old timer. */
 const CAT_CLOSES = { 'couple-creators': '2026-12-28T23:59:00+05:30' };
+/* Special category "All-time favourite Villain" (its own page, /awards/villain/). One ballot of up to two different
+   villains per device. Stored as the two categories below (first pick, second pick), so the same bot checks and the
+   same owner tools apply. It is kept out of OPTIONS and out of the main poll's vote and voter totals. */
+export const VILLAINS = ['mark-antony', 'neelambari', 'siddharth-abhimanyu', 'vinayak-mahadev', 'athreya', 'bhavani', 'christopher',
+  'muthupandi', 'thandavan', 'amudhan', 'sudalai', 'badri', 'chakravarthy', 'kothala-thevar', 'madan', 'deva', 'christian-fletcher',
+  'nagaraja-cholan', 'janda', 'dharmalingam-gounder', 'robin'];
+const VCATS = ['villain', 'villain-2'];
+const VILLAIN_OPENS = '2026-12-28T18:30:00+05:30';
 const DEFAULT_PIN_OFF_AT = '2026-12-03T17:55:00+05:30'; // PIN opens up for everyone at 5:55 pm IST on 3 Dec 2026, ahead of the 6 pm launch
 const POLL_NAME = 'vaagai-awards-2026';
 const ORIGINS = ['https://vaagaimedia.in', 'https://www.vaagaimedia.in'];
@@ -151,17 +159,20 @@ export class Poll extends DurableObject {
   /* ---------- counts, always from the stored rows ---------- */
   getTally() {
     if (this.tally) return this.tally;
-    const counts = {};
-    let total = 0;
+    const counts = {}, vc = {};
+    let total = 0, vtotal = 0;
     for (const r of this.sql.exec('SELECT cat, opt, COUNT(*) AS n FROM votes GROUP BY cat, opt').toArray()) {
+      if (VCATS.includes(r.cat) && VILLAINS.includes(r.opt)) { vc[r.opt] = (vc[r.opt] || 0) + r.n; vtotal += r.n; continue; }
       if (!isOpt(r.cat, r.opt)) continue;
       (counts[r.cat] = counts[r.cat] || {})[r.opt] = r.n;
       total += r.n;
     }
     const cats = Object.keys(OPTIONS);
     const voters = this.sql.exec(`SELECT COUNT(DISTINCT device) AS n FROM votes WHERE cat IN (${cats.map(() => '?').join(',')})`, ...cats).one().n;
-    const live = this.sql.exec("SELECT COUNT(*) AS n FROM votes WHERE src = 'live'").one().n;
-    this.tally = { counts, voters, total, live, closesAt: new Date(this.closesAt()).toISOString(), catCloses: this.catCloses(), at: Date.now() };
+    const live = this.sql.exec("SELECT COUNT(*) AS n FROM votes WHERE src = 'live' AND cat NOT IN ('villain', 'villain-2')").one().n;
+    const vvoters = this.sql.exec("SELECT COUNT(*) AS n FROM votes WHERE cat = 'villain'").one().n;
+    const villain = { counts: vc, total: vtotal, voters: vvoters, opensAt: new Date(Date.parse(VILLAIN_OPENS)).toISOString(), closesAt: new Date(this.closesAt()).toISOString() };
+    this.tally = { counts, voters, total, live, villain, closesAt: new Date(this.closesAt()).toISOString(), catCloses: this.catCloses(), at: Date.now() };
     return this.tally;
   }
   mine(device, dfp, net, hw) {
@@ -172,6 +183,54 @@ export class Poll extends DurableObject {
     if (dfp && net) for (const r of this.sql.exec('SELECT cat, opt FROM votes WHERE dfp = ? AND net = ?', dfp, net).toArray()) if (isOpt(r.cat, r.opt)) m[r.cat] = r.opt;
     for (const r of this.sql.exec('SELECT cat, opt FROM votes WHERE device = ?', device).toArray()) if (isOpt(r.cat, r.opt)) m[r.cat] = r.opt;
     return m;
+  }
+  /* The villain picks this device (or this same phone on this network) already made, first pick first. */
+  myVillains(device, dfp, net, hw) {
+    const of = (where, ...args) => VCATS.map((c) => this.sql.exec('SELECT opt FROM votes WHERE cat = ? AND ' + where + ' LIMIT 1', c, ...args).toArray()[0])
+      .filter(Boolean).map((r) => r.opt);
+    let m = devOk(device) ? of('device = ?', device) : [];
+    if (!m.length && dfp && net) m = of('dfp = ? AND net = ?', dfp, net);
+    if (!m.length && hw && net) m = of('hw = ? AND net = ?', hw, net);
+    return m;
+  }
+  /* One ballot: one or two different villains, written together. The checks are the ones every category uses. */
+  voteVillain(b, ip, net) {
+    if (!this.pinOk(b.pin, b.device)) return { ok: false, error: 'pin' };
+    const dev = b.device, picks = Array.isArray(b.opts) ? b.opts.map(String) : [];
+    if (!devOk(dev)) return { ok: false, error: 'device' };
+    if (picks.length < 1 || picks.length > 2 || new Set(picks).size !== picks.length || !picks.every((o) => VILLAINS.includes(o))) return { ok: false, error: 'option' };
+    if (Date.now() < Date.parse(VILLAIN_OPENS)) return { ok: false, error: 'not_open' };
+    if (Date.now() >= this.closesAt()) return { ok: false, error: 'closed' };
+    const before = this.myVillains(dev);
+    if (before.length) {
+      /* Already voted: a retry of the same ballot counts as success, anything else is refused (no adding a second pick later). */
+      const same = before.length === picks.length && before.every((o) => picks.includes(o));
+      const r = { ...this.getTally(), ok: same, duplicate: true, picks: before };
+      if (!same) r.error = 'already_voted';
+      return r;
+    }
+    const dfp = typeof b.dfp === 'string' && HEX.test(b.dfp) ? b.dfp : '';
+    const hw = typeof b.hw === 'string' && HEX.test(b.hw) ? b.hw : '';
+    if (BLOCKED_IPS.has(ip)) return { ok: false, error: 'busy' };
+    if (!dfp && !hw) return { ok: false, error: 'device_check' };
+    if (net && this.sql.exec('SELECT COUNT(*) AS n FROM votes WHERE net = ? AND cat = ? AND t > ?', net, 'villain', Date.now() - 36e5).one().n >= NET_HOURLY_CAP) {
+      return { ok: false, error: 'busy' };
+    }
+    if (net) {
+      const seen = this.myVillains('', dfp, net, hw);
+      if (seen.length) return { ...this.getTally(), ok: false, error: 'same_phone', picks: seen };
+    }
+    const t = Date.now();
+    const tl = this.getTally().villain;
+    picks.forEach((opt, i) => this.sql.exec('INSERT INTO votes (device, cat, opt, t, fp, ua, ip, src, dfp, net, hw) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
+      dev, VCATS[i], opt, t, String(b.fp || '').slice(0, 16), String(b.ua || '').slice(0, 160), ip || '', 'live', dfp, net || '', hw));
+    /* Same idea as bump(): add this ballot to the counts already held. */
+    for (const o of picks) tl.counts[o] = (tl.counts[o] || 0) + 1;
+    tl.total += picks.length;
+    tl.voters++;
+    this.tally.at = Date.now();
+    this.changed(true);
+    return { ...this.getTally(), ok: true, picks };
   }
   /* A live vote adds itself to the counts it already holds, so one vote costs a couple of row reads instead of a full
      re-count (the Cloudflare free plan caps rows read per day). Anything else that edits votes calls changed() and recounts. */
@@ -237,7 +296,7 @@ export class Poll extends DurableObject {
         if (!b || typeof b !== 'object') return json({ ok: false, error: 'bad_request' });
         const addr = req.headers.get('CF-Connecting-IP') || '';
         const ip = addr ? await sha('vaagai26|' + addr) : '', net = addr ? await sha('vaagai26net|' + netOf(addr)) : '';
-        return json(b.kind === 'about' ? this.saveAbout(b) : this.vote(b, ip, net));
+        return json(b.kind === 'about' ? this.saveAbout(b) : b.cat === 'villain' ? this.voteVillain(b, ip, net) : this.vote(b, ip, net));
       }
       return json({ ok: false, error: 'method' }, 405);
     } catch (e) {
@@ -248,12 +307,13 @@ export class Poll extends DurableObject {
   get(p, net) {
     if (!this.pinOk(p.pin, p.device)) return { ok: false, error: 'pin' };
     if (p.a === 'check') return { ok: true, open: this.pinOff() };
-    const res = { ok: true, ...this.getTally() };
+    const res = { ok: true, ...this.getTally(), now: Date.now() };
     if (devOk(p.device) && p.mine === '1') {
       const hw = HEX.test(p.hw || '') ? p.hw : '';
       /* Votes cast before the hardware id existed get it the next time their own browser opens the poll. */
       if (hw) this.sql.exec("UPDATE votes SET hw = ? WHERE device = ? AND (hw IS NULL OR hw = '')", hw, p.device);
       res.mine = this.mine(p.device, HEX.test(p.dfp || '') ? p.dfp : '', net, hw);
+      res.myVillains = this.myVillains(p.device, HEX.test(p.dfp || '') ? p.dfp : '', net, hw);
     }
     return res;
   }
@@ -314,7 +374,7 @@ export class Poll extends DurableObject {
     const t = this.getTally();
     const live = t.live;
     const voters = this.sql.exec('SELECT COUNT(*) AS n FROM voters').one().n;
-    return { ok: true, total: t.total, devices: t.voters, liveVotes: live, importedVotes: t.total - live, cityAgeAnswers: voters, counts: t.counts };
+    return { ok: true, total: t.total, devices: t.voters, liveVotes: live, importedVotes: t.total - live, cityAgeAnswers: voters, counts: t.counts, villain: t.villain };
   }
   summary() {
     const st = this.stats();

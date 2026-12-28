@@ -139,6 +139,40 @@ await t('Couple Creators closes on its own earlier time; every other category st
   } finally { Date.now = realNow; }
 });
 
+await t('villain category: opens 6:30 pm IST, one ballot of up to two, same bot checks, kept out of the main totals', async () => {
+  const realNow = Date.now;
+  try {
+    const { poll } = makePoll({ ADMIN_KEY: 'k-123456789' });
+    const home = { 'CF-Connecting-IP': '49.37.1.1' };
+    const ballot = (d, opts, extra = {}, h = home) => call(poll, 'POST', '/', { pin: P, device: dev(d), cat: 'villain', opts, dfp: String(d).padStart(32, 'f'), ...extra, ...(extra.noPhone ? { dfp: '' } : {}) }, h).then((r) => r.body);
+    Date.now = () => Date.parse('2026-12-28T18:29:59+05:30');
+    assert.strictEqual((await ballot(1, ['bhavani'])).error, 'not_open');
+    Date.now = () => Date.parse('2026-12-28T18:30:00+05:30');
+    for (const bad of [[], ['bhavani', 'bhavani'], ['bhavani', 'deva', 'badri'], ['nobody']]) assert.strictEqual((await ballot(1, bad)).error, 'option');
+    assert.strictEqual((await ballot(1, ['bhavani', 'deva'])).ok, true);
+    assert.strictEqual((await ballot(1, ['deva', 'bhavani'])).ok, true, 'a retry of the same ballot is fine');
+    assert.strictEqual((await ballot(1, ['badri'])).error, 'already_voted');
+    assert.strictEqual((await ballot(2, ['badri'])).ok, true);
+    assert.strictEqual((await ballot(2, ['badri', 'deva'])).error, 'already_voted', 'no adding a second pick later');
+    assert.strictEqual((await ballot(3, ['janda'], { dfp: 'a'.repeat(32) })).ok, true);
+    assert.strictEqual((await ballot(4, ['robin'], { dfp: 'a'.repeat(32) })).error, 'same_phone');
+    assert.strictEqual((await ballot(5, ['robin'], { noPhone: true })).error, 'device_check');
+    for (let i = 100; i < 117; i++) assert.strictEqual((await ballot(i, ['deva', 'madan'])).ok, true);
+    assert.strictEqual((await ballot(200, ['deva'])).error, 'busy', '20 ballots per network per hour');
+    const r = (await call(poll, 'GET', '/?pin=' + P + '&device=' + dev(1) + '&mine=1')).body;
+    assert.deepStrictEqual(r.myVillains, ['bhavani', 'deva']);
+    assert.strictEqual(r.villain.voters, 20); assert.strictEqual(r.villain.total, 38);
+    assert.strictEqual(r.villain.counts.deva, 18); assert.strictEqual(r.total, 0); assert.strictEqual(r.voters, 0);
+    assert.strictEqual(r.counts.villain, undefined);
+    assert.strictEqual((await call(poll, 'GET', '/admin/stats?key=k-123456789')).body.importedVotes, 0);
+    const running = JSON.stringify(r.villain.counts); poll.tally = null; /* recount from the stored rows must match */
+    assert.deepStrictEqual(poll.getTally().villain.counts, JSON.parse(running));
+    assert.strictEqual(poll.getTally().villain.voters, 20); assert.strictEqual(poll.getTally().villain.total, 38);
+    Date.now = () => Date.parse('2026-12-30T21:00:01+03:00');
+    assert.strictEqual((await ballot(300, ['deva'], {}, { 'CF-Connecting-IP': '49.37.9.9' })).error, 'closed');
+  } finally { Date.now = realNow; }
+});
+
 await t('5,000 votes from 600 devices (burst, all at once): counts equal stored rows, nothing lost or doubled', async () => {
   const { poll, db } = makePoll();
   const cats = Object.keys(OPTIONS);

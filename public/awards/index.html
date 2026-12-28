@@ -510,6 +510,16 @@ body.gated>*:not(nav):not(#gate):not(svg):not(#toast){visibility:hidden}
 .gspin{width:20px;height:20px;border-radius:50%;border:2.5px solid var(--mag-50);border-top-color:var(--mag);animation:gspin .8s linear infinite}
 @keyframes gspin{to{transform:rotate(360deg)}}
 @keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.vban{display:flex;align-items:center;gap:14px;margin:0 auto 22px;max-width:760px;padding:14px 16px;border-radius:22px;text-decoration:none;color:#f7f1e3;background:radial-gradient(120% 140% at 0 0,#4a3506,#0b0705 60%);border:1px solid rgba(244,180,0,.55);box-shadow:0 14px 34px rgba(60,30,0,.28);position:relative;overflow:hidden}
+.vban[hidden]{display:none}
+.vban::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 40%,rgba(255,226,122,.28) 50%,transparent 60%) -150% 0/60% 100% no-repeat;animation:vsh 3s infinite;pointer-events:none}
+@keyframes vsh{to{background-position:250% 0}}
+.vfaces{display:flex;flex:none}.vfaces img{width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid #f4b400;margin-left:-16px}.vfaces img:first-child{margin-left:0}
+.vtxt{display:flex;flex-direction:column;min-width:0;flex:1;line-height:1.3}.vtxt small{color:#f4b400;font-weight:700;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase}
+.vtxt b{font-family:"Bricolage Grotesque",sans-serif;font-size:19px}.vtxt em{font-style:normal;font-size:13px;color:#c9bd9f}
+.vgo{flex:none;background:linear-gradient(180deg,#ffe27a,#f4b400);color:#000;font-weight:800;font-size:13px;border-radius:999px;padding:9px 14px}
+@media(max-width:520px){.vfaces{display:none}}
+@media(prefers-reduced-motion:reduce){.vban::after{animation:none}}
 </style>
 </head>
 <body>
@@ -619,6 +629,12 @@ body.gated>*:not(nav):not(#gate):not(svg):not(#toast){visibility:hidden}
    <div class="cdsub"><span><svg><use href="#i-clock"/></svg><span id="cdDate"></span></span><a class="xlink" id="cdShare" href="#" target="_blank" rel="noopener"><svg width="14" height="14"><use href="#i-x"/></svg>Share the awards on X</a></div>
   </div>
  </div>
+
+ <a class="vban" id="vban" href="villain/" hidden>
+  <span class="vfaces" aria-hidden="true"><img src="img/villain--mark-antony.jpg" alt=""><img src="img/villain--neelambari.jpg" alt=""><img src="img/villain--bhavani.jpg" alt=""></span>
+  <span class="vtxt"><small>Special category · new</small><b>All-time favourite Villain</b><em>21 icons. Pick up to two.</em></span>
+  <span class="vgo">Vote now</span>
+ </a>
 
  <div class="cats">
   <div class="cathead">
@@ -1172,6 +1188,10 @@ async function copyText(t) {
   catch (e) { toast('Copy isn’t allowed here. Link: ' + t); }
 }
 
+/* The villain category opens at 6:30 pm IST on 28 Dec and closes with the rest of the poll. */
+const VILLAIN_OPENS = Date.parse('2026-12-28T18:30:00+05:30');
+const showVillain = () => { const t = Date.now(); $('#vban').hidden = !(t >= VILLAIN_OPENS && t < S.closesAt); };
+setInterval(showVillain, 1000);
 const cdPrev = {};
 function renderCountdown() {
   const cd = $('#cd'), left = Math.max(0, S.closesAt - Date.now()), closed = left <= 0;

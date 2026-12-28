@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>All-time favourite Villain · Vaagai Awards 2026</title>
+<meta name="description" content="Every hero is only as big as his villain. Pick up to two of Tamil cinema's most loved villains in the Vaagai Awards 2026.">
+<meta property="og:title" content="All-time favourite Villain | Vaagai Awards 2026">
+<meta property="og:description" content="21 iconic villains. Pick up to two. Vote now.">
+<meta property="og:image" content="https://vaagaimedia.in/awards/villain/thumb.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../img/vaagai-logo.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Teko:wght@500;600;700&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a mass-film title card — loud, celebratory, whistle-worthy.
+   IDEA: the villain's "entry scene": thunder, rain of light, slow-motion name cards.
+   PICTURE: names scrolling behind the title, lightning that lights the whole page, poster cards that glitch on touch.
+   COLOUR and TYPE: black #060606, gold #f4b400 → #ffe27a, blood #ff2a2a as the only second hue; Teko + Inter.
+   LAYOUT: full-bleed stage; tall poster cards 4-up → 3-up → 2-up, list rows under 460px. */
+:root{color-scheme:dark;--bg:#060606;--ink:#f7f1e3;--mut:#a89f8a;--gold:#f4b400;--gold2:#ffe27a;--blood:#ff2a2a;--line:rgba(244,180,0,.22)}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit}:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+.top{max-width:1120px;margin:0 auto 8px;display:flex;justify-content:space-between;align-items:center;position:relative;z-index:3}
+.top .brand img{display:block}.top .back{color:var(--ink);text-decoration:none;font-weight:700;font-size:14px;border:1px solid var(--line);border-radius:999px;padding:8px 14px;background:rgba(0,0,0,.4)}
+.bright .top .back{background:#fff}
+.cdbig{display:flex;flex-direction:column;align-items:center;margin:18px 0 0}
+.cdbig span{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.cdbig b{font:700 clamp(44px,9vw,76px)/1 Teko,sans-serif;color:var(--gold2);font-variant-numeric:tabular-nums}
+.cdbig small{color:var(--mut);font-size:13px}
+.closedmsg{text-align:center;font-weight:700;margin:14px 0 0}
+body[data-phase=soon] .count,body[data-phase=soon] .bar2,body[data-phase=soon] .grid,body[data-phase=soon] .act,body[data-phase=soon] .fair{display:none}
+body[data-phase=closed] .go,body[data-phase=closed] #hint,body[data-phase=closed] .cdbig b{display:none}
+body[data-phase=closed] .v{cursor:default}
+.voted .locked{display:block}
+.v .pct:empty{display:none}
+.mode{top:auto!important;bottom:14px;right:14px}
+body[data-phase=closed] .picks,body[data-phase=soon] .mode{display:none}
+@media(max-width:600px){.stage{padding-bottom:90px}}
+@media(max-width:460px){.voted .v{padding-right:66px}.voted .v.on{padding-right:124px}.voted .v .art{width:60px;height:60px}.voted .v{gap:10px}}
+</style>
+</head>
+<body>
+<style>
+.rays{position:fixed;inset:-40%;z-index:-2;pointer-events:none;opacity:.5;
+  background:repeating-conic-gradient(from 0deg at 50% 30%,rgba(244,180,0,.10) 0 4deg,transparent 4deg 14deg);animation:spin 60s linear infinite}
+@keyframes spin{to{rotate:360deg}}
+.fog{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(70% 50% at 50% 25%,transparent,rgba(0,0,0,.85)),linear-gradient(180deg,transparent 60%,#000)}
+.bolt{position:fixed;inset:0;z-index:7;pointer-events:none;background:radial-gradient(90% 70% at var(--bx,30%) 0,rgba(255,240,200,.55),transparent 60%);opacity:0}
+.bolt.zap{animation:bolt .9s ease-out}
+@keyframes bolt{0%{opacity:0}8%{opacity:1}16%{opacity:.1}26%{opacity:.9}100%{opacity:0}}
+#rain{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.shake{animation:quake .5s}
+@keyframes quake{10%{translate:-6px 3px}25%{translate:6px -4px}40%{translate:-5px 2px}55%{translate:4px -2px}75%{translate:-2px 1px}}
+.stage{padding:clamp(18px,4vw,48px) max(4vw,12px) 70px}
+#card{max-width:1120px;margin:0 auto;position:relative}
+.ticker{position:relative;height:clamp(70px,12vw,130px);overflow:hidden;margin:0 calc(-1*max(4vw,12px));mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.ticker div{position:absolute;white-space:nowrap;font:700 clamp(64px,12vw,128px)/1 Teko,sans-serif;text-transform:uppercase;color:transparent;-webkit-text-stroke:1px rgba(244,180,0,.28);animation:roll 70s linear infinite}
+@keyframes roll{to{transform:translateX(-50%)}}
+.titlebox{position:relative;margin-top:calc(-1*clamp(54px,9vw,100px));text-align:center}
+.tag{display:inline-flex;gap:8px;align-items:center;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:#000;font-size:13px;font-weight:700;color:var(--gold2)}
+.tag i{width:8px;height:8px;border-radius:50%;background:var(--blood);box-shadow:0 0 10px var(--blood)}
+h1{margin:10px 0 0;font:700 clamp(52px,10.5vw,128px)/.82 Teko,sans-serif;text-transform:uppercase;letter-spacing:1px;text-wrap:balance}
+h1 .l1{display:block;color:var(--ink);opacity:0;animation:zoom .9s .15s cubic-bezier(.2,.9,.2,1) forwards}
+h1 .l2{display:block;background:linear-gradient(180deg,var(--gold2),var(--gold) 55%,#a86f00);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 24px rgba(244,180,0,.35));opacity:0;animation:zoom .9s .55s cubic-bezier(.2,.9,.2,1) forwards,glow 3s 1.6s ease-in-out infinite}
+@keyframes zoom{from{opacity:0;transform:scale(2.2);filter:blur(10px)}to{opacity:1;transform:none}}
+@keyframes glow{50%{filter:drop-shadow(0 0 40px rgba(244,180,0,.6))}}
+.sub{margin:14px auto 0;max-width:46ch;color:var(--mut);font-size:17px}.sub b{color:var(--ink)}
+.count{display:flex;justify-content:center;gap:28px;flex-wrap:wrap;margin:22px 0 20px}
+.count div{text-align:center}.count b{display:block;font:700 clamp(40px,7vw,60px)/.9 Teko,sans-serif;color:var(--gold2)}
+.count span{font-size:13px;color:var(--mut)}
+.bar2{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 18px;padding:10px 12px;border:1px solid var(--line);border-radius:16px;background:rgba(0,0,0,.55)}
+.picks{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px}
+.dot{width:26px;height:26px;border-radius:50%;border:2px dashed rgba(244,180,0,.6);display:grid;place-items:center;transition:.3s}
+.dot.full{border:2px solid var(--gold);background:var(--gold);box-shadow:0 0 16px rgba(244,180,0,.7)}
+.find{flex:1;display:flex;gap:10px;align-items:center;min-width:240px}
+.find input{flex:1;height:44px;border-radius:12px;border:1px solid var(--line);background:#000;color:var(--ink);padding:0 14px;font-size:16px}
+.find small{color:var(--mut);white-space:nowrap}
+</style>
+<div class="rays"></div><canvas id="rain"></canvas><div class="fog"></div><div class="bolt" id="bolt"></div>
+<main class="stage" id="stage">
+<nav class="top"><a class="brand" href="../../"><img src="../../img/vaagai-logo.svg" alt="Vaagai News" width="66" height="50"></a><a class="back" href="../">← All awards</a></nav>
+<section id="card" aria-labelledby="ttl">
+  <div class="ticker" aria-hidden="true"><div id="tick"></div></div>
+  <div class="titlebox">
+    <span class="tag"><i></i>Special category · 21 iconic villains</span>
+    <h1 id="ttl"><span class="l1 replay">All-time favourite</span><span class="l2 replay">Villain</span></h1>
+    <p class="sub">Every hero is only as big as his villain. <b>Choose up to two</b> — it's too tough to pick one.</p>
+  </div>
+  <div class="cdbig" role="timer"><span id="cdlab">Voting opens in</span><b id="cdval">--:--:--</b><small id="cddate"></small></div>
+  <p class="closedmsg" id="closedBox" hidden>Voting has closed. Here is how Tamil cinema's villains finished.</p>
+  <div class="count"><div><b id="tot">0</b><span>votes</span></div><div><b id="vtr">0</b><span>voters</span></div></div>
+  <div class="bar2"><div class="picks"><span class="dot"></span><span class="dot"></span><span id="picked">0 of 2 picked</span></div>
+    <div class="find"><input id="q" type="search" placeholder="Find a villain, actor or film" aria-label="Find a villain, actor or film" autocomplete="off"><small id="shown">21 villains</small></div></div>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;list-style:none;margin:0;padding:0}
+@media(max-width:980px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.v{position:relative;display:flex;flex-direction:column;justify-content:flex-end;width:100%;aspect-ratio:3/4;padding:14px;border-radius:18px;border:1px solid var(--line);cursor:pointer;overflow:hidden;text-align:left;
+  background:#111;opacity:0;transform:perspective(700px) rotateX(18deg) translateY(30px);transition:transform .3s,border-color .3s,box-shadow .3s}
+.v.in{opacity:1;transform:none;animation:enter .8s cubic-bezier(.2,.9,.2,1) backwards}
+@keyframes enter{from{opacity:0;transform:perspective(700px) rotateX(18deg) translateY(30px)}}
+.art{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(80% 60% at 50% 30%,#3a2a05,#0c0a06 70%)}
+.art img{width:100%;height:100%;object-fit:cover}
+.art .ini{font:700 96px/1 Teko,sans-serif;color:rgba(244,180,0,.35);translate:0 -18%}
+.v::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(0,0,0,.92) 78%);pointer-events:none}
+.shine{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(115deg,transparent 40%,rgba(255,226,122,.35) 50%,transparent 60%) -200% 0/250% 100% no-repeat;transition:background-position .9s}
+.v:hover .shine,.v.on .shine{background-position:200% 0}
+.v.in:hover{transform:translateY(-6px);border-color:rgba(244,180,0,.55)}
+.txt{position:relative;z-index:3}
+.nm{display:block;font:700 clamp(24px,2.6vw,30px)/.9 Teko,sans-serif;text-transform:uppercase;letter-spacing:.5px}
+.v:hover .nm,.v.on .nm{animation:glitch .5s steps(2) 1}
+@keyframes glitch{0%{text-shadow:3px 0 var(--blood),-3px 0 #2ff}25%{text-shadow:-3px 0 var(--blood),3px 0 #2ff;transform:translateX(2px)}50%{text-shadow:2px 0 var(--blood),-2px 0 #2ff;transform:translateX(-2px)}100%{text-shadow:none;transform:none}}
+.meta{display:block;font-size:13px;color:#d9cfb8;margin-top:4px}
+.meta .film{color:var(--gold2);font-weight:700}
+.n{position:absolute;z-index:4;top:12px;right:12px;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font:700 24px/1 Teko;background:var(--gold);color:#000;scale:0;transition:scale .35s cubic-bezier(.2,1.8,.4,1)}
+.v.on .n{scale:1}
+.v.on{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold),0 0 40px rgba(244,180,0,.45)}
+.ring{position:absolute;z-index:4;top:35px;right:35px;width:0;height:0;border-radius:50%;border:2px solid var(--gold2);opacity:0;pointer-events:none}
+.v.boom .ring{animation:ring .7s ease-out}
+@keyframes ring{from{width:0;height:0;opacity:1;translate:0 0}to{width:220px;height:220px;opacity:0;translate:110px -110px}}
+.v.nope{animation:quake .4s}
+.pct{display:none;position:relative;z-index:3;font:700 30px/1 Teko,sans-serif;color:var(--gold2);margin-top:6px}
+.voted .pct{display:block}
+.bar{position:absolute;z-index:3;left:0;bottom:0;height:5px;width:0;background:linear-gradient(90deg,#a86f00,var(--gold2));transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.lead{display:none;position:absolute;z-index:4;top:12px;left:12px;background:#2f6bff;color:#fff;font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:999px}
+.voted .v.top1 .lead{display:block}.voted .v{cursor:default}
+@media(max-width:460px){
+  .grid{grid-template-columns:minmax(0,1fr);gap:10px}
+  .v{aspect-ratio:auto;min-height:96px;flex-direction:row;justify-content:flex-start;align-items:center;gap:14px;padding:12px}
+  .v.on,.voted .v{padding-right:64px}
+  .art{position:relative;inset:auto;width:72px;height:72px;flex:none;border-radius:12px;overflow:hidden}.art .ini{font-size:40px;translate:0 0}
+  .v::after{display:none}.txt{position:static;flex:1}.n{top:50%;translate:0 -50%;width:40px;height:40px}.ring{display:none}
+  .pct{position:absolute;right:14px;top:50%;translate:0 -50%;margin:0}
+  .voted .v.on .pct{right:62px}
+}
+</style>
+  <ul class="grid" id="grid"></ul>
+
+<style>
+.act{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:26px}
+.go{position:relative;width:min(520px,100%);height:62px;border:0;border-radius:999px;cursor:pointer;font:700 26px/1 Teko,sans-serif;letter-spacing:1.5px;text-transform:uppercase;color:#000;
+  background:linear-gradient(180deg,var(--gold2),var(--gold));box-shadow:0 0 0 4px rgba(244,180,0,.2),0 16px 40px rgba(244,180,0,.35);overflow:hidden}
+.go::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.7) 50%,transparent 65%) -150% 0/60% 100% no-repeat;animation:sh 2.4s infinite}
+@keyframes sh{to{background-position:250% 0}}
+.go:disabled{background:#2a2a2a;color:#777;box-shadow:none;cursor:not-allowed}.go:disabled::after{display:none}
+.hint{color:var(--mut);font-size:14px;margin:0;text-align:center}
+.locked{display:none;text-align:center}.voted .locked{display:block}.voted .go,.voted #hint{display:none}
+.mass{font:700 clamp(40px,8vw,72px)/.9 Teko,sans-serif;text-transform:uppercase;background:linear-gradient(180deg,var(--gold2),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent;animation:zoom .6s cubic-bezier(.2,.9,.2,1)}
+.locked p{margin:6px 0 0;color:var(--mut)}.locked p b{color:var(--ink)}
+.share{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.share button{height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:#000;font-weight:700;cursor:pointer}
+.fair{margin:24px 0 0;font-size:12px;line-height:1.5;color:var(--mut)}.fair b{color:var(--ink)}
+#toast{position:fixed;left:50%;bottom:24px;translate:-50% 20px;opacity:0;z-index:9;padding:12px 18px;border-radius:14px;background:#000;border:1px solid var(--gold);font-weight:600;transition:.3s;pointer-events:none;max-width:92vw;text-align:center}
+#toast.show{opacity:1;translate:-50% 0}
+.note{max-width:1120px;margin:16px auto 0;font-size:12.5px;color:#7d7461;text-align:center}
+.reset{background:none;border:0;color:var(--gold2);text-decoration:underline;cursor:pointer;font-size:12.5px;padding:6px}
+</style>
+  <div class="act">
+    <button class="go" id="go" disabled>Pick up to 2 villains</button>
+    <p class="hint" id="hint"></p>
+    <div class="locked" id="lockedBox" aria-live="polite"><div class="mass">Vote locked!</div><p>Your villains: <b id="pickName"></b></p>
+      <div class="share"><button type="button" id="shareIG">Post on Instagram</button></div></div>
+    <div class="share"><button type="button" id="shareX">Post on X</button><button type="button" id="copyL">Copy link</button></div>
+  </div>
+  <p class="fair"><b>Fair voting:</b> One ballot (up to two picks) per device per category, verified through several checks. Repeat or duplicate votes are rejected automatically by our system and are not added to the results, even if your screen shows the pick.</p>
+</section>
+<div id="toast" role="status"></div>
+</main>
+
+<script>
+{
+const bolt = () => { const b = document.getElementById('bolt'); b.style.setProperty('--bx', (15 + Math.random() * 70) + '%'); b.classList.remove('zap'); void b.offsetWidth; b.classList.add('zap'); };
+window.CFG = {
+  tile: ([id, n, a, f]) => { const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])), ini = n => n.slice(0, 2).toUpperCase(), IMG = window.IMG || {}; return `<button type="button" class="v" data-id="${id}">
+  <span class="art">${IMG[id] ? `<img alt="" src="${IMG[id]}">` : `<span class="ini">${esc(ini(n))}</span>`}</span><span class="shine"></span>
+  <span class="txt"><span class="nm">${esc(n)}</span><span class="meta">${esc(a)} · <span class="film">${esc(f)}</span></span><span class="pct"></span></span>
+  <span class="n"></span><span class="ring"></span><span class="lead">Leading</span><span class="bar"></span></button>`; },
+  fx: {
+    pick: t => { t.classList.remove('boom'); void t.offsetWidth; t.classList.add('boom'); },
+    vote: () => { bolt(); const s = document.getElementById('stage'); s.classList.remove('shake'); void s.offsetWidth; s.classList.add('shake'); setTimeout(bolt, 380); }
+  }
+};
+window.__bolt = bolt;
+}
+</script>
+<script>window.IMG={"mark-antony": "../img/villain--mark-antony.jpg", "neelambari": "../img/villain--neelambari.jpg", "siddharth-abhimanyu": "../img/villain--siddharth-abhimanyu.jpg", "vinayak-mahadev": "../img/villain--vinayak-mahadev.jpg", "athreya": "../img/villain--athreya.jpg", "bhavani": "../img/villain--bhavani.jpg", "christopher": "../img/villain--christopher.jpg", "muthupandi": "../img/villain--muthupandi.jpg", "thandavan": "../img/villain--thandavan.jpg", "amudhan": "../img/villain--amudhan.jpg", "sudalai": "../img/villain--sudalai.jpg", "badri": "../img/villain--badri.jpg", "chakravarthy": "../img/villain--chakravarthy.jpg", "kothala-thevar": "../img/villain--kothala-thevar.jpg", "madan": "../img/villain--madan.jpg", "deva": "../img/villain--deva.jpg", "christian-fletcher": "../img/villain--christian-fletcher.jpg", "nagaraja-cholan": "../img/villain--nagaraja-cholan.jpg", "janda": "../img/villain--janda.jpg", "dharmalingam-gounder": "../img/villain--dharmalingam-gounder.jpg", "robin": "../img/villain--robin.jpg"};</script>
+<script>
+{
+/* The live villain poll: same voting server, device ids and fair-voting checks as the other award categories. */
+const V = [
+  ['mark-antony','Mark Antony','Raghuvaran','Baasha'],
+  ['neelambari','Neelambari','Ramya Krishnan','Padayappa'],
+  ['siddharth-abhimanyu','Siddharth Abhimanyu','Aravind Swamy','Thani Oruvan'],
+  ['vinayak-mahadev','Vinayak Mahadev','Ajithkumar','Mankatha'],
+  ['athreya','Athreya','Suriya','24'],
+  ['bhavani','Bhavani','Vijay Sethupathi','Master'],
+  ['christopher','Christopher Fernandez','Saravanan','Ratsasan'],
+  ['muthupandi','Muthupandi','Prakash Raj','Ghilli'],
+  ['thandavan','Thandavan','Motta Rajendran','Naan Kadavul'],
+  ['amudhan','Dr. Amudhan Sukumaran','Daniel Balaji','Vettaiyadu Vilayadu'],
+  ['sudalai','Sudalai','SJ Suryah','Spyder'],
+  ['badri','Badri','Nasser','Kuruthipunal'],
+  ['chakravarthy','Chakravarthy','Rajinikanth','Netrikkan'],
+  ['kothala-thevar','Kothala Thevar','Pasupathi','Virumandi'],
+  ['madan','Madan','Prithviraj','Kana Kandaen'],
+  ['deva','Deva','Ajithkumar','Vaali'],
+  ['christian-fletcher','Christian Fletcher','Kamal Haasan','Dasavathaaram'],
+  ['nagaraja-cholan','Nagaraja Cholan','Sathyaraj','Amaidhi Padai'],
+  ['janda','Janda','Rami Reddy','Amman'],
+  ['dharmalingam-gounder','Dharamalingam Gounder','Anandaraj','Suryavamsam'],
+  ['robin','Robin','Anandaraj','Robin']
+];
+const MAX = 2;
+const API = "https://vaagai-awards.vaagai-entertainment.workers.dev";
+const PAGE = 'https://vaagaimedia.in/awards/villain/';
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ini = n => n.replace(/^Dr\.\s*/, '').split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase();
+const LS = {
+  get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+};
+const DEVK = 'vaagai26:deviceId';
+/* A fingerprint of the phone itself (screen, graphics, language, time zone). It stays the same in a private
+   window or after clearing data, so the server can refuse a second vote from the same phone on the same network. */
+/* A hardware-only id (screen, graphics chip, cores, time zone): the same in Chrome and in the X or Instagram app's
+   own browser, where the language list and canvas can read differently. */
+async function hwId() {
+  const parts = [Math.min(screen.width, screen.height) + 'x' + Math.max(screen.width, screen.height), screen.colorDepth, window.devicePixelRatio,
+    (Intl.DateTimeFormat().resolvedOptions() || {}).timeZone, navigator.hardwareConcurrency, navigator.maxTouchPoints];
+  try {
+    const g = document.createElement('canvas').getContext('webgl');
+    const d = g && g.getExtension('WEBGL_debug_renderer_info');
+    if (g) parts.push(d ? g.getParameter(d.UNMASKED_VENDOR_WEBGL) + '|' + g.getParameter(d.UNMASKED_RENDERER_WEBGL) : String(g.getParameter(g.RENDERER)));
+  } catch (e) {}
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('hw|' + parts.join('||')));
+  return Array.from(new Uint8Array(buf).slice(0, 16), b => b.toString(16).padStart(2, '0')).join('');
+}
+async function phoneId() {
+  const parts = [Math.min(screen.width, screen.height) + 'x' + Math.max(screen.width, screen.height), screen.colorDepth, window.devicePixelRatio,
+    (Intl.DateTimeFormat().resolvedOptions() || {}).timeZone, (navigator.languages || [navigator.language]).join(','),
+    navigator.hardwareConcurrency, navigator.deviceMemory, navigator.maxTouchPoints, navigator.platform];
+  try {
+    const c = document.createElement('canvas'); c.width = 240; c.height = 60;
+    const x = c.getContext('2d'); x.textBaseline = 'top'; x.font = '16px Arial';
+    x.fillStyle = '#d10069'; x.fillRect(2, 2, 100, 20); x.fillStyle = '#0e9f8a'; x.fillText('Vaagai வாகை 2026 ✓', 4, 6);
+    x.strokeStyle = 'rgba(47,107,255,.6)'; x.beginPath(); x.arc(190, 30, 18, 0, Math.PI * 1.6); x.stroke();
+    parts.push(c.toDataURL());
+  } catch (e) {}
+  try {
+    const g = document.createElement('canvas').getContext('webgl');
+    const d = g && g.getExtension('WEBGL_debug_renderer_info');
+    if (g) parts.push(d ? g.getParameter(d.UNMASKED_VENDOR_WEBGL) + '|' + g.getParameter(d.UNMASKED_RENDERER_WEBGL) : String(g.getParameter(g.RENDERER)));
+  } catch (e) {}
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(parts.join('||')));
+  return Array.from(new Uint8Array(buf).slice(0, 16), b => b.toString(16).padStart(2, '0')).join('');
+}
+/* Private / incognito window check (browsers give private windows a small, temporary storage area). */
+async function isPrivateWindow() {
+  const ua = navigator.userAgent;
+  try {
+    if (/Firefox|FxiOS/.test(ua)) {
+      if (navigator.storage && navigator.storage.getDirectory) { try { await navigator.storage.getDirectory(); return false; } catch (e) { return true; } }
+      return false;
+    }
+    if (/Safari/.test(ua) && !/Chrome|Chromium|CriOS|EdgiOS|Edg\//.test(ua)) {
+      if (navigator.storage && navigator.storage.getDirectory) { try { await navigator.storage.getDirectory(); return false; } catch (e) { return /unknown transient reason/i.test(String(e && e.message)); } }
+      return false;
+    }
+    if (navigator.storage && navigator.storage.estimate) {
+      const q = (await navigator.storage.estimate()).quota || 0;
+      const lim = (performance.memory && performance.memory.jsHeapSizeLimit) || 1073741824;
+      return q > 0 && q < lim * 2;
+    }
+  } catch (e) {}
+  return false;
+}
+const FP = (() => {
+  const s = [navigator.userAgent, navigator.language, screen.width + 'x' + screen.height, screen.colorDepth, (Intl.DateTimeFormat().resolvedOptions() || {}).timeZone, navigator.hardwareConcurrency, navigator.platform].join('|');
+  let h = 2166136261; for (const ch of s) { h ^= ch.codePointAt(0); h = Math.imul(h, 16777619) >>> 0; } return h.toString(36);
+})();
+const okDev = d => typeof d === 'string' && /^v26-[A-Za-z0-9-]{12,60}$/.test(d);
+function idb(val) {
+  return new Promise(res => {
+    try {
+      const r = indexedDB.open('vaagai26', 1);
+      r.onupgradeneeded = () => r.result.createObjectStore('kv');
+      r.onerror = () => res(null);
+      r.onsuccess = () => {
+        try {
+          const st = r.result.transaction('kv', val ? 'readwrite' : 'readonly').objectStore('kv');
+          const q = val ? st.put(val, 'device') : st.get('device');
+          q.onsuccess = () => res(val || q.result); q.onerror = () => res(null);
+        } catch (e) { res(null); }
+      };
+    } catch (e) { res(null); }
+  });
+}
+/* One ID per device, kept in three places so clearing one of them doesn't make a "new" voter. */
+async function deviceId() {
+  const ck = (document.cookie.match(/(?:^|; )v26d=([^;]+)/) || [])[1];
+  let d = [LS.get(DEVK), ck].find(okDev);
+  if (!d) { const x = await Promise.race([idb(), new Promise(r => setTimeout(() => r(null), 1500))]); if (okDev(x)) d = x; }
+  if (!d) d = 'v26-' + (crypto.randomUUID ? crypto.randomUUID() : Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2, '0')).join(''));
+  LS.set(DEVK, d);
+  document.cookie = 'v26d=' + d + '; max-age=34560000; path=/; SameSite=Lax' + (location.protocol === 'https:' ? '; Secure' : '');
+  idb(d);
+  return d;
+}
+const IMG = window.IMG || {};
+const $ = s => document.querySelector(s);
+const grid = $('#grid'), card = $('#card'), go = $('#go'), hint = $('#hint');
+const idx = id => V.findIndex(v => v[0] === id);
+const S = {picks: [], mine: [], counts: {}, total: 0, voters: 0, busy: false, offset: 0, privateBlock: false, loaded: false,
+  opensAt: Date.parse('2026-12-28T18:30:00+05:30'), closesAt: Date.parse('2026-12-30T21:00:00+03:00')};
+const KEY = 'vaagai26:remote:villain';
+{ const saved = LS.get(KEY); if (Array.isArray(saved)) S.mine = saved.filter(id => idx(id) >= 0).slice(0, MAX); }
+const now = () => Date.now() + S.offset;
+const phase = () => now() < S.opensAt ? 'soon' : now() >= S.closesAt ? 'closed' : 'open';
+
+grid.innerHTML = V.map((v, i) => `<li>${window.CFG.tile(v, i)}</li>`).join('');
+const tiles = [...grid.querySelectorAll('.v')];
+tiles.forEach((t, i) => { t.dataset.i = i; t.setAttribute('role', 'checkbox'); t.setAttribute('aria-checked', 'false'); });
+const fx = window.CFG.fx || {};
+const io = new IntersectionObserver(es => { let k = 0; for (const e of es) if (e.isIntersecting) { e.target.style.animationDelay = (k++ * 70) + 'ms'; e.target.classList.add('in'); io.unobserve(e.target); } }, {threshold: .12});
+tiles.forEach(t => io.observe(t));
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) tiles.forEach(t => t.classList.add('in'));
+
+let toastT;
+function toast(msg) { const el = $('#toast'); el.textContent = msg; el.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), 3200); }
+const fmt = n => n.toLocaleString('en-IN');
+
+/* ---------- painting ---------- */
+function paint() {
+  const ph = phase(), voted = S.mine.length > 0, results = voted || ph === 'closed';
+  document.body.dataset.phase = ph;
+  card.classList.toggle('voted', results);
+  const sel = voted ? S.mine.map(idx) : S.picks;
+  const counts = V.map(v => S.counts[v[0]] || 0), n = counts.reduce((a, b) => a + b, 0), top = Math.max(0, ...counts);
+  tiles.forEach((t, i) => {
+    const k = sel.indexOf(i);
+    t.classList.toggle('on', k >= 0); t.setAttribute('aria-checked', k >= 0);
+    t.querySelector('.n').textContent = k >= 0 ? '#' + (k + 1) : '';
+    const p = n ? counts[i] * 100 / n : 0;
+    t.querySelector('.pct').textContent = results && n ? Math.round(p) + '%' : '';
+    t.classList.toggle('top1', results && top > 0 && counts[i] === top);
+    t.querySelector('.bar').style.width = results && top ? (counts[i] / top * 100) + '%' : '0';
+  });
+  const c = sel.length;
+  document.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('full', i < c));
+  $('#picked').textContent = c + ' of ' + MAX + ' picked';
+  $('#tot').textContent = S.loaded ? fmt(S.total) : '–'; $('#vtr').textContent = S.loaded ? fmt(S.voters) : '–';
+  go.disabled = !S.picks.length || S.busy || S.privateBlock || ph !== 'open';
+  go.textContent = S.busy ? 'Saving your vote…' : !S.picks.length ? 'Pick up to 2 villains' : S.picks.length === 1 ? 'Vote for ' + V[S.picks[0]][1] : 'Vote for both';
+  hint.textContent = S.privateBlock ? 'This looks like a private (incognito) window. Please open this page in your normal browser to vote.'
+    : !S.picks.length ? 'Tough choice? You can pick two. One ballot per device.' : S.picks.length === 1 ? 'Add a second villain now, or vote with one. You cannot add it later.' : 'Tap a pick again to swap it out.';
+  $('#pickName').textContent = S.mine.map(id => V[idx(id)][1]).join(' & ');
+  $('#lockedBox').style.display = voted ? '' : 'none';
+  $('#closedBox').hidden = ph !== 'closed';
+}
+
+/* ---------- countdown ---------- */
+const clock = tz => new Intl.DateTimeFormat('en-IN', {timeZone: tz, day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit'});
+let lastPhase = '';
+function tick() {
+  const ph = phase(), target = ph === 'soon' ? S.opensAt : S.closesAt, left = Math.max(0, target - now());
+  const d = Math.floor(left / 864e5), h = Math.floor(left / 36e5) % 24, m = Math.floor(left / 6e4) % 60, s = Math.floor(left / 1e3) % 60;
+  const p = x => String(x).padStart(2, '0');
+  $('#cdlab').textContent = ph === 'soon' ? 'Voting opens in' : ph === 'open' ? 'Voting closes in' : 'Voting has closed';
+  $('#cdval').textContent = ph === 'closed' ? 'Thank you!' : (d ? d + 'd ' : '') + p(h) + ':' + p(m) + ':' + p(s);
+  $('#cddate').textContent = (ph === 'soon' ? 'Opens ' : ph === 'open' ? 'Closes ' : 'Closed ') + clock('Asia/Kolkata').format(target) + ' IST';
+  if (lastPhase !== ph) {
+    const was = lastPhase; lastPhase = ph; paint();
+    if (was === 'soon' && ph === 'open') { window.__bolt && window.__bolt(); tiles.forEach(t => t.classList.add('in')); refresh(); }
+  }
+}
+
+/* ---------- server ---------- */
+let DEVICE = '', PHONE = '', HW = '', IDS = null;
+function apply(res) {
+  if (!res || typeof res !== 'object') return;
+  if (typeof res.now === 'number') S.offset = res.now - Date.now();
+  const v = res.villain;
+  if (v) {
+    S.counts = v.counts || {}; S.total = v.total || 0; S.voters = v.voters || 0; S.loaded = true;
+    const o = Date.parse(v.opensAt), c = Date.parse(v.closesAt);
+    if (!isNaN(o)) S.opensAt = o; if (!isNaN(c)) S.closesAt = c;
+  }
+  const mine = res.myVillains || (res.type === 'tally' ? null : res.picks);
+  if (Array.isArray(mine) && mine.length) { S.mine = mine.filter(id => idx(id) >= 0).slice(0, MAX); S.picks = []; LS.set(KEY, S.mine); }
+  if (!S.busy) { lastPhase = ''; tick(); }
+}
+async function api(params, body) {
+  const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), body ? 30000 : 15000);
+  try {
+    const r = body ? await fetch(API, {method: 'POST', body: JSON.stringify(body), signal: ctl.signal})
+                   : await fetch(API + '?' + new URLSearchParams(params), {signal: ctl.signal, cache: 'no-store'});
+    if (!r.ok) throw new Error('http ' + r.status);
+    return await r.json();
+  } finally { clearTimeout(to); }
+}
+async function refresh() {
+  try { const res = await api({device: DEVICE, mine: '1', dfp: PHONE, hw: HW, t: Date.now()}); if (res.ok) apply(res); } catch (e) {}
+}
+let ws = null;
+function live() {
+  if (typeof WebSocket !== 'function' || (ws && ws.readyState <= 1)) return;
+  try { ws = new WebSocket(API.replace(/^http/, 'ws') + '/ws?device=' + encodeURIComponent(DEVICE)); } catch (e) { return; }
+  ws.onmessage = e => { if (e.data === 'pong') return; try { const m = JSON.parse(e.data); if (m.type === 'tally') apply(m); } catch (x) {} };
+  ws.onerror = () => { try { ws.close(); } catch (e) {} };
+}
+setInterval(() => { if (document.hidden) return; if (!ws || ws.readyState > 1) { refresh(); live(); } else ws.send('ping'); }, 20000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { refresh(); live(); } });
+
+/* ---------- voting ---------- */
+grid.addEventListener('click', e => {
+  const t = e.target.closest('.v'); if (!t || S.busy || S.mine.length || phase() !== 'open') return;
+  const i = +t.dataset.i, k = S.picks.indexOf(i);
+  if (k >= 0) S.picks.splice(k, 1);
+  else if (S.picks.length >= MAX) { toast('You have picked 2. Tap one to remove it first.'); t.classList.remove('nope'); void t.offsetWidth; t.classList.add('nope'); return; }
+  else { S.picks.push(i); fx.pick && fx.pick(t); }
+  paint();
+});
+go.addEventListener('click', async () => {
+  if (!S.picks.length || S.busy || S.mine.length) return;
+  const opts = S.picks.map(i => V[i][0]);
+  S.busy = true; paint();
+  try {
+    if (!PHONE && !HW && IDS) { const [a, b] = await Promise.race([IDS, new Promise(r => setTimeout(() => r(['', '']), 5000))]); PHONE = PHONE || a; HW = HW || b; }
+    const res = await api(null, {device: DEVICE, cat: 'villain', opts, fp: FP, dfp: PHONE, hw: HW, ua: navigator.userAgent});
+    S.busy = false;
+    if (res.ok) { apply(res); fx.vote && fx.vote(go); return; }
+    if ((res.error === 'same_phone' || res.error === 'already_voted') && res.picks) { apply(res); toast('This ' + (res.error === 'same_phone' ? 'phone' : 'device') + ' has already voted for the villain.'); return; }
+    toast(res.error === 'not_open' ? 'Voting opens at 6:30 pm IST.' : res.error === 'closed' ? 'Voting has closed.'
+      : res.error === 'busy' ? 'Too many votes from this network just now. Please try again later.'
+      : res.error === 'device_check' ? 'We couldn’t verify this device. Please reload the page and try again.' : 'Your vote wasn’t saved. Please try again.');
+    refresh();
+  } catch (e) { S.busy = false; toast('Couldn’t reach the voting server. Check your internet and try again.'); }
+  paint();
+});
+
+/* ---------- search and share ---------- */
+$('#q').addEventListener('input', e => {
+  const s = e.target.value.trim().toLowerCase(); let k = 0;
+  tiles.forEach((t, i) => { const hit = !s || V[i].slice(1).join(' ').toLowerCase().includes(s); t.parentElement.hidden = !hit; if (hit) { k++; t.classList.add('in'); } });
+  $('#shown').textContent = k + (k === 1 ? ' villain' : ' villains');
+});
+const shareText = () => {
+  const names = S.mine.map(id => V[idx(id)][1]).join(' & ');
+  return (names ? 'I voted for ' + names + ' as my all-time favourite villain' : 'Who is your all-time favourite villain? Vote') + ' at the #VaagaiAwards by Vaagai News @vaagaimedia. Pick up to two:';
+};
+$('#shareX').addEventListener('click', () => window.open('https://x.com/intent/tweet?text=' + encodeURIComponent(shareText()) + '&url=' + encodeURIComponent(PAGE), '_blank', 'noopener'));
+$('#copyL').addEventListener('click', async () => { try { await navigator.clipboard.writeText(PAGE); toast('Link copied. Paste it anywhere!'); } catch (e) { toast('Link: ' + PAGE); } });
+const loadImg = src => new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = src; });
+async function story() {
+  const W = 1080, H = 1920, c = document.createElement('canvas'); c.width = W; c.height = H;
+  const x = c.getContext('2d'), mine = S.mine.map(idx);
+  try { await Promise.all(['700 160px Teko', '600 40px Inter'].map(f => document.fonts.load(f))); } catch (e) {}
+  const bg = x.createRadialGradient(W / 2, 700, 60, W / 2, 800, 1300); bg.addColorStop(0, '#3a2a05'); bg.addColorStop(.55, '#0c0904'); bg.addColorStop(1, '#000');
+  x.fillStyle = bg; x.fillRect(0, 0, W, H); x.textAlign = 'center';
+  const gold = x.createLinearGradient(0, 180, 0, 420); gold.addColorStop(0, '#ffe27a'); gold.addColorStop(1, '#f4b400');
+  x.fillStyle = '#f7f1e3'; x.font = '700 76px Teko, sans-serif'; x.fillText('MY ALL-TIME FAVOURITE', W / 2, 250);
+  x.fillStyle = gold; x.font = '700 250px Teko, sans-serif'; x.fillText('VILLAIN', W / 2, 450);
+  const two = mine.length > 1, R = two ? 215 : 310;
+  for (let k = 0; k < mine.length; k++) {
+    const v = V[mine[k]], cx = two ? W / 2 : W / 2, cy = two ? 750 + k * 520 : 900;
+    const im = await loadImg(IMG[v[0]]).catch(() => null);
+    x.fillStyle = '#f4b400'; x.beginPath(); x.arc(cx, cy, R + 12, 0, 7); x.fill();
+    x.save(); x.beginPath(); x.arc(cx, cy, R, 0, 7); x.clip(); if (im) x.drawImage(im, cx - R, cy - R, R * 2, R * 2); x.restore();
+    x.fillStyle = '#fff'; x.font = '700 ' + (two ? 82 : 110) + 'px Teko, sans-serif'; x.fillText(v[1].toUpperCase(), cx, cy + R + (two ? 90 : 130));
+    x.fillStyle = '#c9bd9f'; x.font = '600 ' + (two ? 32 : 40) + 'px Inter, sans-serif'; x.fillText(v[2] + ' · ' + v[3], cx, cy + R + (two ? 140 : 200));
+  }
+  x.fillStyle = '#ffe27a'; x.font = '700 54px Teko, sans-serif'; x.fillText('VAAGAI AWARDS 2026', W / 2, 1790);
+  x.fillStyle = '#c9bd9f'; x.font = '600 32px Inter, sans-serif'; x.fillText('Vote at vaagaimedia.in/awards/villain', W / 2, 1850);
+  return new Promise(res => c.toBlob(res, 'image/png'));
+}
+$('#shareIG').addEventListener('click', async () => {
+  if (!S.mine.length) return;
+  try {
+    const blob = await story(), file = new File([blob], 'my-villain-vaagai-awards.png', {type: 'image/png'});
+    if (navigator.canShare && navigator.canShare({files: [file]})) { await navigator.share({files: [file], text: shareText() + ' ' + PAGE}); return; }
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = file.name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+    toast('Image saved. Add it to your story.');
+  } catch (e) { if (e && e.name !== 'AbortError') toast('Couldn’t create the image. Take a screenshot instead.'); }
+});
+
+setInterval(tick, 1000);
+tick();
+(async () => {
+  DEVICE = await deviceId();
+  const late = (ms, v) => new Promise(r => setTimeout(() => r(v), ms));
+  const phP = phoneId().catch(() => ''), hwP = hwId().catch(() => '');
+  const [phone, hw, priv] = await Promise.all([Promise.race([phP, late(2500, '')]), Promise.race([hwP, late(2500, '')]), Promise.race([isPrivateWindow(), late(2500, false)])]);
+  PHONE = phone; HW = hw; S.privateBlock = !!priv && !LS.get('vaagai26:notPrivate'); paint();
+  IDS = Promise.all([phP, hwP]);
+  if (!phone || !hw) IDS.then(([a, b]) => { PHONE = PHONE || a; HW = HW || b; refresh(); });
+  await refresh(); live();
+})();
+}
+</script>
+
+<script>
+{
+const names = 'All-time favourite villain  ✦  வில்லன்  ✦  Vaagai Awards 2026';
+document.getElementById('tick').textContent = names + '  ✦  ' + names + '  ✦  ';
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* Lightning every 7–11 s, plus a short golden rain of light. */
+if (!still) (function storm() { setTimeout(() => { window.__bolt(); storm(); }, 7000 + Math.random() * 4000); })();
+const cv = document.getElementById('rain'), cx = cv.getContext('2d'); let W, H, D = [];
+const size = () => { const r = devicePixelRatio || 1; W = innerWidth; H = innerHeight; cv.width = W * r; cv.height = H * r; cx.setTransform(r, 0, 0, r, 0, 0); };
+const ro = new ResizeObserver(size); ro.observe(document.body); size();
+const HUES = [330, 20, 40, 195, 140];
+const drop = () => ({x: Math.random() * W * 1.2, y: -20 - Math.random() * H, l: 10 + Math.random() * 18, v: 6 + Math.random() * 6, a: .08 + Math.random() * .18, h: HUES[Math.floor(Math.random() * 5)], r: Math.random() * 6, s: (Math.random() - .5) * .2});
+for (let i = 0; i < 90; i++) { const d = drop(); d.y = Math.random() * H; D.push(d); }
+function frame() {
+  cx.clearRect(0, 0, W, H); cx.lineWidth = 1;
+  const lit = document.documentElement.classList.contains('bright');
+  for (const d of D) {
+    if (lit) { d.y += d.v * .35; d.x += Math.sin(d.y / 40) * .6; d.r += d.s; if (d.y > H + 20) Object.assign(d, drop());
+      cx.save(); cx.translate(d.x, d.y); cx.rotate(d.r); cx.fillStyle = `hsla(${d.h},90%,55%,${.35 + d.a * 2})`; cx.fillRect(-3, -6, 6, 12); cx.restore(); continue; }
+    d.y += d.v; d.x -= d.v * .25; if (d.y > H + 20) Object.assign(d, drop());
+    cx.strokeStyle = `rgba(255,226,122,${d.a})`; cx.beginPath(); cx.moveTo(d.x, d.y); cx.lineTo(d.x + d.l * .25, d.y - d.l); cx.stroke(); }
+  requestAnimationFrame(frame);
+}
+if (!still) requestAnimationFrame(frame);
+}
+</script>
+<style>
+.mode{position:fixed;top:12px;right:12px;z-index:20;display:flex;padding:4px;border-radius:999px;background:rgba(0,0,0,.65);border:1px solid rgba(255,255,255,.15);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.mode button{height:36px;padding:0 14px;border:0;border-radius:999px;background:none;color:#fff;font:700 13px Inter,system-ui,sans-serif;cursor:pointer}
+.mode button[aria-pressed=true]{background:#fff;color:#111}
+@media(max-width:600px){.mode{top:auto;bottom:14px;right:14px}}
+.bright .mode{background:rgba(255,255,255,.8);border-color:rgba(0,0,0,.12)}
+.bright .mode button{color:#222}.bright .mode button[aria-pressed=true]{background:#111;color:#fff}
+
+/* Bright: first-day-first-show festival — white, saffron and magenta, confetti instead of rain. */
+.bright{--bg:#fffaf1;--ink:#151515;--mut:#6e6250;--gold:#ff8a00;--gold2:#e4007c;--blood:#e4007c;--line:rgba(228,0,124,.22)}
+.bright body{background:var(--bg)}
+.bright .rays{opacity:.9;background:repeating-conic-gradient(from 0deg at 50% 30%,rgba(255,170,0,.16) 0 4deg,transparent 4deg 14deg)}
+.bright .fog{background:radial-gradient(70% 50% at 50% 25%,transparent,rgba(255,250,241,.9)),linear-gradient(180deg,transparent 70%,#fffaf1)}
+.bright .bolt{background:radial-gradient(90% 70% at var(--bx,30%) 0,rgba(255,210,0,.45),transparent 60%)}
+.bright .ticker div{-webkit-text-stroke:1px rgba(228,0,124,.25)}
+.bright .tag{background:#fff;color:var(--gold2)}
+.bright h1 .l1{color:var(--ink)}
+.bright h1 .l2{background:linear-gradient(90deg,#e4007c,#ff3d3d 45%,#ff8a00);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 6px 18px rgba(228,0,124,.25))}
+.bright .count b{color:var(--gold2)}
+.bright .bar2{background:rgba(255,255,255,.8)}
+.bright .find input{background:#fff}
+.bright .dot{border-color:rgba(255,138,0,.7)}.bright .dot.full{background:var(--gold);border-color:var(--gold);box-shadow:0 0 14px rgba(255,138,0,.6)}
+.bright .v{background:#fff;box-shadow:0 10px 26px rgba(200,80,0,.12)}
+.bright .art{background:radial-gradient(80% 60% at 50% 30%,#ffe7a3,#ffb12b 70%)}
+.bright .art .ini{color:rgba(150,40,0,.35)}
+.bright .v::after{background:linear-gradient(180deg,transparent 40%,rgba(30,10,20,.88) 80%)}
+.bright .nm{color:#fff}.bright .meta{color:#f6e7da}.bright .meta .film{color:#ffd166}
+.bright .shine{background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.6) 50%,transparent 60%) -200% 0/250% 100% no-repeat}
+.bright .v.on{border-color:var(--gold2);box-shadow:0 0 0 2px var(--gold2),0 14px 40px rgba(228,0,124,.3)}
+.bright .n{background:var(--gold2);color:#fff}.bright .ring{border-color:var(--gold2)}
+.bright .pct{color:#ffd166}
+.bright .go{background:linear-gradient(90deg,#e4007c,#ff3d3d,#ff8a00);color:#fff;box-shadow:0 0 0 4px rgba(228,0,124,.15),0 16px 40px rgba(228,0,124,.3)}
+.bright .go:disabled{background:#eee3d3;color:#9b8f7c;box-shadow:none}
+.bright .mass{background:linear-gradient(90deg,#e4007c,#ff8a00);-webkit-background-clip:text;background-clip:text}
+.bright .share button{background:#fff}
+.bright #toast{background:#fff;color:var(--ink)}
+.bright .note{color:#8f826d}
+@media(max-width:460px){.bright .nm{color:var(--ink)}.bright .meta{color:var(--mut)}.bright .meta .film{color:#c24a00}.bright .pct{color:var(--gold2)}}
+</style>
+<div class="mode" role="group" aria-label="Look"><button type="button" data-m="dark">Dark</button><button type="button" data-m="bright">Bright</button></div>
+<script>
+{
+const root = document.documentElement, btns = document.querySelectorAll('.mode button');
+const set = m => { root.classList.toggle('bright', m === 'bright'); btns.forEach(b => b.setAttribute('aria-pressed', b.dataset.m === m)); try { history.replaceState(null, '', m === 'dark' ? '#dark' : location.pathname + location.search); } catch (e) {} };
+btns.forEach(b => b.addEventListener('click', () => set(b.dataset.m)));
+set(location.hash === '#dark' ? 'dark' : 'bright');
+addEventListener('hashchange', () => set(location.hash === '#dark' ? 'dark' : 'bright'));
+}
+</script>
+</body>
+</html>
