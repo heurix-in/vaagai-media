@@ -10,7 +10,7 @@
 <meta property="og:image" content="https://vaagaimedia.in/awards/villain/thumb.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../../img/vaagai-logo.svg" type="image/svg+xml">
-<link href="https://fonts.googleapis.com/css2?family=Teko:wght@500;600;700&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Teko:wght@500;600;700&family=Inter:wght@400;600;700;800&family=Caveat:wght@700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: a mass-film title card — loud, celebratory, whistle-worthy.
    IDEA: the villain's "entry scene": thunder, rain of light, slow-motion name cards.
@@ -347,7 +347,9 @@ function paint() {
   tiles.forEach((t, i) => {
     const k = sel.indexOf(i);
     t.classList.toggle('on', k >= 0); t.setAttribute('aria-checked', k >= 0);
-    t.querySelector('.n').textContent = k >= 0 ? '#' + (k + 1) : '';
+    /* while choosing: a number; after voting: a handwritten note, so a pick never reads as a ranking */
+    const num = t.querySelector('.n'); num.classList.toggle('tag', voted && k >= 0);
+    num.textContent = k < 0 ? '' : voted ? (k ? 'voted second' : 'voted first') : '#' + (k + 1);
     const p = n ? counts[i] * 100 / n : 0;
     t.querySelector('.pct').textContent = results && n ? Math.round(p) + '%' : '';
     t.classList.toggle('top1', results && top > 0 && counts[i] === top);
@@ -581,5 +583,14 @@ set(location.hash === '#dark' ? 'dark' : 'bright');
 addEventListener('hashchange', () => set(location.hash === '#dark' ? 'dark' : 'bright'));
 }
 </script>
+<style>
+/* my own picks after voting: handwritten navy note on a paper tag (readable on photos, bright and dark) */
+.v .n.tag{width:auto;height:auto;padding:3px 11px 5px;border-radius:7px;background:#fffaf0;color:#0b1f66;font:700 22px/1 Caveat,cursive;white-space:nowrap;rotate:-4deg;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+@media(max-width:460px){
+  .voted .v.on{padding-right:118px}
+  .v .n.tag{top:auto;bottom:11px;right:9px;translate:none;font-size:20px;padding:2px 9px 4px}
+  .voted .v.on .pct{right:14px;top:32%}
+}
+</style>
 </body>
 </html>
