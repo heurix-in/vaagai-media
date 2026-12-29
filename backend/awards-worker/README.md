@@ -16,7 +16,7 @@ In the Cloudflare dashboard, go to **Workers & Pages → vaagai-awards → Setti
 |---|---|
 | `PIN` | The PIN. Not set means `0000`. Set it to `off` to open the poll to everyone. Devices that have already voted always get in, even after the PIN changes. |
 | `PIN_OFF_AT` | When the PIN switches itself off (default `2026-12-03T17:55:00+05:30`, the launch). Set it to `none` to turn this off. |
-| `CLOSES_AT` | When voting closes. Not set means `2026-12-30T21:00:00+03:00` (Wednesday 9 pm Kuwait). Couple Creators closes earlier, `2026-12-28T16:30:00+03:00` (4:30 pm Kuwait), and Go-to Journalist at `2026-12-28T19:55:00+05:30` (`CAT_CLOSES` in `src/index.js`, and `CAT_CLOSE` in the awards page). The villain poll has its own close, `VILLAIN_CLOSES` (`2027-01-02T21:00:00+03:00`), not affected by `CLOSES_AT`. |
+| `CLOSES_AT` | When voting closes. Not set means `2026-12-30T21:00:00+03:00` (Wednesday 9 pm Kuwait). Couple Creators closes earlier, `2026-12-28T16:30:00+03:00` (4:30 pm Kuwait), Go-to Journalist at `2026-12-28T19:55:00+05:30`, and Feel-Good Podcast at `2026-12-29T13:43:00+03:00` (`CAT_CLOSES` in `src/index.js`, and `CAT_CLOSE` in the awards page). The villain poll has its own close, `VILLAIN_CLOSES` (`2027-01-02T21:00:00+03:00`), not affected by `CLOSES_AT`. |
 | `ADMIN_KEY` | A secret for the owner links below. The deploy sets it from the `AWARDS_ADMIN_KEY` GitHub secret. |
 
 Saving a variable takes effect within seconds. Pages that are open reconnect by themselves. Deploys keep the dashboard values (`keep_vars`).
